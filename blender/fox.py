@@ -183,6 +183,7 @@ def build(p, gun=False):
         lo, hi = np.minimum(np.minimum(sh, el), wr)-7, np.maximum(np.maximum(sh, el), wr)+7
         return [mesh('aerme', slv, tuple(lo), tuple(hi), .24, m['coat']), mesh('hand', hand, tuple(wr-7), tuple(wr+7), .2, m['glove'])]
     up += arm(A([-.5, 6.6, 14.]), g('arm', .3), g('elbow', .9), 1)
+    if 'arm2' in p: up += arm(A([-.5, -6.6, 14.]), g('arm2'), g('elbow2'), -1)      # nær arm uden pipette (tegneserien)
     R = Matrix.Translation(Vector(H)) @ Matrix.Rotation(g('lean'), 4, 'Y'); Tw = R @ Matrix.Rotation(g('twist'), 4, 'Z')
     # kittelskøder: en flade rundt om hoften, åben foran, med folder, der følger benene
     N, K = 72, 26; vs, fs = [], []; sw = g('sway')
