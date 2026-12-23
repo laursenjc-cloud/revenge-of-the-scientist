@@ -28,4 +28,4 @@ else:
     at = Image.new('RGBA', (W, y+h))
     for n, im, px, ax, ay in ims: at.paste(im, pos[n]); meta[n] = [*pos[n], *im.size, px, round(ax, 2), round(ay, 2)]
     p = f'{OUT}/extra.webp'; at.save(p, quality=90, method=6)
-    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'hero2.js'), 'w').write('// Lavet af blender/extra.py: x, y, bredde, hoejde, pixels pr. enhed og midtpunkt\nwindow.HERO2='+json.dumps(dict(f=meta)).replace('], ', '],\n')+";\nHERO2.src='data:image/webp;base64,"+base64.b64encode(open(p, 'rb').read()).decode()+"';\n"); print(at.size, os.path.getsize(p)//1024, 'kB')
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'game/hero2.js'), 'w').write('// Lavet af blender/extra.py: x, y, bredde, hoejde, pixels pr. enhed og midtpunkt\nwindow.HERO2='+json.dumps(dict(f=meta)).replace('], ', '],\n')+";\nHERO2.src='data:image/webp;base64,"+base64.b64encode(open(p, 'rb').read()).decode()+"';\n"); print(at.size, os.path.getsize(p)//1024, 'kB')

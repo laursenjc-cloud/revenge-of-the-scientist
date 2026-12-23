@@ -20,3 +20,4 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Sværhedsgrader ligger i `MODES`. De gælder fra banens start.
 - Mus og tastatur, controller og touch skal alle virke. Taster (`binds`) og controllerknapper (`padBinds`) kan ændres hver for sig.
 - Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper.
+- `game/hjernen.js` er prøvebanen Hjernen. Højdeformlen findes både i JavaScript (`terr`) og i grafikkortets program (`T`); ret dem sammen. Figuren bagfra (`hero3.js`) laves med `blender/bagfra.py`.

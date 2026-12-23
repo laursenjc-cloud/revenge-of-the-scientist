@@ -1,5 +1,5 @@
 {
- "udgave": 9,
+ "udgave": 10,
  "shell": 1,
  "files": {
   "baner.js": "cd1cf944dbcee66252119d422bf4ec5cf1c3b48b0b0bcdc8140a29452f4e5150",
@@ -7,8 +7,10 @@
   "hero.js": "e7e889f3c33f8873121e08c8be4b28e1c4a34941980713e9fef23ba6f5467177",
   "hero.webp": "de8c6273aab8b0a01d24e5925ed6b38a2972c2950fe99cfce7e06a245ffe405c",
   "hero2.js": "6e9de7295317fe6c59c8d4d2fce7ad1821f04148a19abf47db41be912559d48d",
-  "index.html": "5f63423c088f871f07a2a3156732d8d44db9c26d31f45174df07f375c042f7d7",
-  "koncepter.js": "27d3dee85b894f45ad247831b09b2a6ad4cf52b7f007db34c2a10b9dc98c360b",
+  "hero3.js": "b530c16a46e586ca87a0e021fa116a7a718b00b35c395744e5d4294632faa0d3",
+  "hjernen.js": "09079277540c4afa5672b1f0a50d54219051771c3c14300b3dbb9d82dffdfed9",
+  "index.html": "88ee96f949fbb25882673680dde407c1c203821539352184b4e51819db80b98d",
+  "koncepter.js": "4c425d9ba306856ecf8b6396d4722f3de4c603ded45e39d70ebdc24910788bb6",
   "pixelify-sans-latin-400-normal.woff2": "d830612ac9131788ebae754b9268f83f7c1d3ffa9bc0f9a5514207a8283fe71e",
   "pixelify-sans-latin-600-normal.woff2": "9ee47c039a991caea6072eecfe03cf36debf4f70bb2566bd602b9eada1ab1112",
   "pixelify-sans-latin-700-normal.woff2": "c836cfa5c0e9d62ea9b890e0418d52a6004149090a521cd198a8c09f5d5ab893",

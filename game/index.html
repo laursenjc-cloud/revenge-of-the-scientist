@@ -105,6 +105,7 @@
 </div>
 <script src="hero.js"></script>
 <script src="hero2.js"></script>
+<script src="hero3.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -173,7 +174,7 @@ class GLCanvas {
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     this.tex = new WeakMap(); this.forget();
     this.white = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.white); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255])); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
-    this.prog = p; this.veins = null; this.lightTex = gl.createTexture(); this.fbo = gl.createFramebuffer(); this.lw = 0;
+    this.prog = p; this.veins = null; this.meshes = new Map(); this.lightTex = gl.createTexture(); this.fbo = gl.createFramebuffer(); this.lw = 0;
   }
   forget(){ for (const w of this.words.values()) this.drop(w.im); this.words.clear(); }
   upload(im, mip){
@@ -210,6 +211,7 @@ class GLCanvas {
     if (q.length===8) this.quad(this.texOf(im),q[4],q[5],q[6],q[7],q[0]/W,q[1]/H,(q[0]+q[2])/W,(q[1]+q[3])/H,c); else this.quad(this.texOf(im),q[0],q[1],q[2]??W,q[3]??H,0,0,1,1,c);
   }
   vein(q){ if (this.lost) return false; this.veins ??= new Vein(this.gl); if (!this.veins.ok) return false; this.fix = true; this.cmds.push({vein:{...q,x:this.m[4]/S,y:this.m[5]/S}, target:0, count:0}); return true; }
+  mesh(Cls,q){ if (this.lost) return false; let o = this.meshes.get(Cls); if (!o) this.meshes.set(Cls, o = new Cls(this.gl)); if (!o.ok) return false; this.cmds.push({mesh:o, q:{...q,x:this.m[4]/S,y:this.m[5]/S}, target:0, count:0}); return true; }      // en banes egen overflade med eget program
   // --- figurer
   beginPath(){ this.path = []; this.last = null; }
   add(x,y){ const [a,b,c,d,e,f] = this.m; if (!this.last) this.path.push(this.last = []); this.last.push(a*x+c*y+e, b*x+d*y+f); }
@@ -264,6 +266,7 @@ class GLCanvas {
   run(target){
     const gl = this.gl; let tex, blend, clip = null;
     for (const q of this.cmds){ if (q.target!==target) continue;
+      if (q.mesh){ q.mesh.draw(q.q); gl.useProgram(this.prog); tex = null; continue; }
       if (q.vein){ this.veins.draw(q.vein); gl.useProgram(this.prog); tex = null; continue; }
       if (q.tex!==tex) gl.bindTexture(gl.TEXTURE_2D, tex = q.tex);
       if (q.blend!==blend){ blend = q.blend; if (blend===2) gl.blendFunc(gl.DST_COLOR,gl.ZERO); else gl.blendFunc(gl.ONE, blend?gl.ONE:gl.ONE_MINUS_SRC_ALPHA); }
@@ -1869,7 +1872,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=9;                      // sættes af windows/udgiv.mjs
+const UDGAVE=10;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
@@ -1953,6 +1956,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 </script>
 <script src="koncepter.js"></script>
 <script src="baner.js"></script>
+<script src="hjernen.js"></script>
 <script src="tegneserie.js"></script>
 </body>
 </html>
