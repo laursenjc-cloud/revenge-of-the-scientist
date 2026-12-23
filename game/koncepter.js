@@ -38,8 +38,7 @@ function ctl(){                      // samme styring for tastatur og fingre
   return {x,y,dash,fire:touch?!!a:!!input.s,act:!!(input.f||finger('jump')),jump:touch?!!finger('jump'):!!(input.u||input.f),drag:a&&Math.hypot(a.x-a.x0,a.y-a.y0)>11?Math.atan2(a.y-a.y0,a.x-a.x0):null};
 }
 function aimFrom(x,y,c,def=0){
-  if(!sticks()) return mouse.on?Math.atan2(mouse.y+cam.y-y,mouse.x+cam.x-x):def; if(c.drag!==null) return c.drag;
-  let b=null, bd=420; for(const e of g.foes){ const d=Math.hypot(e.x-x,e.y-y); if(d<bd&&!e.calm){ bd=d; b=e; } } return b?Math.atan2(b.y-y,b.x-x):def;
+  if(!sticks()) return mouse.on?Math.atan2(mouse.y+cam.y-y,mouse.x+cam.x-x):def; return c.drag??def;
 }
 const shoot1=(x,y,a,o={})=>{ g.shots.push({x,y,vx:Math.cos(a)*520,vy:Math.sin(a)*520,t:1.1,d:1,...o}); };
 const pew=()=>tone(rnd(820,900),.07,'triangle',.06,300);
@@ -62,7 +61,7 @@ const petri={id:'petri',name:'Petriskålen',sub:'Skydespil oppefra',text:'Du er 
   pic:()=>art.amoeba,
   init(g){ Object.assign(g,{x:0,y:0,vx:0,vy:0,r:10,a:0,cool:0,spawn:.6,pill:5,zones:[],power:0,deco:Array.from({length:60},()=>{ const a=rnd(0,TAU), d=Math.sqrt(Math.random())*310; return {x:Math.cos(a)*d,y:Math.sin(a)*d,r:rnd(3,15),c:['#e8d07a','#c9dc8a','#f0e6b0','#d8a878'][Math.random()*4|0]}; })}); },
   foe(g,k,x,y){ if(x===undefined){ const a=rnd(0,TAU); x=Math.cos(a)*(this.R-14); y=Math.sin(a)*(this.R-14); } g.foes.push({k,x,y,a:Math.atan2(g.y-y,g.x-x),t:rnd(0,6),born:.5,...({rod:{hp:1,r:11,v:66},spiral:{hp:1,r:10,v:125,cols:['#ff9a3d','#ffd08a']},amoeba:{hp:7,r:25,v:36,pts:3,cols:['#9a62e0','#d0a8ff'],onDie:q=>{ for(const d of [-1,1]) this.foe(g,'rod',q.x+d*12,q.y); }}})[k]}); },
-  step(g,dt,c){ walk(g,dt,c,158); g.x+=g.vx*dt; g.y+=g.vy*dt; const d=Math.hypot(g.x,g.y), m=this.R-20; if(d>m){ g.x*=m/d; g.y*=m/d; } g.a=aimFrom(g.x,g.y,c,g.a);
+  step(g,dt,c){ walk(g,dt,c,158); g.x+=g.vx*dt; g.y+=g.vy*dt; const d=Math.hypot(g.x,g.y), m=this.R-20; if(d>m){ g.x*=m/d; g.y*=m/d; } g.a=aimFrom(g.x,g.y,c,c.x||c.y?Math.atan2(c.y,c.x):g.a);
     g.cool-=dt; if(c.fire&&g.cool<=0&&!g.end){ g.cool=.14; const [x,y]=topGun(g.x,g.y,g.a); for(const k of g.power>0?[-.2,0,.2]:[0]) shoot1(x,y,g.a+k); pew(); } g.power-=dt;
     if((g.spawn-=dt)<0&&g.t<this.len-1.5&&g.foes.length<60){ g.spawn=lerp(1,.36,g.t/this.len); const q=Math.random(); this.foe(g,g.t>9&&q<.13?'amoeba':g.t>5&&q<.38?'spiral':'rod'); if(g.t>22&&Math.random()<.12){ const a=rnd(0,TAU); for(let i=0;i<6;i++) this.foe(g,'rod',Math.cos(a+i*.12)*316,Math.sin(a+i*.12)*316); } }
     if((g.pill-=dt)<0){ g.pill=8.5; const a=rnd(0,TAU), q=rnd(80,230); g.items.push({k:g.n++%2?'multi':'pill',x:Math.cos(a)*q,y:Math.sin(a)*q}); }
@@ -84,7 +83,7 @@ const fald={id:'fald',name:'Faldet',sub:'Frit fald nedad',text:'Elevatorkablet e
   on:o=>(time*.6+o.t)%1<.4,
   step(g,dt,c){ const br=(c.act||c.jump||c.y<-.5)&&g.fuel>0; g.br=br; g.fuel=clamp(g.fuel+(g.D>this.L-1000?60:br?-46:17)*dt,0,100); if(g.fuel<=0) g.dry=.6; g.dry=(g.dry||0)-dt; const vt=br&&g.dry<=0?115:c.y>.5?500:345; g.v=lerp(g.v,vt,1-Math.exp(-(br?5:2.4)*dt)); if(!g.end){ g.D+=g.v*dt; } g.y=lerp(g.y,VH*(.3+(g.v-330)*.0003),1-Math.exp(-4*dt));
     g.vx=lerp(g.vx,c.x*295,1-Math.exp(-9*dt)); g.x=clamp(g.x+g.vx*dt,g.x0+14,g.x0+g.W-14); if(br&&Math.random()<.7) puff(g.x+rnd(-5,5),g.y+24,1,C.med,90,{a:1.57,g:200});
-    g.a=aimFrom(g.x,g.y-6,c,1.57); if(sticks()&&c.drag===null){ const o=g.obs.find(o=>o.k==='crate'&&Math.abs(o.x+o.w/2-g.x)<o.w&&o.y-g.D<VH&&o.y-g.D>g.y); if(o) g.a=1.57; } g.cool-=dt; if(c.fire&&g.cool<=0&&!g.end){ g.cool=.13; shoot1(g.x+Math.cos(g.a)*20,g.y-6+Math.sin(g.a)*20,g.a); pew(); }
+    g.a=aimFrom(g.x,g.y-6,c,1.57); g.cool-=dt; if(c.fire&&g.cool<=0&&!g.end){ g.cool=.13; shoot1(g.x+Math.cos(g.a)*20,g.y-6+Math.sin(g.a)*20,g.a); pew(); }
     for(const s of g.shots) if(s.x<g.x0||s.x>g.x0+g.W) s.t=0;
     for(const o of g.obs){ const y=o.y-g.D; if(y<-60){ o.gone=1; continue; } if(y>VH+40) continue; const near=g.y+20>y-2&&g.y-20<y+(o.k==='laser'?4:o.k==='crate'?36:18);
       if(o.k==='heart'){ if(Math.hypot(o.x-g.x,y-g.y)<36){ o.gone=1; g.hp=Math.min(g.max,g.hp+1); popup(g.x,g.y-30,'+1 hjerte','#ff8ab4'); tone(520,.2,'triangle',.12,1040); } continue; }

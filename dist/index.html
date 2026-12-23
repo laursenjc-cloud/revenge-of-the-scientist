@@ -1574,7 +1574,7 @@ function hud(){
 }
 
 /* ================= TOUCH =================
-   Venstre finger: styrepind, hvor den sættes ned. Højre finger: skyd, sigter selv, eller træk for at sigte. Resten er knapper. */
+   Venstre finger: styrepind, hvor den sættes ned. Højre finger: hold for at skyde lige ud, træk for at sigte. Resten er knapper. */
 const fingers=new Map(), STICK=40;
 const slot=i=>[VW/2-101+i*41,9];
 const PADS=()=>({jump:[VW-162,VH-46,28],dash:[VW-138,VH-112,23],pause:[VW-118,24,16]}), AIM=()=>[VW-68,VH-74], MOVE=()=>[78,VH-74];
@@ -1597,12 +1597,6 @@ function touchDown(e){
 function touchMove(e){ const f=fingers.get(e.pointerId); if(!f) return; [f.x,f.y]=local(e);
   if(f.role==='move'){ const d=Math.hypot(f.x-f.x0,f.y-f.y0), m=STICK*1.25; if(d>m){ f.x0=f.x-(f.x-f.x0)/d*m; f.y0=f.y-(f.y-f.y0)/d*m; } } }   // pinden følger med fingeren
 const touchUp=e=>fingers.delete(e.pointerId);
-function foeNear(x,y,ang){            // nærmeste synlige fjende; med ang kun dem, der sigtes næsten på
-  let b=null, bd=1e9; for(const e of enemies){ if(e.hp<=0||!vis(e.x,e.y-e.h/2,0)) continue; const ty=e.y-e.h/2, d=Math.hypot(e.x-x,ty-y); if(d>430) continue;
-    if(ang!==undefined){ const a=Math.atan2(ty-y,e.x-x)-ang; if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>.2) continue; }
-    if(d<bd&&sees(x,y,e.x,ty)){ bd=d; b=[e.x,ty]; } }
-  return b;
-}
 function touchFrame(){
   const m=finger('move'), a=finger('aim'), q=tIn; q.l=q.r=q.d=q.s=0; let on=!!finger('jump');
   if(m){ const dx=(m.x-m.x0)/STICK, dy=(m.y-m.y0)/STICK; if(dx<-.28) q.l=1; if(dx>.28) q.r=1; if(dy>.62&&Math.abs(dy)>Math.abs(dx)) q.d=1; upHeld=dy<(upHeld?-.42:-.6); on||=upHeld; } else upHeld=false;
@@ -1612,8 +1606,8 @@ function touchFrame(){
   q.u=+on; q.f=+flying;
   if(a&&respawnT<=0){
     q.s=1; const x=P.x, y=P.y-28, dx=a.x-a.x0, dy=a.y-a.y0, d=Math.hypot(dx,dy); let t;
-    if(d>11){ const g=Math.atan2(dy,dx); t=sel===2?null:foeNear(x,y,g); if(!t){ const l=sel===2?120:60+Math.min(1,(d-11)/38)*200; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; } }
-    else t=foeNear(x,y)||[x+P.face*170,y];
+    if(d>11){ const g=Math.atan2(dy,dx); const l=sel===2?120:60+Math.min(1,(d-11)/38)*200; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; }
+    else t=[x+P.face*170,y];
     mouse.x=t[0]-cam.x; mouse.y=t[1]-cam.y; mouse.on=true;
   } else mouse.on=false;
   for(const k in q) input[k]=q[k]||+[...held].some(c=>actionOf(c)===k);
@@ -1700,7 +1694,7 @@ const actionOf=code=>{ for(const k in binds) if(binds[k].code===code) return k; 
 function keyName(e){ const n={Space:'Mellemrum',ShiftLeft:'Shift',ShiftRight:'Højre Shift',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Enter:'Enter',Tab:'Tab',CapsLock:'Caps Lock',AltLeft:'Alt',AltRight:'Højre Alt',Backspace:'Backspace'}[e.code]; return n||(/^(Key|Digit)/.test(e.code)?(/^Digit/.test(e.code)?e.code.slice(5):e.key.toUpperCase()):e.key.length===1?e.key.toUpperCase():e.code); }
 const MOUSE=['Venstre klik','Musehjul-klik','Højre klik','Museknap 4','Museknap 5'];
 function showKeys(){ titleText();
-  const l=label, rows=pad.on?[['Venstre pind','løb, og ned for at dukke'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Højre pind','sigt. Den hjælper dig med at ramme'],[`${l('s')} / ${l('f')}`,'skyd / særlig evne'],[l('dash'),'dash, usårlig et øjeblik'],[l('wheel'),'tryk: næste våben. Hold: våbenhjul'],[l('pause'),'pause']]:touch?[['Venstre finger','løb. Skub op for at hoppe, ned for at dukke'],['Hold op','bliv ved med at holde, så flyver du'],['Højre finger','skyd. Sigter selv, eller træk for at sigte'],['Lynet','dash, usårlig et øjeblik'],['Glas øverst','tryk for at skifte våben']]:[[`${l('l')} ${l('r')}`,'løb'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Mus','sigt med prikken'],[l('s'),'skyd stamceller (hold nede)'],[l('f'),'særlig evne i bane 2, 4 og 6. Flyver i de andre'],[CELLS.map((_,i)=>l('c'+i)).join(' '),'skift våben (eller musehjulet)'],[l('wheel'),'hold nede: våbenhjul, spillet står stille'],[l('dash'),'dash, usårlig et øjeblik'],[l('d'),'duk'],[`${l('pause')} / ${l('mute')} / ${l('full')}`,'pause / lyd / fuld skærm']];
+  const l=label, rows=pad.on?[['Venstre pind','løb, og ned for at dukke'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Højre pind','sigt. Slip den for at skyde lige ud'],[`${l('s')} / ${l('f')}`,'skyd / særlig evne'],[l('dash'),'dash, usårlig et øjeblik'],[l('wheel'),'tryk: næste våben. Hold: våbenhjul'],[l('pause'),'pause']]:touch?[['Venstre finger','løb. Skub op for at hoppe, ned for at dukke'],['Hold op','bliv ved med at holde, så flyver du'],['Højre finger','hold for at skyde lige ud, træk for at sigte'],['Lynet','dash, usårlig et øjeblik'],['Glas øverst','tryk for at skifte våben']]:[[`${l('l')} ${l('r')}`,'løb'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Mus','sigt med prikken'],[l('s'),'skyd stamceller (hold nede)'],[l('f'),'særlig evne i bane 2, 4 og 6. Flyver i de andre'],[CELLS.map((_,i)=>l('c'+i)).join(' '),'skift våben (eller musehjulet)'],[l('wheel'),'hold nede: våbenhjul, spillet står stille'],[l('dash'),'dash, usårlig et øjeblik'],[l('d'),'duk'],[`${l('pause')} / ${l('mute')} / ${l('full')}`,'pause / lyd / fuld skærm']];
   $('keys').replaceChildren(...rows.flatMap(([a,b])=>{ const k=document.createElement('kbd'), t=document.createElement('span'); k.textContent=a; t.textContent=b; return [k,t]; }));
 }
 function showBinds(msg='Klik på en knap, og tryk så den tast eller museknap, du vil bruge.'){
@@ -1812,14 +1806,14 @@ function padFrame(dt){
   if(hit(1)||hit(5)) dashReq=.12;
   if(!kon){
     if(hit(4)||hit(3)){ openWheel('pad'); pad.lbT=0; } if(wheel?.code==='pad'){ pad.lbT+=dt; const s=Math.hypot(...q.r)>.35?q.r:Math.hypot(...q.l)>.35?q.l:null; if(s){ mouse.x=wheel.x+s[0]*70; mouse.y=wheel.y+s[1]*70; } if(!b[4]&&!b[3]){ const tap=pad.lbT<.22&&!wheel.moved; closeWheel(); if(tap) cycle(1); } }
-    else { if(hit(2)) cycle(1); padAim(p.s); }
+    else { if(hit(2)) cycle(1); padAim(); }
   }
   const hp=kon?KON.g?.hp:P.hp; if(hp<pad.hp) rumble(180,.7); pad.hp=hp; pad.was=q.b.slice();
 }
-function padAim(fire){ if(L.sp) return;               // højre pind sigter; slippes den, peger hun fremad eller finder selv den nærmeste fjende
+function padAim(){ if(L.sp) return;               // højre pind sigter; slippes den, skyder hun lige ud. Spillet må aldrig selv søge mod en fjende
   const x=P.x, y=P.y-28, [rx,ry]=pad.r, m=Math.hypot(rx,ry); let t;
-  if(m>.12){ const g=Math.atan2(ry,rx), bone=sel===2; t=bone?null:foeNear(x,y,g); if(!t){ const l=bone?120:70+m*150; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; } pad.a=null; }
-  else t=fire&&sel!==2&&foeNear(x,y)||[x+(input.r?1:input.l?-1:P.face)*130,y];
+  if(m>.12){ const g=Math.atan2(ry,rx), l=sel===2?120:70+m*150; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; }
+  else t=[x+(input.r?1:input.l?-1:P.face)*130,y];
   mouse.x=t[0]-cam.x; mouse.y=t[1]-cam.y; mouse.on=true;
 }
 function padMenu(q,b,hit,dt){

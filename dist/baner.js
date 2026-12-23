@@ -26,10 +26,10 @@ function foe(k,x,y,o={}){ const q=o.r||RAD[k], e=makeEnemy(k,x,y+q); e.w=q; e.h=
 const setY=(e,y)=>e.y=y+e.h/2;
 function ouch(){ const a=P.hp, b=P.shield; hurt(0); P.vx=P.vy=0; return a!==P.hp||b!==P.shield; }
 const aided=()=>touch||pad.on;
-function aim(x,y,c,def){             // vinkel og afstand til det, der sigtes på; hjælper på controller og touch
+function aim(x,y,c,def){             // vinkel og afstand til det, der sigtes på. På controller og touch: pindens retning, ellers lige ud
   if(!aided()) return mouse.on?{a:Math.atan2(mouse.y+cam.y-y,mouse.x+cam.x-x),l:Math.hypot(mouse.x+cam.x-x,mouse.y+cam.y-y)}:{a:def,l:150};
-  const bone=mode.bone&&sel===2; let t=null, a=def; if(c.drag!==null){ a=c.drag; t=bone?null:foeNear(x,y,a); } else if(c.fire&&!bone) t=foeNear(x,y);
-  const l=t?Math.hypot(t[0]-x,t[1]-y):bone?70:140; if(t) a=Math.atan2(t[1]-y,t[0]-x); if(pad.on){ mouse.x=x+Math.cos(a)*l-cam.x; mouse.y=y+Math.sin(a)*l-cam.y; mouse.on=true; } else mouse.on=false; return {a,l};
+  const bone=mode.bone&&sel===2, a=c.drag??def, l=bone?70:140;
+  if(pad.on){ mouse.x=x+Math.cos(a)*l-cam.x; mouse.y=y+Math.sin(a)*l-cam.y; mouse.on=true; } else mouse.on=false; return {a,l};
 }
 function fire(x,y,q,vx=0){ if(!spend()) return; const w=CELLS[sel], k=sel; for(const d of P.multi?[-1,0,1]:k===3&&up('s3')?[-.7,.7]:[0]){ const a=q.a+d*.15; shots.push({x,y,vx:Math.cos(a)*w.v*1.15+vx,vy:Math.sin(a)*w.v*1.15,t:k===3?1.7:1.4,k,through:k===0?up('s0'):0,d:mode.bone&&k===2&&d===0?clamp(q.l,2,32):0}); } puff(x,y,3,w.c,70,{a:q.a,g:0}); shotSound(k); }
 function strike(e,s,m=1){ M.from=e; hit(e,CELLS[s.k].dmg*m*(s.k===4?1:1+.1*(e.ab?.length||0)),s.k,s.x,s.y); e.alert=true; if(s.k===1) zap(e); if(s.k===4&&e.hp>0) bindAb(e,s); }
@@ -299,8 +299,9 @@ const tube={L:66000,
     if(bossState==='wait'&&M.D>this.L&&!dead){ fight('clot',0,0); Object.assign(boss,{d:M.D+1700,u:0,v:0,u0:0,v0:0,R:150,off3:1700,hold:true}); this.spot(boss); }
     if(bossState==='dead'&&!dead&&(M.out+=dt)>3.4) win(); M.p=prog; },
   fibA:o=>o.a+time*o.w, gap:o=>.36+.44*Math.abs(Math.sin(time*1.7+o.s)),
-  shootAt(c){ const px=P.x, py=P.y; let t=null, mx=mouse.x, my=mouse.y, bd=52; if(aided()){ if(c.drag!==null){ mx=px+Math.cos(c.drag)*115; my=py+Math.sin(c.drag)*115; bd=90; } else bd=1e4; }
-    for(const e of enemies){ if(e.z<70||e.z>1500||e.hp<=0) continue; const q=aided()&&c.drag===null?e.z*.5:Math.max(0,Math.hypot(e.x-mx,cy(e)-my)-e.r*.7); if(q<bd){ bd=q; t=e; } } M.lock=t; if(aided()){ mouse.on=pad.on; if(t){ mx=t.x; my=cy(t); } else if(c.drag===null){ mx=lerp(px,VW/2,.5); my=lerp(py,VH/2,.5); } if(pad.on){ mouse.x=mx; mouse.y=my; } } M.aim=[mx,my];
+  shootAt(c){ const px=P.x, py=P.y; let t=null, mx=mouse.x, my=mouse.y, bd=14;      // sigtet låser kun afstanden, når det selv ligger på en fjende
+    if(aided()){ const f=finger('aim'), [sx,sy]=pad.on?pad.r:f&&c.drag!==null?[(f.x-f.x0)/38,(f.y-f.y0)/38]:[0,0], q=this.pro(M.u,M.v,700), n=Math.max(1,Math.hypot(sx,sy)); mx=q[0]+sx/n*VH*.45; my=q[1]+sy/n*VH*.45; mouse.x=mx; mouse.y=my; mouse.on=true; }
+    for(const e of enemies){ if(e.z<70||e.z>1500||e.hp<=0) continue; const q=Math.max(0,Math.hypot(e.x-mx,cy(e)-my)-e.r*.7); if(q<bd){ bd=q; t=e; } } M.lock=t; M.aim=[mx,my];
     P.cool-=1/120; if(!c.fire||P.cool>0||!spend()) return; const k=sel, w=CELLS[k]; let u1,v1,z; if(t){ u1=t.u; v1=t.v; z=t.z; } else { z=700; const q=this.pro(0,0,z), r=VH*.6*q[2]; u1=(mx-q[0])/r; v1=(my-q[1])/r; const l=Math.hypot(u1,v1); if(l>.95){ u1*=.95/l; v1*=.95/l; } }
     for(const s of P.multi?[-1,0,1]:k===3&&up('s3')?[-.7,.7]:[0]) shots.push({k,D:M.D+20,d0:M.D+20,dz:z,u0:M.u,v0:M.v,u1:u1+s*.2,v1,t:1.5,through:k===0?up('s0'):0,e:k===3?t:null,x:px,y:py,vx:Math.cos(Math.atan2(my-py,mx-px)),vy:Math.sin(Math.atan2(my-py,mx-px)),d:0}); shotSound(k); },
   stepShots(dt){ for(const s of shots){ const a=s.D; s.t-=dt; s.D+=(s.k===3?1150:1500)*dt+M.sp*dt; s.d0+=M.sp*dt*0; const f=(s.D-s.d0)/s.dz; let u=lerp(s.u0,s.u1,f), v=lerp(s.v0,s.v1,f);
