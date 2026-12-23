@@ -69,7 +69,7 @@ if JOB != 'tusch':
         else:
             for o in bpy.data.objects: 
                 if o.type == 'MESH': o.is_shadow_catcher = o.name == 'Cube'; o.hide_render = o.name != 'Cube'
-            root, w = build(dict(t1=1.5, b1=.06, t2=2.2, b2=1.72, lean=-.22, arm=-.8, elbow=.2, arm2=1.55, elbow2=1.95, yaw=.62, hyaw=-.34, nod=.22, blink=.55, mouth=.5, tail=[-2, 5], sway=-1)); root.matrix_world = Matrix.Translation((-17, -2, 0)) @ Matrix.Scale(.66, 4) @ root.matrix_world
+            root, w = build(dict(t1=1.5, b1=.06, t2=2.2, b2=1.72, lean=-.22, arm=-.8, elbow=.2, arm2=1.55, elbow2=1.95, yaw=.62, hyaw=-.34, nod=.22, blink=.6, mouth=.5, smil=-1.1, tail=[-2, 5], sway=-1)); root.matrix_world = Matrix.Translation((-17, -2, 0)) @ Matrix.Scale(.66, 4) @ root.matrix_world
         lamp = (28, 69, 41)
         if not fox: cyl((28, 71, 41), 4.6, 5, G['dark'], (pi/2, 0, 0)); bpy.ops.mesh.primitive_uv_sphere_add(radius=3.4, location=lamp); bpy.context.object.data.materials.append(glow('alarm', '#ff2030', 14 if red else .4)); bpy.ops.object.shade_smooth()
         if red: point((28, 58, 41), 300000, '#ff1e34', 3); area((60, -30, 70), (-10, 0, 8), 110000, 14, '#ff3040')
@@ -77,7 +77,7 @@ if JOB != 'tusch':
         look((0, -62, 27), (6, 0, 27.4), 42); world('#1b2c66', .30); s.render.film_transparent = True
         area((26, -30, 14), (0, 0, 27), 9500, 7, '#ff6aa8'); area((30, -26, 34), (0, 0, 27), 8000, 8, '#6fe4ff'); area((-40, 34, 50), (0, 0, 26), 26000, 14, '#ff2a3c'); area((-30, -40, 60), (0, 0, 24), 5000, 20, '#5a86ff')
         if 'f' in JOB:
-            root, w = build(dict(STAND, yaw=1.02, hyaw=.10, nod=.05, arm2=.12, elbow2=.35, mouth=.38 if 'b' not in JOB else .2, blink=1. if 'b' in JOB else 0., tail=[2, 0])); root.matrix_world = Matrix.Translation((-9.5, 0, -22.5)) @ root.matrix_world
+            root, w = build(dict(STAND, yaw=1.02, hyaw=.10, nod=.05, arm2=.12, elbow2=.35, smil=.2, mouth=.38 if 'b' not in JOB else .2, blink=1. if 'b' in JOB else 0., tail=[2, 0])); root.matrix_world = Matrix.Translation((-9.5, 0, -22.5)) @ root.matrix_world
         else:
             g = gunarm()
             for o in list(bpy.data.objects):

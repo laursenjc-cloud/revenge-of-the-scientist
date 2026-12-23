@@ -16,12 +16,15 @@ body{margin:0;background:#080a16;color:#fff;font:700 16px/1.25 'Comic Neue','Com
 .ind{position:absolute;inset:.35cqw;clip-path:var(--clip);background:#0a0d1e;overflow:hidden}
 .lag{position:absolute;inset:-4%;will-change:transform}
 .lag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#r1{left:1.2%;top:2%;width:97.6%;height:50%;--clip:polygon(0 0,100% 0,100% 90%,0 100%);--fy:-3cqh}
-#r2{left:1.2%;top:50.4%;width:42%;height:47.6%;--clip:polygon(0 6.8%,100% 2.4%,90% 100%,0 100%);--fx:-3cqw;--fr:-1deg}
-#r3{left:40.6%;top:48%;width:58.2%;height:50%;--clip:polygon(6.9% 6.2%,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg}
+#r1 .lag img{object-position:50% 30%}
+#r1{left:1.2%;top:1.6%;width:97.6%;height:54%;--clip:polygon(0 0,100% 0,100% 90%,0 100%);--fy:-3cqh}
+#r2{left:1.2%;top:54.4%;width:42%;height:44%;--clip:polygon(0 6.8%,100% 2.4%,90% 100%,0 100%);--fx:-3cqw;--fr:-1deg}
+#r3{left:40.6%;top:52%;width:58.2%;height:46.4%;--clip:polygon(6.9% 6.2%,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg}
 /* lys og liv */
 .roed{animation:alarm 2.4s ease-in-out infinite}
 @keyframes alarm{0%,100%{opacity:.05}45%,60%{opacity:1}}
+.aand,.pip{position:absolute;inset:0}
+#pip{left:-4%;right:4%}
 .aand{animation:aand 3.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes aand{50%{transform:scaleY(1.008) translateY(-.15%)}}
 .blink{opacity:0;animation:blink 4.6s steps(1) infinite}
@@ -64,7 +67,7 @@ button:focus-visible{outline:3px solid #ffd84a}
  <section class="rude" id="r2"><div class="ramme"></div><div class="ind">
   <div class="lag baggrund" data-d="3"></div><div class="lag straaler"></div>
   <div class="lag" data-d="9"><div class="aand"><img src="2f.webp" alt="Nærbillede: Foxenfield ser forbavset på pipetten"><img class="blink" src="2fb.webp" alt=""></div></div>
-  <div class="lag" data-d="20"><div class="pip"><img src="2p.webp" alt="Pipetten PIP har et smilende ansigt på sin skærm"></div></div></div></section>
+  <div class="lag" data-d="20"><div class="pip" id="pip"><img src="2p.webp" alt="Pipetten PIP har et smilende ansigt på sin skærm"></div></div></div></section>
  <section class="rude" id="r3"><div class="ramme"></div><div class="ind">
   <div class="lag" data-d="6"><img src="3b.webp" alt="En knust glastank med grøn væske. Våde fodspor fører mod en oplyst dør"><img class="skygge" src="3k.webp" alt="En skikkelse med hestehale i døren"></div><div class="groen"></div><canvas></canvas></div></section>
 </main>
@@ -74,10 +77,10 @@ const $=i=>document.getElementById(i), side=$('side'), calm=matchMedia('(prefers
 // scriptet: hvert trin er en rude, en boble, en kasse eller et lydord. Tal er procent af siden (liggende) og [stående]
 const PIL={ned:['50%','100%','M8 -3 L4 22 L20 -3'],nedv:['24%','100%','M4 -3 L-6 20 L18 -3'],nedh:['66%','100%','M2 -3 L26 20 L16 -3'],h:['100%','40%','M-3 2 L24 8 L-3 15'],v:['-3cqw','40%','M27 2 L0 10 L27 15']};
 const T=[
- {rude:'r1'},{kasse:'Laboratoriet. Kl. 04.17',x:3,y:4.4,m:[4,2.4]},{lyd:'BIIIP!',x:59,y:4,v:'8deg',m:[60,3],snd:'alarm'},
+ {rude:'r1'},{kasse:'Laboratoriet. Kl. 04.17',x:3,y:4.4,m:[4,2.4]},{lyd:'BIIIP!',x:62,y:31,v:'-6deg',m:[70,10],snd:'alarm'},
  {hvem:'fox',t:'Av. Hvor længe har jeg ligget her?',x:36,y:20,w:21,p:'v',m:[52,16,42]},
- {rude:'r2'},{hvem:'pip',t:'Hele natten, doktor. Dine kulturer er vågnet.',x:15.5,y:54.5,w:16.5,p:'h',m:[36,36,34]},{hvem:'pip',t:'De er sultne.',x:18.5,y:84,w:11.5,p:'h',m:[42,60,24]},
- {rude:'r3'},{lyd:'DRYP',x:55,y:84,v:'-8deg',m:[30,92],snd:'dryp'},{hvem:'fox',t:'Der var noget i den tank.',x:59,y:52.5,w:17,p:'nedv',m:[34,69,34]},{hvem:'pip',t:'Ikke noget. Nogen.',x:81.5,y:87,w:15,p:'',m:[62,92,33],gaar:1}];
+ {rude:'r2'},{hvem:'pip',t:'Hele natten, doktor. Dine kulturer er vågnet.',x:15.6,y:51.6,w:16.4,p:'h',m:[41,33.4,33]},{hvem:'pip',t:'De er sultne.',x:18,y:85,w:11,p:'h',m:[42,60,24]},
+ {rude:'r3'},{lyd:'DRYP',x:55,y:84,v:'-8deg',m:[30,92],snd:'dryp'},{hvem:'fox',t:'Der var noget i den tank.',x:59,y:52.5,w:17,p:'nedv',m:[34,69,34]},{hvem:'pip',t:'Ikke noget. Nogen.',x:81.5,y:85.5,w:15,p:'',m:[62,92,33],gaar:1}];
 let n=0, skriv=null, klar=false, ac=null, lydTil=true;
 // lyd laves i kode, ligesom i spillet
 const tone=(f,d,ty='square',v=.05,f2=f,w=0)=>{ if(!ac||!lydTil) return; const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+w; o.type=ty; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f2,t+d); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d+.02); };

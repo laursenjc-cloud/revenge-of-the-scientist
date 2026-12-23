@@ -99,7 +99,7 @@ def hair(P):
         d = smin(d, chain(P, [(4.2, 3.2, 8.9), (6.6-i*.05, (yy+3.2)/2, 8.3), (7.2-abs(yy)*.42, yy, zz)], [1.5, r, .35], .8)+.12*np.sin((z*1.1-y*.6)*3.3), .45)
     d = smin(d, chain(P, [(4.4, 3.4, 8.8), (6.4, 5.2, 6.4), (4.6, 6.7, 2.4)], [1.4, 1.4, .3], .8)+.12*np.sin((z+y)*3.6), .45)
     return d
-def head(blink=0., mouth=0.):
+def head(blink=0., mouth=0., smil=1.):
     m = M; o = [mesh('ansigt', face, (-9, -9, -12), (11, 9, 10), .22, m['skin']), mesh('haar', hair, (-11, -10, -9.5), (10, 10, 11.5), .2, m['hair'], smooth=1)]
     for s in (-1, 1):
         c = Vector((5.75, s*3.0, .55)); g = Vector((1, -.12, .0)).normalized()      # blikket er frem og en anelse mod kameraet
@@ -123,7 +123,7 @@ def head(blink=0., mouth=0.):
     o.append(tube('bro', [(9.1, -.6, .9), (9.45, 0, 1.15), (9.1, .6, .9)], .24, m['frame']))
     ys = np.linspace(-2.05, 2.05, 9)
     for dz, r, up in ((-4.28, .42, 1), (-4.95, .52, 0)):                             # læber med et lille smil
-        o.append(tube('laebe', [(surf(y, dz+.06*y*y)+.08, y, dz+(.075*y*y if up else .19*y*y)-(mouth if not up else 0)) for y in ys], r, m['lip'], rs=[max(.15, 1-(y/2.15)**2)**.5 for y in ys]))
+        o.append(tube('laebe', [(surf(y, dz+.06*y*y)+.08, y, dz+(.075*y*y if up else .19*y*y)*smil-(mouth if not up else 0)) for y in ys], r, m['lip'], rs=[max(.15, 1-(y/2.15)**2)**.5 for y in ys]))
     if mouth: o.append(ball('mund', (surf(0, -4.7)-.1, 0, -4.7-mouth/2), (.5, 1.3, .5+mouth/2), m['dark'], 16))
     bpy.ops.mesh.primitive_torus_add(major_radius=1.75, minor_radius=.75, location=(-9.4, 0, 3.2), rotation=(0, pi/2-.25, 0)); t = bpy.context.object; t.data.materials.append(m['tie']); bpy.ops.object.shade_smooth(); o.append(t)
     return o
@@ -208,7 +208,7 @@ def build(p, gun=False):
     for o in objs: o.parent = root
     group(up, Tw, root)
     # hoved og hestehale
-    hd = head(g('blink'), g('mouth')); hc = Tw @ Vector((.7, 0, 27.2+tb*.4)); HM = Matrix.Translation(hc) @ Matrix.Rotation(g('hyaw'), 4, 'Z') @ Matrix.Rotation(g('nod'), 4, 'Y'); group(hd, HM, root)
+    hd = head(g('blink'), g('mouth'), g('smil', 1.)); hc = Tw @ Vector((.7, 0, 27.2+tb*.4)); HM = Matrix.Translation(hc) @ Matrix.Rotation(g('hyaw'), 4, 'Z') @ Matrix.Rotation(g('nod'), 4, 'Y'); group(hd, HM, root)
     b = HM @ Vector((-9.6, 0, 3.2)); dr = g('tail', [0, 0]); wav = g('wave'); pts, rs = [], []
     for i in range(9):
         t = i/8; back = 5.6*sin(min(1, t*1.7)*pi/2)+dr[0]*t**1.1+.9*sin(wav+t*4)*t; dn = -17*t**1.25+2.2*sin(t*pi)+dr[1]*t**1.2; pts.append(A([b.x-back, b.y-.4*t, b.z+dn+.7*sin(wav+1+t*4)*t])); rs.append([1.7, 3., 3.7, 3.8, 3.5, 2.9, 2.2, 1.3, .25][i])
