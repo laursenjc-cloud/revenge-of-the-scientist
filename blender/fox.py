@@ -99,7 +99,7 @@ def hair(P):
         d = smin(d, chain(P, [(4.2, 3.2, 8.9), (6.6-i*.05, (yy+3.2)/2, 8.3), (7.2-abs(yy)*.42, yy, zz)], [1.5, r, .35], .8)+.12*np.sin((z*1.1-y*.6)*3.3), .45)
     d = smin(d, chain(P, [(4.4, 3.4, 8.8), (6.4, 5.2, 6.4), (4.6, 6.7, 2.4)], [1.4, 1.4, .3], .8)+.12*np.sin((z+y)*3.6), .45)
     return d
-def head(blink=0., mouth=0., smil=1.):
+def head(blink=0., mouth=0., smil=1., vred=0., haette=False):      # haette: patienten har operationshætte og ingen briller
     m = M; o = [mesh('ansigt', face, (-9, -9, -12), (11, 9, 10), .22, m['skin']), mesh('haar', hair, (-11, -10, -9.5), (10, 10, 11.5), .2, m['hair'], smooth=1)]
     for s in (-1, 1):
         c = Vector((5.75, s*3.0, .55)); g = Vector((1, -.12, .0)).normalized()      # blikket er frem og en anelse mod kameraet
@@ -114,17 +114,19 @@ def head(blink=0., mouth=0., smil=1.):
             t = -1.+i/10*2.; y = c.y+t*2.2; z = c.z+open_-.10*(y-c.y)*s; xx = c.x+math.sqrt(max(.05, 2.62**2-(y-c.y)**2-(z-c.z)**2)); pts.append((xx, y, z-.04))
         o.append(tube('vipper', pts, .24, m['lash'], rs=[.5+.9*(i/10 if s > 0 else 1-i/10) for i in range(11)]))
         low = [(c.x+math.sqrt(max(.05, 2.4**2-(t*1.9)**2-1.55**2)), c.y+t*1.9, c.z-1.55+.25*t*t) for t in np.linspace(-1, 1, 7)]; o.append(tube('nederst', low, .09, m['hair2']))
-        br = [(surf(s*y, z)+.12, s*y, z) for y, z in ((1.5, 3.55), (2.7, 4.15), (4.1, 4.2), (5.4, 3.3))]; o.append(tube('bryn', br, .36, m['hair2'], rs=[1., 1.1, .8, .35]))
+        br = [(surf(s*y, z)+.12, s*y, z) for y, z in ((1.5, 3.55-vred), (2.7, 4.15-vred*.3), (4.1, 4.2+vred*.3), (5.4, 3.3+vred*.3))]; o.append(tube('bryn', br, .36, m['hair2'], rs=[1., 1.1, .8, .35]))
+        if haette: continue
         fr = []                                                                     # brillestel
         for i in range(48):
             a = i/48*2*pi; u, v = cos(a), sin(a); fr.append((9.15-.075*(abs(s*3.15+math.copysign(abs(u)**.62, u)*2.75))**2*.55, s*3.15+math.copysign(abs(u)**.62, u)*2.75, .35+math.copysign(abs(v)**.62, v)*2.25))
         o.append(tube('stel', fr, .27, m['frame'], True)); o.append(tube('stang', [(7.9, s*5.9, 1.1), (5.2, s*7.3, 1.2), (-.6, s*7.7, 1.1)], .24, m['frame']))
         o.append(ball('oerering', (-.3, s*8., -3.6), .62, m['gold'], 16))
-    o.append(tube('bro', [(9.1, -.6, .9), (9.45, 0, 1.15), (9.1, .6, .9)], .24, m['frame']))
+    if not haette: o.append(tube('bro', [(9.1, -.6, .9), (9.45, 0, 1.15), (9.1, .6, .9)], .24, m['frame']))
     ys = np.linspace(-2.05, 2.05, 9)
     for dz, r, up in ((-4.28, .42, 1), (-4.95, .52, 0)):                             # læber med et lille smil
         o.append(tube('laebe', [(surf(y, dz+.06*y*y)+.08, y, dz+(.075*y*y if up else .19*y*y)*smil-(mouth if not up else 0)) for y in ys], r, m['lip'], rs=[max(.15, 1-(y/2.15)**2)**.5 for y in ys]))
     if mouth: o.append(ball('mund', (surf(0, -4.7)-.1, 0, -4.7-mouth/2), (.5, 1.3, .5+mouth/2), m['dark'], 16))
+    if haette: return o
     bpy.ops.mesh.primitive_torus_add(major_radius=1.75, minor_radius=.75, location=(-9.4, 0, 3.2), rotation=(0, pi/2-.25, 0)); t = bpy.context.object; t.data.materials.append(m['tie']); bpy.ops.object.shade_smooth(); o.append(t)
     return o
 
@@ -208,7 +210,7 @@ def build(p, gun=False):
     for o in objs: o.parent = root
     group(up, Tw, root)
     # hoved og hestehale
-    hd = head(g('blink'), g('mouth'), g('smil', 1.)); hc = Tw @ Vector((.7, 0, 27.2+tb*.4)); HM = Matrix.Translation(hc) @ Matrix.Rotation(g('hyaw'), 4, 'Z') @ Matrix.Rotation(g('nod'), 4, 'Y'); group(hd, HM, root)
+    hd = head(g('blink'), g('mouth'), g('smil', 1.), g('vred')); hc = Tw @ Vector((.7, 0, 27.2+tb*.4)); HM = Matrix.Translation(hc) @ Matrix.Rotation(g('hyaw'), 4, 'Z') @ Matrix.Rotation(g('nod'), 4, 'Y'); group(hd, HM, root)
     b = HM @ Vector((-9.6, 0, 3.2)); dr = g('tail', [0, 0]); wav = g('wave'); pts, rs = [], []
     for i in range(9):
         t = i/8; back = 5.6*sin(min(1, t*1.7)*pi/2)+dr[0]*t**1.1+.9*sin(wav+t*4)*t; dn = -17*t**1.25+2.2*sin(t*pi)+dr[1]*t**1.2; pts.append(A([b.x-back, b.y-.4*t, b.z+dn+.7*sin(wav+1+t*4)*t])); rs.append([1.7, 3., 3.7, 3.8, 3.5, 2.9, 2.2, 1.3, .25][i])

@@ -1,8 +1,8 @@
-"""Tegneseriens side 1. python side1.py <mappe> <lag> [skala]: renderer farver, normaler og dybde for ét lag. python side1.py <mappe> tusch: laver tegning af dem alle."""
+"""Tegneseriens billeder. Rude 1-3 er side 1, rude 4-7 er side 2. python tegneserie.py <mappe> <lag> [skala]: renderer farver, normaler og dybde for ét lag. python tegneserie.py <mappe> tusch: laver tegning af dem alle."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 OUT, JOB = sys.argv[1], sys.argv[2]; Q = float(sys.argv[3]) if len(sys.argv) > 3 else 1.
-SIZE = {'1': (2000, 680), '2': (1100, 720), '3': (1300, 700)}
+SIZE = {'1': (2000, 680), '2': (1100, 720), '3': (1300, 700), '4': (1500, 740), '5': (1000, 740), '6': (1100, 740), '7': (1500, 740)}
 if JOB != 'tusch':
     from fox import *
     import random; random.seed(4)
@@ -118,6 +118,80 @@ if JOB != 'tusch':
             for x in (-1, 1): cube((DX+x*13.6, 75, 24.5), (1.3, 2, 25), G['steel'])
             cube((DX, 75, 50), (15, 2, 1.4), G['steel']); area((DX, 72, 26), (DX-24, 0, 0), 26000, 22, '#8fe8ff'); bench(4, 64, 22); flask(-8, 60, 21, 1.4, 1); tubes(10, 59, 21); shelf(4, 72, 42, 18); cube((-74, 40, 22), (10, 12, 22), G['cab']); cube((-74, 27.6, 30), (7, .4, 9), G['blue'])
             cube((86, 56, 20), (9, 9, 20), G['cab']); flask(84, 52, 40, 1.5, 2)
+    def place(root, w, T):                               # flyt figuren og find skulderens nye plads
+        root.matrix_world = T @ root.matrix_world; return T @ w
+    def pip(at, yaw, pitch, k):                          # PIP i hånden, med ansigtet mod kameraet
+        g = gunarm()
+        for o in list(bpy.data.objects):
+            if o.name.startswith('cifre'): bpy.data.objects.remove(o)
+        eye = glow('oeje', '#0a2a4a', 0.); b = M['disp'].node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = lin('#7ff0ff'); b.inputs['Emission Color'].default_value = lin('#7ff0ff'); b.inputs['Emission Strength'].default_value = 1.
+        o = cube((17.9, -2.75, -5.4), (2.5, .3, 2.0), M['disp']); o.parent = g
+        for x in (-6.2, -4.6): o = ball('oeje', (18.4, -3.05, x), (.72, .12, .36), eye, 20); o.parent = g
+        o = tube('smil', [(16.9, -3.07, -6.3), (16.45, -3.07, -5.4), (16.9, -3.07, -4.5)], .15, eye); o.parent = g
+        g.matrix_world = Matrix.Translation(at) @ Matrix.Rotation(-yaw, 4, 'Z') @ Matrix.Rotation(pitch, 4, 'Y') @ Matrix.Scale(k, 4)
+    def klon():                                          # samme kvinde, men grønblå som i spillet
+        for k, c in dict(skin='#b4e6d6', lip='#1d6f78', hair='#a6f0dc', hair2='#2c7f78', coat='#4c8794', blouse='#0c2c38', pants='#0f2430', boot='#12222c', glove='#1c3f4a', frame='#0c1a22', tie='#0c2c38', gold='#5fffe0').items(): M[k].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = lin(c)
+        b = M['iris'].node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = lin('#5fffe0'); b.inputs['Emission Color'].default_value = lin('#5fffe0'); b.inputs['Emission Strength'].default_value = 1.6
+    def only(names):                                     # figurlag: gulvet fanger kun skyggen
+        for o in bpy.data.objects:
+            if o.type == 'MESH': o.is_shadow_catcher = o.name == 'Cube'; o.hide_render = o.name != 'Cube'
+    def sproejte(r, l, fyld=.6):                         # langs +z, nålen peger op
+        o = [cyl((0, 0, l/2), r, l, G['glass']), cyl((0, 0, l*(1-fyld/2)-.1*r), r*.86, l*fyld, G['goo']), cyl((0, 0, l*(1-fyld)-r*.45), r*.88, r*.7, G['dark']), cyl((0, 0, -l*.12), r*.3, l*.9, G['paper']), cyl((0, 0, -l*.57), r*1.05, r*.28, G['paper']), cyl((0, 0, 0), r*1.75, r*.3, G['paper']), cyl((0, 0, l+r*.45), r*.55, r*.9, G['paper'], r2=r*.28), cyl((0, 0, l+r*2.6), r*.09, r*3.6, G['steel'])]
+        for i in range(7): o.append(cube((0, -r*1.01, l*(.16+i*.12)), (r*(.42 if i % 2 else .28), .05*r, .035*r), G['dark'], bev=0))
+        return group(o, Matrix.Identity(4))
+    if JOB[0] == '4':                                    # patienten
+        look((-4, -100, 43), (-6, 0, 26.5), 43); room(60); world('#41609e', .5); area((-20, -50, 80), (-6, 0, 24), 70000, 20, '#cfe6ff'); area((60, 30, 60), (10, 0, 20), 52000, 16, '#4fd8e8'); point((16, 4, 34), 4000, '#6dff9a', 8)
+        if 'f' in JOB:
+            only(0); root, w = build(dict(STAND, yaw=.58, hyaw=-.22, nod=.16, lean=.07, mouth=.35, smil=-.5, arm=.35, elbow=.9, tail=[1, 0])); K = .62; w = place(root, w, Matrix.Translation((-39, -8, 0)) @ Matrix.Scale(K, 4)); pip(w, .50, .22, K)
+        else:
+            sheet, blank = mat('lagen', '#dfeaf6', .8), mat('taeppe', '#4f8fc0', .85); weave(blank, 1.4, .15)
+            cube((9, 0, 15), (33, 12, 1.4), G['steel']); cube((9, 0, 18.4), (32, 11.5, 2.4), sheet, bev=1.4); cube((-25, 0, 24), (1.2, 12, 11), G['wood'], bev=1.); cube((43, 0, 20), (1.2, 12, 7), G['wood'], bev=1.)
+            for x in (-22, 40):
+                for y in (-10, 10): cyl((x, y, 7.5), .8, 14, G['steel']); cyl((x, y, 1.4), 1.5, 1.4, G['dark'], (pi/2, 0, 0))
+            cube((9, -12.6, 23.5), (18, .4, .5), G['steel']); [cyl((x, -12.6, 20), .4, 7, G['steel']) for x in (-8, 3, 14, 26)]
+            mesh('pude', lambda P: ell(P, (-14.5, 0, 22), (8.5, 10.5, 2.9)), (-25, -12, 17), (-4, 12, 27), .4, sheet)
+            def tp(P):
+                d = chain(P, [(-3, 0, 22), (6, 0, 23), (18, 0, 21.5), (33, 0, 21.5)], [6.4, 6., 5., 4.4], 3.); d = smin(d, box(P, (18, 0, 19.6), (23, 12.2, 2.2), 1.), 2.6); d = smin(d, ell(P, (36, -2.4, 24), (2.4, 2.2, 3.2)), 2.); d = smin(d, ell(P, (36, 2.4, 24), (2.4, 2.2, 3.2)), 2.); return d+.22*np.sin(P[..., 0]*.55+P[..., 1]*.5)
+            mesh('taeppe', tp, (-10, -14, 15), (42, 14, 31), .4, blank); cube((-5, 0, 24.4), (2.2, 8.5, 3.6), sheet, bev=1.6)
+            M['hair'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = lin('#2f9f9a'); M['skin'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = lin('#e6b8a4')
+            hd = head(1., 0., 0., 0., True)
+            for o in list(hd):                               # ingen lokker eller pandehår: en glat hætte
+                if o.name.startswith('haar'): hd.remove(o); bpy.data.objects.remove(o)
+            hd.append(mesh('haette', lambda P: smax(ell(P, (-1., 0, 1.6), (9.1, 8.7, 9.3))+.12*np.sin(np.arctan2(P[..., 1], P[..., 0])*16)*np.clip((3-P[..., 2])/4, 0, 1), -(P[..., 2]-.2-.55*P[..., 0]), .5), (-11, -10, -9), (10, 10, 12), .22, M['hair']))
+            maske = mat('maske', '#a8ecf4', .15, Alpha=.72, Coat_Weight=1.); hd.append(mesh('maske', lambda P: smax(ell(P, (6.3, 0, -3.4), (5.2, 4.3, 4.9)), -(P[..., 0]-4.6), .6), (3, -6, -10), (13, 6, 3), .2, maske)); hd.append(ball('ventil', (11.6, 0, -4.2), 1.5, G['steel'], 20)); hd.append(tube('strop', [(5.4, -4.2, -2.6), (1, -7.6, -1.4), (-4, -7.9, .5)], .35, G['paper']))
+            group(hd, Matrix.Translation((-13.5, -1.5, 27.6)) @ Matrix.Rotation(.98, 4, 'X') @ Matrix.Rotation(-pi/2+.18, 4, 'Y') @ Matrix.Scale(.62, 4))
+            tube('slange', [(-10.2, -6.5, 33), (-7, -10, 32), (2, -11, 27), (10, 13, 26), (17, 24, 24)], .55, G['paper'])
+            cube((20, 28, 13), (9, 7, 13), G['cab']); cube((20, 27, 36), (11, 5, 8.5), G['dark'], bev=1.); cube((20, 21.8, 36.6), (9.6, .3, 6.6), mat('skaerm', '#06281c', 1., Specular_IOR_Level=0.)); [cyl((13+i*3, 20.6, 22), .8, .8, LIQ[i % 3], (pi/2, 0, 0)) for i in range(5)]
+            cyl((-31, 16, 27), .5, 54, G['steel']); cyl((-31, 16, 53), .4, 9, G['steel'], (0, pi/2, 0)); cube((-27.5, 15, 46.4), (3.4, 1.1, 4.8), G['glass'], bev=1.); cube((-27.5, 14.6, 44.8), (2.9, 1., 2.8), G['pink'], bev=.8); cyl((-27.5, 15, 51.8), .9, 1.6, G['steel']); tube('drop', [(-27.5, 14, 41), (-26, 10, 34), (-18, 4, 27), (-8, -4, 26)], .28, G['paper'])
+            cube((64, 40, 20), (10, 10, 20), G['cab']); flask(62, 34, 40, 1.4, 1); shelf(-52, 55, 38, 14); shelf(-8, 55, 47, 11)
+    if JOB[0] == '5':                                    # klonen med sprøjten
+        look((3, -66, 27), (3.5, 0, 25.6), 40); world('#123a44', .4); area((24, -34, 4), (2, 0, 26), 17000, 8, '#5dffc0'); area((-34, 26, 46), (0, 0, 26), 32000, 12, '#4fe0ff'); area((-16, -44, 48), (0, 0, 27), 30000, 12, '#e6fff6'); klon()
+        root, w = build(dict(STAND, yaw=.52, hyaw=-.42, nod=.08, mouth=.25, smil=1.7 if 'b' not in JOB else 1.7, vred=1.05, blink=.30 if 'b' not in JOB else 1., arm2=1.15, elbow2=1.0, arm=.2, elbow=.4, tail=[2, 0])); place(root, w, Matrix.Translation((-8, 0, -24.5))); bpy.context.view_layer.update()
+        hs = [o for o in bpy.data.objects if o.name.startswith('hand')]; cs = [sum((o.matrix_world @ v.co for v in o.data.vertices), Vector())/len(o.data.vertices) for o in hs]; c = min(cs, key=lambda q: q.y); print('haand', c)
+        g = sproejte(2.1, 13.); g.matrix_world = Matrix.Translation(c+Vector((.2, -2.2, -3.))) @ Matrix.Rotation(.30, 4, 'Y')
+    if JOB[0] == '6':                                    # ind i sprøjten
+        look((0, -96, 26), (0, 0, 17), 36); world('#17405a', .5)
+        if 'k' in JOB:
+            klon(); area((40, -40, 30), (0, 0, 20), 60000, 12, '#6dffb0'); area((-30, 40, 60), (0, 0, 20), 80000, 12, '#6fe4ff'); area((-20, -60, 50), (0, 0, 20), 95000, 14, '#e6fff6')
+            root, w = build(dict(t1=.5, b1=.9, t2=-.3, b2=.9, lean=.2, arm=2.3, elbow=.4, arm2=.9, elbow2=.9, yaw=.8, hyaw=-.2, mouth=.7, smil=1.6, vred=1., sway=6, tail=[4, 14])); place(root, w, Matrix.Translation((0, 0, -9)) @ Matrix.Scale(.72, 4))
+        else:
+            cube((0, 0, -1), (200, 60, 1), G['steel'], bev=0); area((-40, -40, 60), (0, 0, 8), 90000, 18, '#9fdcff'); area((50, 40, 40), (0, 0, 8), 60000, 14, '#5dffa0'); point((14, -4, 12), 9000, '#6dff8a', 6); room_b = cube((0, 62, 40), (200, 1, 60), G['wall'], bev=0)
+            for i in range(-6, 7): cube((i*22, 60.5, 40), (.4, .4, 60), G['dark'], bev=0)
+            g = sproejte(9.5, 50, .55); g.matrix_world = Matrix.Translation((31, 0, 11)) @ Matrix.Rotation(.10, 4, 'Z') @ Matrix.Rotation(-pi/2, 4, 'Y')      # nålen mod venstre, hvor klonen står
+            for x, q in ((-52, 1), (-41, 2), (58, 0)): flask(x, 38, 0, 2., q)
+            cube((44, 36, 1.), (13, 9, 1.), G['paper']); tubes(40, 34, 2, 5)
+    if JOB[0] == '7':                                    # mikroskopet
+        look((5, -98, 33), (5, 0, 26.5), 37); world('#41609e', .5); area((-30, -60, 60), (-16, 0, 30), 60000, 16, '#ffe6d0'); area((30, 40, 60), (10, 0, 26), 60000, 14, '#6fd0ff'); area((-60, 20, 50), (-20, 0, 30), 40000, 14, '#ff5a7a')
+        if 'f' in JOB:
+            only(0); root, w = build(dict(STAND, yaw=.62, hyaw=-.28, nod=.02, lean=.08, mouth=.4, smil=1.3, vred=.5, arm=.5, elbow=1.1, tail=[1, 0])); K = .70; w = place(root, w, Matrix.Translation((-19, 6, -2)) @ Matrix.Scale(K, 4)); pip(w, .45, -.30, K)
+        else:
+            room(66); bench(4, 40, 70); shelf(-46, 60, 50, 24); shelf(46, 60, 50, 24); cube((22, -4, 9), (30, 14, 1.2), G['wood']); cube((22, -4, 4), (28, 12, 4.4), G['cab'])
+            for x, q in ((-34, 2), (-22, 0), (64, 1)): flask(x, 36, 21, 1.5, q)
+            tubes(6, 36, 21, 6); hv, gu, li = mat('hvid', '#eef4fb', .25, Coat_Weight=.6), M['gold'], glow('linse', '#4fa8ff', 1.2); X = 26
+            cube((X, -4, 11.4), (11, 8, 1.4), hv, bev=.9); cube((X+8.5, -4, 21), (1.9, 3, 9.6), hv, bev=.8); cube((X+3, -4, 31), (7, 2.8, 2.2), hv, (0, -.35, 0), .8); cube((X-2, -4, 19), (7.5, 6, .7), G['dark'], bev=.2); cube((X-2, -5, 19.9), (4, 1.4, .15), G['glass'], bev=0); cyl((X-2, -4, 15.4), 2.2, 4, li)
+            tb = [cyl((0, 0, -1), 3.5, 14, hv), cyl((0, 0, -4.5), 3.75, 1.3, gu), cyl((0, 0, 3), 3.75, 1.3, gu), cyl((0, 0, 7.8), 2.5, 4.4, G['dark']), cyl((0, 0, 10.2), 2.9, 1.2, gu), cyl((0, 0, -9), 3.0, 2.4, G['steel']), cyl((-1.2, 0, -12), 1.5, 4.2, gu, r2=1.6), cyl((-1.2, 0, -14.4), 1.1, .8, li), cyl((2.2, 0, -11), 1.2, 3., G['steel'])]; group(tb, Matrix.Translation((X-2, -4, 35.6)) @ Matrix.Rotation(-.0, 4, 'Y'))
+            for y in (-7.6,): cyl((X+8.5, y, 20), 2.6, 1.6, gu, (pi/2, 0, 0)); cyl((X+8.5, y-1, 20), 1.5, 1.6, G['dark'], (pi/2, 0, 0))
+            for i in range(4): cube((2+i*3.4, -10-i, 10.3+i*.02), (3.4, 2.6, .05), G['paper'], (0, 0, i*.4), 0)
     def save(n): s.render.filepath = f'{OUT}/{JOB}_{n}.png'; bpy.ops.render.render(write_still=True)
     save('farve')
     def over(kind):                                      # hjælpebilleder til tuschstregerne

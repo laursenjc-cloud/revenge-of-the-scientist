@@ -45,6 +45,7 @@
   #ltabs button[aria-pressed=true]{border-color:#ffc24a;color:#fff;background:#2a2a4c} #lab #ldone{background:#ffc24a;color:#241400;border-color:#ffc24a}
   #lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7em;width:min(100%,64em)} #lgrid.foes{grid-template-columns:repeat(4,minmax(0,1fr))}
   #lsub{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center} #lab #lsub button{display:flex;align-items:center;gap:.4em;padding:.25em .7em} #lsub canvas{width:1.7em;height:1.7em;cursor:inherit} #lsub button[aria-pressed=true]{border-color:var(--c)!important;color:#fff!important;background:#2a2a4c!important}
+  #hist{font:700 clamp(13px,2.3vmin,30px) 'Pixelify Sans',monospace;padding:10px 18px;border:0;border-bottom:5px solid #9a6a08;border-radius:6px;background:#ffd84a;color:#2a1a02;cursor:pointer} #hist:focus-visible{outline:3px solid #fff} .touch #hist{align-self:center;margin:0;padding:8px 14px}
   #konb{font:700 clamp(13px,2.3vmin,30px) 'Pixelify Sans',monospace;padding:10px 18px;border:0;border-bottom:5px solid #4b2a8a;border-radius:6px;background:#9a6cf0;color:#12062a;cursor:pointer} #konb:focus-visible{outline:3px solid #fff} .touch #konb{align-self:center;margin:0;padding:8px 14px;font-size:clamp(13px,3.2vmin,24px)}
   .pad button:focus{outline:3px solid #fff!important;outline-offset:3px}
   #kon{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:.7em;padding:1em;overflow:auto;background:#070a18f2;z-index:3} #kon h2,#kon p{margin:0} #kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5em,1fr));gap:.6em;width:100%;max-width:74em}
@@ -67,6 +68,8 @@
   html:not(.pad) .touch #set{display:none}
   .touch #menu{background:radial-gradient(#070a18f7 40%,#070a18dd 100%)} .touch kbd{align-self:center}
 </style>
+<link rel="stylesheet" href="tegneserie-skrift.css">
+<link rel="stylesheet" href="tegneserie.css">
 </head>
 <body>
 <div id="wrap" class="title">
@@ -77,7 +80,7 @@
     <p id="sub">Du er Dr. Foxenfield. Dine kulturer er muteret og har taget laboratoriet. Tag det tilbage.</p>
     <div id="keys"></div>
     <div id="levels" class="row" aria-label="Vælg bane"></div>
-    <div class="row" id="main"><button id="go">Start</button><button id="labb"></button><button id="konb">Prøvebaner</button></div>
+    <div class="row" id="main"><button id="go">Start</button><button id="labb"></button><button id="konb">Prøvebaner</button><button id="hist" type="button">Historie</button></div>
     <div class="row"><button id="set">Skift taster</button><button id="svaer"></button><button id="gfx"></button><button id="fps"></button><button id="full">Fuld skærm</button></div>
   </div>
   <div id="lab" role="dialog" aria-label="Laboratoriet">
@@ -1691,7 +1694,7 @@ function touchHud(){
 
 /* ================= MENU OG STYRING ================= */
 const LAST=ORDER[ORDER.length-1], runs=[];
-function play(ready){ if(window.KON?.on||$('kon').style.display==='flex') return; if($('lab').style.display==='flex') return; audioOn(); if(won&&!ready) return openLab(true); if(won) loadLevel(nextLv()); playing=started=true; $('menu').style.display='none'; $('go').blur(); avg=Math.min(avg,14); }
+function play(ready){ if(TS.on) return; if(TS.before(ready)) return; if(window.KON?.on||$('kon').style.display==='flex') return; if($('lab').style.display==='flex') return; audioOn(); if(won&&!ready) return openLab(true); if(won) loadLevel(nextLv()); playing=started=true; $('menu').style.display='none'; $('go').blur(); avg=Math.min(avg,14); if(pad.on) pad.block=pad.was.slice(); }
 function pause(msg,btn='Fortsæt'){ if(window.KON?.on) return KON.pause(); playing=false; wheel=null; held.clear(); mask=0; for(const k in input) input[k]=0; $('sub').textContent=msg; $('go').textContent=btn; $('keys').style.display=won?'none':''; saveLab(); showWallet(); $('menu').style.display=''; fingers.clear(); }
 function win(){
   won=true; const f=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`, total=itemSpawns.filter(i=>i.k==='dish').length, TITLES=['Studentermedhjælper','Ph.d.-studerende','Postdoc','Professor','Nobelprismodtager'];
@@ -1841,7 +1844,7 @@ addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey&&(!alt||/^(Tab|F\d|Escape)/.test(e.code))) return;
   if(e.altKey) e.preventDefault();
   const k=actionOf(e.code);
-  if(!playing&&(e.code==='Enter'||e.code==='Space')&&['set','full','labb','svaer','gfx','fps'].includes(e.target.id)) return;
+  if(!playing&&(e.code==='Enter'||e.code==='Space')&&['set','full','labb','konb','hist','svaer','gfx','fps'].includes(e.target.id)) return;
   if(k||e.code==='Enter') e.preventDefault();
   if(e.repeat) return;
   if(k==='mute'){ muted=!muted; return; }
@@ -1866,7 +1869,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=8;                      // sættes af windows/udgiv.mjs
+const UDGAVE=9;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
@@ -1882,6 +1885,7 @@ function padFrame(dt){
   const q=readPad(); if(!q){ if(padSeen){ padSeen=false; if(pad.on){ if(playing) pause('Controlleren er koblet fra'); setPad(false); } } return; } padSeen=true;
   const active=q.b.some(Boolean)||Math.hypot(...q.l)>.3||Math.hypot(...q.r)>.3; if(!pad.on){ if(!active||document.hidden) return; pad.ps=q.ps; setPad(true); } if(pad.ps!==q.ps){ pad.ps=q.ps; showKeys(); }
   const b=q.b.map((v,i)=>{ if(!v) pad.block[i]=false; return v&&!pad.block[i]; }), hit=i=>b[i]&&!pad.was[i]; pad.l=q.l; pad.r=q.r;
+  if(TS.on){ TS.pad(b,pad.was); pad.was=q.b.slice(); return; }
   if(atTitle()){ titleText(); if(b.some((v,i)=>v&&!pad.was[i])) leaveTitle(); pad.was=q.b.slice(); return; }
   if(waitPad){ const i=b.findIndex((v,i)=>v&&!pad.was[i]&&i!==16); if(i>=0) bindPad(i); pad.was=q.b.slice(); return; }
   if(!playing){ padMenu(q,b,hit,dt); pad.was=q.b.slice(); if(playing) pad.block=q.b.slice(); return; }      // en knap fra menuen må ikke også virke i spillet, før den er sluppet
@@ -1949,5 +1953,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 </script>
 <script src="koncepter.js"></script>
 <script src="baner.js"></script>
+<script src="tegneserie.js"></script>
 </body>
 </html>

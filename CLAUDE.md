@@ -19,3 +19,4 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Knoglebroen lægges i sigteretningen, aldrig længere væk end et hop (`boneSpot`).
 - Sværhedsgrader ligger i `MODES`. De gælder fra banens start.
 - Mus og tastatur, controller og touch skal alle virke. Taster (`binds`) og controllerknapper (`padBinds`) kan ændres hver for sig.
+- Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper.
