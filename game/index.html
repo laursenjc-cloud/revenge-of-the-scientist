@@ -1598,6 +1598,7 @@ function touchDown(e){
 function touchMove(e){ const f=fingers.get(e.pointerId); if(!f) return; [f.x,f.y]=local(e);
   if(f.role==='move'){ const d=Math.hypot(f.x-f.x0,f.y-f.y0), m=STICK*1.25; if(d>m){ f.x0=f.x-(f.x-f.x0)/d*m; f.y0=f.y-(f.y-f.y0)/d*m; } } }   // pinden følger med fingeren
 const touchUp=e=>fingers.delete(e.pointerId);
+const AIML=130;                     // sigtekornets faste afstand på controller og touch, uanset hvor langt pinden skubbes
 function touchFrame(){
   const m=finger('move'), a=finger('aim'), q=tIn; q.l=q.r=q.d=q.s=0; let on=!!finger('jump');
   if(m){ const dx=(m.x-m.x0)/STICK, dy=(m.y-m.y0)/STICK; if(dx<-.28) q.l=1; if(dx>.28) q.r=1; if(dy>.62&&Math.abs(dy)>Math.abs(dx)) q.d=1; upHeld=dy<(upHeld?-.42:-.6); on||=upHeld; } else upHeld=false;
@@ -1607,8 +1608,8 @@ function touchFrame(){
   q.u=+on; q.f=+flying;
   if(a&&respawnT<=0){
     q.s=1; const x=P.x, y=P.y-28, dx=a.x-a.x0, dy=a.y-a.y0, d=Math.hypot(dx,dy); let t;
-    if(d>11){ const g=Math.atan2(dy,dx); const l=sel===2?120:60+Math.min(1,(d-11)/38)*200; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; }
-    else t=[x+P.face*170,y];
+    if(d>11){ const g=Math.atan2(dy,dx); t=[x+Math.cos(g)*AIML,y+Math.sin(g)*AIML]; }
+    else t=[x+P.face*AIML,y];
     mouse.x=t[0]-cam.x; mouse.y=t[1]-cam.y; mouse.on=true;
   } else mouse.on=false;
   for(const k in q) input[k]=q[k]||+[...held].some(c=>actionOf(c)===k);
@@ -1804,7 +1805,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=6;                      // sættes af windows/udgiv.mjs
+const UDGAVE=7;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
@@ -1835,8 +1836,8 @@ function padFrame(dt){
 }
 function padAim(){ if(L.sp) return;               // højre pind sigter; slippes den, skyder hun lige ud. Spillet må aldrig selv søge mod en fjende
   const x=P.x, y=P.y-28, [rx,ry]=pad.r, m=Math.hypot(rx,ry); let t;
-  if(m>.12){ const g=Math.atan2(ry,rx), l=sel===2?120:70+m*150; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; }
-  else t=[x+(input.r?1:input.l?-1:P.face)*130,y];
+  if(m>.12){ const g=Math.atan2(ry,rx); t=[x+Math.cos(g)*AIML,y+Math.sin(g)*AIML]; }
+  else t=[x+(input.r?1:input.l?-1:P.face)*AIML,y];
   mouse.x=t[0]-cam.x; mouse.y=t[1]-cam.y; mouse.on=true;
 }
 function padMenu(q,b,hit,dt){

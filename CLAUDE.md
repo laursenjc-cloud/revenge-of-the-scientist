@@ -14,6 +14,7 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Stamceller har uendelige skud. De andre våben løber tør og lader selv op.
 - Hop-tasten: tryk er hop, nyt tryk i luften er dobbelthop (når det er låst op), hold inde er flyvning.
 - Ingen autosigte: skud går lige ud eller derhen, spilleren sigter. Kun T-celler søger selv, for det er deres evne.
+- Sigtekornet har fast afstand på controller og touch (`AIML`). Kun i Blodbanen flyttes det frit.
 - Knoglebroen lægges i sigteretningen, aldrig længere væk end et hop (`boneSpot`).
 - Sværhedsgrader ligger i `MODES`. De gælder fra banens start.
 - Mus og tastatur, controller og touch skal alle virke. Taster (`binds`) og controllerknapper (`padBinds`) kan ændres hver for sig.

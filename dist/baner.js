@@ -28,7 +28,7 @@ function ouch(){ const a=P.hp, b=P.shield; hurt(0); P.vx=P.vy=0; return a!==P.hp
 const aided=()=>touch||pad.on;
 function aim(x,y,c,def){             // vinkel og afstand til det, der sigtes på. På controller og touch: pindens retning, ellers lige ud
   if(!aided()) return mouse.on?{a:Math.atan2(mouse.y+cam.y-y,mouse.x+cam.x-x),l:Math.hypot(mouse.x+cam.x-x,mouse.y+cam.y-y)}:{a:def,l:150};
-  const bone=mode.bone&&sel===2, a=c.drag??def, l=bone?70:140;
+  const a=c.drag??def, l=AIML;
   if(pad.on){ mouse.x=x+Math.cos(a)*l-cam.x; mouse.y=y+Math.sin(a)*l-cam.y; mouse.on=true; } else mouse.on=false; return {a,l};
 }
 function fire(x,y,q,vx=0){ if(!spend()) return; const w=CELLS[sel], k=sel; for(const d of P.multi?[-1,0,1]:k===3&&up('s3')?[-.7,.7]:[0]){ const a=q.a+d*.15; shots.push({x,y,vx:Math.cos(a)*w.v*1.15+vx,vy:Math.sin(a)*w.v*1.15,t:k===3?1.7:1.4,k,through:k===0?up('s0'):0,d:mode.bone&&k===2&&d===0?clamp(q.l,2,32):0}); } puff(x,y,3,w.c,70,{a:q.a,g:0}); shotSound(k); }
