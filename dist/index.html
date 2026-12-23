@@ -12,6 +12,7 @@
   #wrap{position:relative;flex:none}
   canvas{cursor:none;touch-action:none;display:block;width:100%;height:100%}
   #menu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(#070a18f2 25%,#070a18a6 75%);cursor:pointer;padding:12px;box-sizing:border-box}
+  .udg{position:absolute;left:12px;top:12px;padding:5px 11px;border:2px solid #3b4a80;border-radius:6px;background:#0c1230;color:#ffe9b0;font:700 clamp(13px,2.3vmin,28px)/1.2 ui-monospace,Consolas,monospace;text-align:left} .touch .udg{left:8px;top:6px;padding:3px 8px;font-size:11px} .udg i{font-style:normal;color:#7dffb0} .udg i.ny{color:#ffb04a}
   #intro{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5vmin;padding:16px;box-sizing:border-box;text-align:center;cursor:pointer;background:radial-gradient(#070a18d9 20%,#070a1870 80%)}
   .title #intro{display:flex} .title #menu{display:none!important}
   #intro h1{margin:0;line-height:1.05;font-size:clamp(34px,11vmin,170px);color:#ff6b9d;text-shadow:0 .06em 0 #6b1440,0 0 .5em #ff2f7a88} #intro h1 span{display:block;font-size:.5em;color:#8fe8ff;text-shadow:0 .06em 0 #123a5c}
@@ -21,7 +22,7 @@
   #keys{display:grid;grid-template-columns:auto auto;gap:6px 14px;text-align:left;font-size:clamp(13px,2.3vmin,32px);margin-bottom:20px}
   kbd{font:inherit;background:#27315a;border-bottom:3px solid #121836;border-radius:4px;padding:1px 9px;justify-self:end}
   #go{font:700 clamp(17px,3vmin,42px) 'Pixelify Sans',monospace;padding:10px 32px;border:0;border-bottom:5px solid #a35d08;border-radius:6px;background:#ffc24a;color:#241400;cursor:pointer}
-  #quit{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #8a3a4a;border-radius:6px;background:#2a1220;color:#ffd0d4;cursor:pointer} #quit:focus-visible{outline:3px solid #fff} #udg{position:absolute;right:12px;bottom:8px;font-size:13px;opacity:.6}
+  #quit{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #8a3a4a;border-radius:6px;background:#2a1220;color:#ffd0d4;cursor:pointer} #quit:focus-visible{outline:3px solid #fff}
   #full{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #4a5a94;border-radius:6px;background:#141b3a;color:#cfe0ff;cursor:pointer}
   #menu .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
   #levels{margin-bottom:12px}
@@ -72,6 +73,7 @@
 <div id="wrap" class="title">
   <canvas id="c" aria-label="Revenge of the Scientist, et platformspil"></canvas>
   <div id="menu">
+    <div class="udg" id="udg"><span></span><i></i></div>
     <h1>REVENGE OF THE SCIENTIST</h1>
     <p id="sub">Du er Dr. Foxenfield. Dine kulturer er muteret og har taget laboratoriet. Tag det tilbage.</p>
     <div id="keys"></div>
@@ -91,7 +93,7 @@
     <div id="kbtn" class="row"></div>
     <div id="kgrid"></div>
   </div>
-  <div id="intro"><h1><span>Dr. Foxenfield i</span>REVENGE OF THE SCIENTIST</h1><p id="enter">Tryk Enter for at fortsætte</p></div>
+  <div id="intro"><h1><span>Dr. Foxenfield i</span>REVENGE OF THE SCIENTIST</h1><p id="enter">Tryk Enter for at fortsætte</p><div class="udg"><span></span><i></i></div></div>
   <div id="binds">
     <h2>Skift taster</h2>
     <p id="bmsg"></p>
@@ -1788,6 +1790,12 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
   return {b,l:st(a[0],a[1]),r:st(a[2],a[3]),ps};
 }
 let padSeen=false;
+/* ---------- udgave ---------- */
+const UDGAVE=5;                      // sættes af windows/udgiv.mjs
+const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
+function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
+showVersion();
+if(location.protocol==='file:') fetch('https://raw.githubusercontent.com/laursenjc-cloud/revenge-of-the-scientist/main/dist/udgave.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{ if(m.udgave>udgave) showVersion(`${m.udgave} er klar, genstart`,true); else showVersion('nyeste'); }).catch(()=>showVersion('ikke tjekket (intet internet)',true));      // linket i browseren er altid den nyeste
 /* ---------- titelskærm ---------- */
 const atTitle=()=>$('wrap').classList.contains('title');
 function leaveTitle(){ if(!atTitle()) return; $('wrap').classList.remove('title'); audioOn(); tone(520,.12,'triangle',.1,780); tone(780,.22,'triangle',.08,1040); }
@@ -1864,6 +1872,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 </script>
 <script src="koncepter.js"></script>
 <script src="baner.js"></script>
-<script>$('quit').addEventListener('click',e=>{ e.stopPropagation(); saveLab(); window.close(); }); { const u=document.createElement('div'); u.id='udg'; u.textContent='Udgave '+(new URLSearchParams(location.search).get('u')||''); $('menu').append(u); }</script>
+<script>$('quit').addEventListener('click',e=>{ e.stopPropagation(); saveLab(); window.close(); });</script>
 </body>
 </html>
