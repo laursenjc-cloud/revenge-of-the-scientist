@@ -2,7 +2,7 @@
 Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 
 - Ret kun i `game/`. Kør derefter `npm run udgiv` i `windows/`, og commit både `game/` og `dist/`. Et push til `main` er en udgivelse: installerede programmer henter `dist/` ved næste start.
-- `index.html`: motor (egen WebGL2-tegning, `GLCanvas`), sideværts baner, menu, laboratorium, input. `baner.js`: Mikroskopskibet, Nattevagten og Blodbanen (`SP`). `hjernen.js`: Hjernen. `koncepter.js`: prøvebaner. `hero*.js` og `hero.webp`: figurbilleder fra Blender.
+- `index.html`: motor (egen WebGL2-tegning, `GLCanvas`), sideværts baner, menu, laboratorium, input. `baner.js`: Mikroskopskibet, Nattevagten og Blodbanen (`SP`). `hjernen.js`: Hjernen. `nerven.js`: Nervebanen (deler skud, fjender og tegning med Hjernen). `koncepter.js`: prøvebaner. `hero*.js` og `hero.webp`: figurbilleder fra Blender.
 - `LEVELS` har faste indeks, fordi fremskridt gemmes efter dem. Rækkefølgen styres af `ORDER`. Nye baner tilføjes sidst i `LEVELS`.
 - Hæv `SHELL` i både `udgiv.mjs` og `main.js`, hvis spillet kræver et nyere program.
 - Sæt `window.TEST_GL=1` før indlæsning for at teste WebGL uden rigtigt grafikkort.

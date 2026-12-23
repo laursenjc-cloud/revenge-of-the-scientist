@@ -1,4 +1,4 @@
-"""Dr. Foxenfield i løb og hop set bagfra (til Hjernen).
+"""Dr. Foxenfield i løb og hop set bagfra (til Hjernen og Nervebanen).
 Brug: python bagfra.py <mappe> <del> <antal dele>, derefter python bagfra.py <mappe> pak"""
 import sys, os, json, math, base64; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sin, cos, pi = math.sin, math.cos, math.pi; OUT = sys.argv[1]; F = {}
@@ -9,6 +9,8 @@ for i in range(2): F[f'hop{i}'] = dict(t1=1.05, b1=1.5, t2=-.25, b2=.8, lean=.16
 for i in range(3): a = i/3*2*pi; F[f'fald{i}'] = dict(t1=.55, b1=.5, t2=.05, b2=.45, lean=.1, arm=2.3+.12*sin(a), elbow=.4, sway=8+sin(a), tail=[8+sin(a), 13+3*cos(a)], wave=a, yaw=0, hyaw=0)
 for i in range(3): a = i/3*2*pi; F[f'svaev{i}'] = dict(t1=.25, b1=.7, t2=-.2, b2=.9, lean=.34, arm=1.5+.1*sin(a), elbow=.2, sway=10+1.5*sin(a), tail=[9+sin(a), 9+3*cos(a)], wave=a, yaw=0, hyaw=0)
 F['land0'] = dict(t1=1.15, b1=1.75, t2=.7, b2=1.6, lean=.42, arm=.6, elbow=.8, sway=7, tail=[3, 8], wave=0, yaw=0, hyaw=0)
+for i in range(4): a = i/4*2*pi; F[f'skin{i}'] = dict(t1=.95, b1=1.15, t2=-.15, b2=.95, lean=.3, arm=1.45+.12*sin(a), elbow=.35, sway=9+1.5*sin(a), tail=[8+sin(a), 11+3*cos(a)], wave=a, yaw=.55, hyaw=-.3)      # på skinnen i Nervebanen
+F['duk0'] = dict(t1=1.75, b1=2.35, t2=.95, b2=2.2, lean=.85, arm=.9, elbow=.9, sway=10, tail=[10, 14], wave=1, yaw=.45, hyaw=-.2)
 W0, H0, PX = 76, 96, 6
 if sys.argv[2] != 'pak':
     from fox import *
