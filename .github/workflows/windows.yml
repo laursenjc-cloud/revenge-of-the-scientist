@@ -1,0 +1,29 @@
+# Bygger og prøvekører programmet på en Windows-maskine og lægger zip-filen under Releases.
+name: Windows-udgave
+on:
+  push:
+    branches: [main]
+    paths: ['dist/**', 'windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: windows
+jobs:
+  byg:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults: {run: {shell: bash, working-directory: windows}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci --ignore-scripts && node node_modules/electron/install.js
+      - run: node build.mjs
+      - run: node test.js
+      - name: Læg zip-filen op
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          n=$(node -p "require('../dist/udgave.json').udgave"); z=Revenge-of-the-Scientist-Windows.zip
+          (cd ../ud && 7z a -tzip -mx=7 "$z" "Revenge of the Scientist" > /dev/null)
+          if gh release view "v$n" > /dev/null 2>&1; then gh release upload "v$n" "../ud/$z" --clobber
+          else gh release create "v$n" "../ud/$z" --target "$GITHUB_SHA" --title "Udgave $n" --notes "Hent zip-filen, pak den ud, og start Revenge of the Scientist.exe."; fi

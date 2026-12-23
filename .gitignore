@@ -1,0 +1,4 @@
+node_modules/
+ud/
+*.blend1
+__pycache__/

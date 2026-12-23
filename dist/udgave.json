@@ -1,0 +1,16 @@
+{
+ "udgave": 1,
+ "shell": 1,
+ "files": {
+  "baner.js": "b3dcf2f5ba948719f7b3944f82a24737f91b2f366699578f9318fea0a8304c05",
+  "font-licens.txt": "8ed5cd9e189e30dfdb0df2d5c2771556b50e9d502d899221328c3245caf8423c",
+  "hero.js": "e7e889f3c33f8873121e08c8be4b28e1c4a34941980713e9fef23ba6f5467177",
+  "hero.webp": "de8c6273aab8b0a01d24e5925ed6b38a2972c2950fe99cfce7e06a245ffe405c",
+  "hero2.js": "6e9de7295317fe6c59c8d4d2fce7ad1821f04148a19abf47db41be912559d48d",
+  "index.html": "cdb80fd82cedb7f0fbdc98345269e58f39d6cd1dcac8935c2cd00dc751abe5e5",
+  "koncepter.js": "dd7adb9aea8f4bd2ff5c41c811051edcad7458a0acaedf1847c6d718c4d14bee",
+  "pixelify-sans-latin-400-normal.woff2": "d830612ac9131788ebae754b9268f83f7c1d3ffa9bc0f9a5514207a8283fe71e",
+  "pixelify-sans-latin-600-normal.woff2": "9ee47c039a991caea6072eecfe03cf36debf4f70bb2566bd602b9eada1ab1112",
+  "pixelify-sans-latin-700-normal.woff2": "c836cfa5c0e9d62ea9b890e0418d52a6004149090a521cd198a8c09f5d5ab893"
+ }
+}

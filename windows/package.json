@@ -1,0 +1,15 @@
+{
+  "name": "revenge-of-the-scientist",
+  "private": true,
+  "scripts": {
+    "udgiv": "node udgiv.mjs",
+    "byg": "node build.mjs",
+    "test": "node test.js"
+  },
+  "devDependencies": {
+    "@fontsource/pixelify-sans": "^5.0.0",
+    "electron": "45.8.2",
+    "playwright-core": "^1.50.0",
+    "resedit": "^2.0.0"
+  }
+}
