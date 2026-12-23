@@ -64,7 +64,7 @@
   .touch #levels,.touch #menu .row{grid-column:2;margin:0} .touch #levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .touch #menu .row:last-child{gap:6px;flex-wrap:nowrap} .touch #menu .row:last-child button{margin:0;padding:9px 7px;white-space:nowrap;font-size:clamp(10px,2.7vmin,20px)}
   .touch #levels button{min-width:0;padding:8px 3px;font-size:clamp(10px,2.9vmin,20px)} .touch #labb{padding:11px 14px;font-size:clamp(13px,3.2vmin,24px)} .touch #go{padding:11px 30px;font-size:clamp(18px,4.6vmin,34px)}
-  .touch #set{display:none}
+  html:not(.pad) .touch #set{display:none}
   .touch #menu{background:radial-gradient(#070a18f7 40%,#070a18dd 100%)} .touch kbd{align-self:center}
 </style>
 </head>
@@ -1687,18 +1687,32 @@ defaults();
 try{ const v=JSON.parse(localStorage.getItem('foxenfield-taster')); if(v) for(const [k] of ACTIONS) if(typeof v[k]?.code==='string'&&typeof v[k]?.name==='string') binds[k]=v[k];
   if(v&&!v.c4) for(const [code,name] of [['Digit5','5'],['Digit6','6'],['KeyQ','Q'],['KeyG','G']]) if(!Object.keys(binds).some(k=>k!=='c4'&&binds[k].code===code)){ binds.c4={code,name}; break; }      // gemte taster fra før antistofferne
 }catch{}
-const label=k=>pad.on&&PADKEY[k]?PADKEY[k][+pad.ps]:binds[k].name;
-const PADKEY={l:['Venstre pind','Venstre pind'],r:['Venstre pind','Venstre pind'],u:['A','✕'],d:['Pind ned','Pind ned'],s:['RT','R2'],f:['LT','L2'],dash:['RB','R1'],wheel:['LB','L1'],pause:['Menu','Options']};      // [Xbox, PlayStation]
+const label=k=>pad.on&&padBinds[k]!==undefined?PADN[padBinds[k]][+pad.ps]:pad.on&&PADKEY[k]?PADKEY[k]:binds[k].name;
+const PADKEY={l:'Venstre pind',r:'Venstre pind',d:'Pind ned'};
+/* knapper på controlleren: handling -> knapnummer. Pinde og styrekryds ligger fast */
+const PADN=[['A','✕'],['B','○'],['X','□'],['Y','△'],['LB','L1'],['RB','R1'],['LT','L2'],['RT','R2'],['View','Create'],['Menu','Options'],['L3','L3'],['R3','R3'],['Kryds op','Kryds op']];      // [Xbox, PlayStation]
+const PADACT=[['u','Hop',0],['s','Skyd',7],['f','Flyv / særlig evne',6],['dash','Dash',5],['wheel','Våbenhjul',4],['next','Næste våben',2],['pause','Pause',9]], PADEXTRA={1:'dash',3:'wheel'};      // ekstra knapper, indtil de bruges til noget andet
+let padBinds={}, waitPad=null;
+const padDefaults=()=>{ padBinds=Object.fromEntries(PADACT.map(([k,,i])=>[k,i])); };
+padDefaults(); try{ const v=JSON.parse(localStorage.getItem('foxenfield-knapper')), n=PADACT.map(([k])=>v[k]); if(n.every(i=>Number.isInteger(i)&&PADN[i])&&new Set(n).size===n.length) for(const [k] of PADACT) padBinds[k]=v[k]; }catch{}
+const padAct=i=>PADACT.find(([k])=>padBinds[k]===i)?.[0]||PADEXTRA[i];
+function bindPad(i){
+  const k=waitPad, nm=q=>PADACT.find(a=>a[0]===q)[1], old=padBinds[k], other=PADACT.map(a=>a[0]).find(q=>q!==k&&padBinds[q]===i); waitPad=null; if(!PADN[i]) return showBinds('Fortrudt.');
+  padBinds[k]=i; if(other) padBinds[other]=old; try{ localStorage.setItem('foxenfield-knapper',JSON.stringify(padBinds)); }catch{}
+  const n=q=>PADN[q][+pad.ps]; showBinds(`${nm(k)} er nu ${n(i)}.`+(other?` ${nm(other)} fik ${n(old)} i stedet.`:'')); showKeys();
+}
 const TOUCH_SIGN={'{l}  {r}':'VENSTRE PIND','{u}':'PIND OP','{s}':'HØJRE PIND','HOLD {f}':'HOLD PIND OP','{d}':'PIND NED','{dash}':'LYNET'};
 const signText=a=>pad.on?(a==='{l}  {r}'?'VENSTRE PIND':a.startsWith('TAST {c')?'HOLD '+label('wheel'):a.replace(/\{(\w+)\}/g,(_,k)=>label(k).toUpperCase())):touch?TOUCH_SIGN[a]||(a.startsWith('TAST {c')?'GLASSET ØVERST':a):a.replace(/\{(\w+)\}/g,(_,k)=>label(k).toUpperCase());
 const actionOf=code=>{ for(const k in binds) if(binds[k].code===code) return k; return ALT[code]; };
 function keyName(e){ const n={Space:'Mellemrum',ShiftLeft:'Shift',ShiftRight:'Højre Shift',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Enter:'Enter',Tab:'Tab',CapsLock:'Caps Lock',AltLeft:'Alt',AltRight:'Højre Alt',Backspace:'Backspace'}[e.code]; return n||(/^(Key|Digit)/.test(e.code)?(/^Digit/.test(e.code)?e.code.slice(5):e.key.toUpperCase()):e.key.length===1?e.key.toUpperCase():e.code); }
 const MOUSE=['Venstre klik','Musehjul-klik','Højre klik','Museknap 4','Museknap 5'];
-function showKeys(){ titleText();
+function showKeys(){ titleText(); $('set').textContent=pad.on?'Skift knapper':'Skift taster';
   const l=label, rows=pad.on?[['Venstre pind','løb, og ned for at dukke'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Højre pind','sigt. Slip den for at skyde lige ud'],[`${l('s')} / ${l('f')}`,'skyd / særlig evne'],[l('dash'),'dash, usårlig et øjeblik'],[l('wheel'),'tryk: næste våben. Hold: våbenhjul'],[l('pause'),'pause']]:touch?[['Venstre finger','løb. Skub op for at hoppe, ned for at dukke'],['Hold op','bliv ved med at holde, så flyver du'],['Højre finger','hold for at skyde lige ud, træk for at sigte'],['Lynet','dash, usårlig et øjeblik'],['Glas øverst','tryk for at skifte våben']]:[[`${l('l')} ${l('r')}`,'løb'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Mus','sigt med prikken'],[l('s'),'skyd stamceller (hold nede)'],[l('f'),'særlig evne i bane 2, 4 og 6. Flyver i de andre'],[CELLS.map((_,i)=>l('c'+i)).join(' '),'skift våben (eller musehjulet)'],[l('wheel'),'hold nede: våbenhjul, spillet står stille'],[l('dash'),'dash, usårlig et øjeblik'],[l('d'),'duk'],[`${l('pause')} / ${l('mute')} / ${l('full')}`,'pause / lyd / fuld skærm']];
   $('keys').replaceChildren(...rows.flatMap(([a,b])=>{ const k=document.createElement('kbd'), t=document.createElement('span'); k.textContent=a; t.textContent=b; return [k,t]; }));
 }
-function showBinds(msg='Klik på en knap, og tryk så den tast eller museknap, du vil bruge.'){
+function showBinds(msg=pad.on?'Vælg en handling, og tryk så på den knap, du vil bruge.':'Klik på en knap, og tryk så den tast eller museknap, du vil bruge.'){
+  $('binds').firstElementChild.textContent=pad.on?'Skift knapper på controlleren':'Skift taster';
+  if(pad.on){ const at=pad.at; $('bmsg').textContent=msg; $('blist').replaceChildren(...PADACT.flatMap(([k,name])=>{ const t=document.createElement('span'), b=document.createElement('button'); t.textContent=name; b.textContent=waitPad===k?'Tryk nu …':PADN[padBinds[k]][+pad.ps]; b.setAttribute('aria-label',name+': '+b.textContent); if(waitPad===k) b.className='wait'; b.onclick=()=>{ waitPad=k; showBinds(`Tryk på en knap til: ${name}. Styrekryds til siden fortryder.`); }; return [t,b]; })); pad.at=at; $('binds').querySelectorAll('button')[at]?.focus(); return; }
   $('bmsg').textContent=msg;
   $('blist').replaceChildren(...ACTIONS.flatMap(([k,name])=>{ const t=document.createElement('span'), b=document.createElement('button'); t.textContent=name; b.textContent=waiting===k?'Tryk nu …':binds[k].name; b.setAttribute('aria-label',name+': '+binds[k].name); if(waiting===k) b.className='wait'; b.onclick=()=>{ if(swallow){ swallow=false; return; } waiting=k; showBinds(`Vælg tast til: ${name}. Esc fortryder.`); }; return [t,b]; }));
 }
@@ -1718,9 +1732,9 @@ const showGfx=()=>{ $('gfx').textContent='Grafik: '+GFX.find(g=>g[0]===gfx)[1]; 
 $('gfx').addEventListener('click',e=>{ e.stopPropagation(); gfx=GFX[(GFX.findIndex(g=>g[0]===gfx)+1)%GFX.length][0]; saver=0; avg=12; try{ localStorage.setItem('foxenfield-grafik',gfx); }catch{} resize(); showGfx(); $('gfx').blur(); });
 $('fps').addEventListener('click',e=>{ e.stopPropagation(); showFps=!showFps; showGfx(); $('fps').blur(); });
 showGfx();
-$('set').addEventListener('click',e=>{ e.stopPropagation(); waiting=null; $('binds').style.display='flex'; showBinds(); });
-$('bdone').addEventListener('click',()=>{ if(swallow){ swallow=false; return; } waiting=null; $('binds').style.display='none'; });
-$('breset').addEventListener('click',()=>{ if(swallow){ swallow=false; return; } waiting=null; defaults(); try{ localStorage.removeItem('foxenfield-taster'); }catch{} showBinds('Tasterne er nulstillet.'); showKeys(); });
+$('set').addEventListener('click',e=>{ e.stopPropagation(); waiting=waitPad=null; if(pad.on) pad.at=0; $('binds').style.display='flex'; showBinds(); });
+$('bdone').addEventListener('click',()=>{ if(swallow){ swallow=false; return; } waiting=waitPad=null; $('binds').style.display='none'; });
+$('breset').addEventListener('click',()=>{ if(swallow){ swallow=false; return; } waiting=waitPad=null; if(pad.on) padDefaults(); else defaults(); try{ localStorage.removeItem(pad.on?'foxenfield-knapper':'foxenfield-taster'); }catch{} showBinds(pad.on?'Knapperne er nulstillet.':'Tasterne er nulstillet.'); showKeys(); });
 $('binds').addEventListener('mousedown',e=>{ if(waiting){ e.preventDefault(); swallow=e.button===0; bind('Mouse'+e.button,MOUSE[e.button]||'Museknap '+(e.button+1)); if(swallow) setTimeout(()=>swallow=false,400); } });
 showKeys();
 
@@ -1779,7 +1793,7 @@ addEventListener('blur',()=>{ if(playing) pause('Pause'); });
 /* ================= SPILCONTROLLER =================
    Xbox og PlayStation. Det sidst brugte (controller, mus/tastatur eller fingre) bestemmer, hvad skærmen viser. */
 function cycle(d){ const N=CELLS.length; for(let k=1;k<N;k++){ const i=(sel+(d>0?k:N-k))%N; if(cells[i]&&!P.dry[i]) return choose(i); } }
-function setPad(on){ if(on===pad.on) return; pad.on=on; document.documentElement.classList.toggle('pad',on); for(const k in input) input[k]=pad.inp[k]=0; held.clear(); fingers.clear(); mouse.on=false; if(wheel?.code==='pad') wheel=null; showKeys(); window.KON?.keys(); }
+function setPad(on){ if(on===pad.on) return; pad.on=on; document.documentElement.classList.toggle('pad',on); for(const k in input) input[k]=pad.inp[k]=0; held.clear(); fingers.clear(); mouse.on=false; if(wheel?.code==='pad') wheel=null; showKeys(); window.KON?.keys();  waiting=waitPad=null; if($('binds').style.display==='flex') showBinds(); }
 function readPad(){                  // giver knapper og pinde i standardrækkefølge, eller null
   let list=[]; try{ list=[...navigator.getGamepads()].filter(q=>q&&q.connected); }catch{ return null; } if(!list.length) return null;
   const busy=q=>q.buttons.some(b=>b.pressed), q=list.find(busy)||list.find(q=>q.index===pad.i)||list[0]; pad.i=q.index; pad.raw=q; const ps=/054c|dualsense|dualshock|playstation|wireless controller/i.test(q.id)&&!/xbox/i.test(q.id);
@@ -1790,7 +1804,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=5;                      // sættes af windows/udgiv.mjs
+const UDGAVE=6;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
@@ -1807,13 +1821,15 @@ function padFrame(dt){
   const active=q.b.some(Boolean)||Math.hypot(...q.l)>.3||Math.hypot(...q.r)>.3; if(!pad.on){ if(!active||document.hidden) return; pad.ps=q.ps; setPad(true); } if(pad.ps!==q.ps){ pad.ps=q.ps; showKeys(); }
   const b=q.b.map((v,i)=>{ if(!v) pad.block[i]=false; return v&&!pad.block[i]; }), hit=i=>b[i]&&!pad.was[i]; pad.l=q.l; pad.r=q.r;
   if(atTitle()){ titleText(); if(b.some((v,i)=>v&&!pad.was[i])) leaveTitle(); pad.was=q.b.slice(); return; }
+  if(waitPad){ const i=b.findIndex((v,i)=>v&&!pad.was[i]&&i!==16); if(i>=0) bindPad(i); pad.was=q.b.slice(); return; }
   if(!playing){ padMenu(q,b,hit,dt); pad.was=q.b.slice(); if(playing) pad.block=q.b.slice(); return; }      // en knap fra menuen må ikke også virke i spillet, før den er sluppet
-  const [lx,ly]=q.l, p=pad.inp, kon=window.KON?.on; p.l=+(b[14]||lx<-.3); p.r=+(b[15]||lx>.3); p.d=+(b[13]||ly>.62&&Math.abs(ly)>Math.abs(lx)); p.u=+!!b[0]; p.s=+!!b[7]; p.f=+!!b[6]; for(const k in input) input[k]=p[k];
-  if(hit(9)){ pad.was=q.b.slice(); pad.block=q.b.slice(); return pause('Pause'); }
-  if(hit(1)||hit(5)) dashReq=.12;
+  const [lx,ly]=q.l, p=pad.inp, kon=window.KON?.on, on=k=>b.some((v,i)=>v&&padAct(i)===k), press=k=>b.some((v,i)=>hit(i)&&padAct(i)===k); p.l=+(b[14]||lx<-.3); p.r=+(b[15]||lx>.3); p.d=+(b[13]||ly>.62&&Math.abs(ly)>Math.abs(lx)); p.u=+on('u'); p.s=+on('s'); p.f=+(on('f')||!kon&&!!L.sp&&on('u'));      // specialbanerne har intet hop, så dér giver begge knapper evnen
+  for(const k in input) input[k]=p[k];
+  if(press('pause')){ pad.was=q.b.slice(); pad.block=q.b.slice(); return pause('Pause'); }
+  if(press('dash')) dashReq=.12;
   if(!kon){
-    if(hit(4)||hit(3)){ openWheel('pad'); pad.lbT=0; } if(wheel?.code==='pad'){ pad.lbT+=dt; const s=Math.hypot(...q.r)>.35?q.r:Math.hypot(...q.l)>.35?q.l:null; if(s){ mouse.x=wheel.x+s[0]*70; mouse.y=wheel.y+s[1]*70; } if(!b[4]&&!b[3]){ const tap=pad.lbT<.22&&!wheel.moved; closeWheel(); if(tap) cycle(1); } }
-    else { if(hit(2)) cycle(1); padAim(); }
+    if(press('wheel')){ openWheel('pad'); pad.lbT=0; } if(wheel?.code==='pad'){ pad.lbT+=dt; const s=Math.hypot(...q.r)>.35?q.r:Math.hypot(...q.l)>.35?q.l:null; if(s){ mouse.x=wheel.x+s[0]*70; mouse.y=wheel.y+s[1]*70; } if(!on('wheel')){ const tap=pad.lbT<.22&&!wheel.moved; closeWheel(); if(tap) cycle(1); } }
+    else { if(press('next')) cycle(1); padAim(); }
   }
   const hp=kon?KON.g?.hp:P.hp; if(hp<pad.hp) rumble(180,.7); pad.hp=hp; pad.was=q.b.slice();
 }
