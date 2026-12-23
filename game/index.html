@@ -27,14 +27,15 @@
   #levels button{font:600 clamp(12px,2.1vmin,28px) 'Pixelify Sans',monospace;display:grid;gap:2px;min-width:8.2em;padding:6px 10px;border:2px solid #4a5a94;border-radius:6px;background:#141b3a;color:#cfe0ff;cursor:pointer}
   #levels button[aria-current]{border-color:#ffc24a;background:#2a2a4c;color:#fff}
   #levels b{color:#ffc24a} #levels i{font-style:normal;color:#7dffb0;font-size:.85em}
-  #set,#gfx,#fps{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #4a5a94;border-radius:6px;background:#141b3a;color:#cfe0ff;cursor:pointer}
+  #svaer[data-k=let]{border-color:#3fae7a} #svaer[data-k=mareridt]{border-color:#e0405a;color:#ffc4cc} #levels i.nm{color:#ff8a98}
+  #svaer,#set,#gfx,#fps{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #4a5a94;border-radius:6px;background:#141b3a;color:#cfe0ff;cursor:pointer}
   #binds{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.4vmin;background:#070a18f5;font-size:clamp(12px,2.2vmin,28px);text-align:center;padding:10px;box-sizing:border-box;overflow:auto}
   #binds h2{margin:0;color:#ff6b9d;font-size:1.6em}
   #binds p{margin:0;min-height:1.3em}
   #blist{display:grid;grid-template-columns:repeat(2,auto auto);gap:.5em 1em;align-items:center;text-align:right}
   #binds button{font:600 1em 'Pixelify Sans',monospace;min-width:8.5em;padding:.25em .8em;border:2px solid #4a5a94;border-radius:6px;background:#27315a;color:#fff;cursor:pointer}
   #binds button.wait{background:#ffc24a;color:#241400;border-color:#fff}
-  #binds button:focus-visible,#levels button:focus-visible,#set:focus-visible,#gfx:focus-visible,#fps:focus-visible,#full:focus-visible,#go:focus-visible{outline:3px solid #fff}
+  #binds button:focus-visible,#levels button:focus-visible,#set:focus-visible,#gfx:focus-visible,#svaer:focus-visible,#fps:focus-visible,#full:focus-visible,#go:focus-visible{outline:3px solid #fff}
   #labb{font:700 clamp(15px,2.6vmin,36px) 'Pixelify Sans',monospace;padding:10px 22px;border:0;border-bottom:5px solid #0f5d5c;border-radius:6px;background:#37c9b8;color:#04211f;cursor:pointer}
   #lab{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:1.6vmin;background:#070a18fa;font-size:clamp(12px,2.1vmin,27px);padding:clamp(10px,3vmin,60px) 14px;box-sizing:border-box;overflow:auto}
   #ltop{display:flex;flex-wrap:wrap;gap:.6em 1.6em;align-items:center;justify-content:center} #lab h2{margin:0;color:#ff6b9d;font-size:1.6em}
@@ -54,12 +55,13 @@
   .card.locked canvas{filter:grayscale(1) brightness(.5)}
   #lab button:focus-visible,#labb:focus-visible{outline:3px solid #fff}
   /* mobil og tablet: menuen i to spalter, så alt kan ses på en lav skærm */
+  @media (max-height:520px){ body:not(.touch) :is(#menu h1,#sub,#levels){margin-bottom:5px} body:not(.touch) #menu .row:last-child button{margin-top:6px} }
   .touch #menu{display:grid;grid-template-columns:auto auto;gap:9px 26px;justify-content:center;align-content:safe center;justify-items:center;align-items:center;cursor:default;overflow:auto;padding:8px 14px}
   .touch #menu h1,.touch #sub{grid-column:1/-1;margin:0} .touch #sub{max-width:46em;font-size:clamp(13px,3.2vmin,24px)}
   .touch #menu h1{font-size:clamp(24px,7vmin,64px)}
   .touch #keys{grid-column:1;grid-row:3/6;margin:0;gap:7px 10px;font-size:clamp(12px,3vmin,22px);max-width:27em} .touch #keys span{max-width:15em}
   .touch #levels,.touch #menu .row{grid-column:2;margin:0} .touch #levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .touch #menu .row:last-child{gap:8px} .touch #menu .row:last-child button{margin:0;padding:9px 12px;font-size:clamp(12px,2.8vmin,20px)}
+  .touch #menu .row:last-child{gap:6px;flex-wrap:nowrap} .touch #menu .row:last-child button{margin:0;padding:9px 7px;white-space:nowrap;font-size:clamp(10px,2.7vmin,20px)}
   .touch #levels button{min-width:0;padding:8px 3px;font-size:clamp(10px,2.9vmin,20px)} .touch #labb{padding:11px 14px;font-size:clamp(13px,3.2vmin,24px)} .touch #go{padding:11px 30px;font-size:clamp(18px,4.6vmin,34px)}
   .touch #set{display:none}
   .touch #menu{background:radial-gradient(#070a18f7 40%,#070a18dd 100%)} .touch kbd{align-self:center}
@@ -74,7 +76,7 @@
     <div id="keys"></div>
     <div id="levels" class="row" aria-label="Vælg bane"></div>
     <div class="row" id="main"><button id="go">Start</button><button id="labb"></button><button id="konb">Prøvebaner</button></div>
-    <div class="row"><button id="set">Skift taster</button><button id="gfx"></button><button id="fps"></button><button id="full">Fuld skærm</button></div>
+    <div class="row"><button id="set">Skift taster</button><button id="svaer"></button><button id="gfx"></button><button id="fps"></button><button id="full">Fuld skærm</button></div>
   </div>
   <div id="lab" role="dialog" aria-label="Laboratoriet">
     <div id="ltop"><h2>Laboratoriet</h2><div id="ltabs"></div><button id="ldone">Færdig</button></div>
@@ -529,7 +531,7 @@ function level1(){
   row(6,20,4); crate([12,21],[13,21],[13,20]); arc(11,19,4,1.4);
   fill(16,20,18,21,1); fill(18,19,18,21,1); row(16,18,2);
   enemy('blob',25,22); one(27,18,32); row(28,17,4); crate([32,21],[32,20]);
-  carve(28,7,36,12); fill(31,12,36,12,1); sign(22,14.2,'HOLD {f}','flyv opad');
+  carve(28,7,36,12); fill(31,12,36,12,1); sign(22,14.2,'HOLD {u}','flyv opad');
   for(let i=0;i<4;i++) itemSpawns.push({k:'dish',x:29.5*T,y:(15-i)*T+6});
   item('gold',35,10); row(32,11,3);
   fill(35,22,38,24,3); arc(35,19,4,1); enemy('blob',42,22); enemy('phage',41,16);
@@ -710,7 +712,15 @@ const LEVELS=[
   {name:'Nattevagten',sp:'top',abil:'USYNLIG',cols:1,bx:0,zones:[],d:{hp:1.7,spd:1.15,rate:1.3},boss:{k:'chief',name:'OVERVAGTEN',out:'OVERVAGTEN ER SLUKKET'},intro:'Fire af dine prøver er låst inde i en natlukket forskningsfløj. Snig dig ind, og tag dem tilbage.'},
   {name:'Blodbanen',sp:'tube',abil:'TURBO',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.3,rate:1.5},boss:{k:'clot',name:'BLODPROPPEN',out:'BLODPROPPEN ER OPLØST'},intro:'Infektionen har nået blodet. Surf på et blodlegeme hele vejen til hjertet.'}];
 const ORDER=[0,4,1,5,2,6,3], ord=n=>ORDER.indexOf(n), nextLv=()=>ORDER[(ord(lv)+1)%ORDER.length];
-let lv=0, L=LEVELS[0], D=L.d;
+// Sværhedsgrad: hjerter, fjendernes liv, fart og skudtakt, bossens tempo og hvor meget skåle er værd
+const MODES=[{k:'let',n:'Let',h:2,hp:.7,spd:.88,rate:.75,boss:.85,dish:1,d:'to hjerter mere, og fjenderne er svagere og langsommere'},
+  {k:'normal',n:'Normal',h:0,hp:1,spd:1,rate:1,boss:1,dish:1,d:'spillet, som du kender det'},
+  {k:'mareridt',n:'Mareridt',h:-1,hp:1.3,spd:1.12,rate:1.3,boss:1.1,dish:2,d:'et hjerte færre og hårdere fjender, men dobbelt så mange skåle'}];
+let mode0=1; try{ mode0=Math.max(0,MODES.findIndex(m=>m.k===(localStorage.getItem('foxenfield-svaer')||'normal'))); }catch{}
+let DF=MODES[mode0];                 // den, banen er startet med; mode0 er den valgte
+const hard=()=>({hp:L.d.hp*DF.hp,spd:L.d.spd*DF.spd,rate:L.d.rate*DF.rate});
+let nm=[]; try{ const v=JSON.parse(localStorage.getItem('foxenfield-mareridt')); if(Array.isArray(v)) nm=v; }catch{}
+let lv=0, L=LEVELS[0], D=hard();
 // Hemmelige rum: drænfeltet slår flyvning og dobbelthop fra, så vejen må bygges med knoglebroer
 const drain=(a,b,c,d)=>drains.push({x0:a*T,y0:b*T,x1:(c+1)*T,y1:(d+1)*T});
 const SECRETS=[
@@ -720,7 +730,7 @@ const SECRETS=[
   ()=>{ carve(110,2,131,7); fill(113,8,128,9,3); one(106,13,109); drain(109,2,128,9); item('life',130,7); carve(131,8,131,11); drain(129,8,132,14); arc(114,5.5,14,.8); sign(105,9.4,'DRÆNFELT','byg broer');
         carve(183,7,186,17); carve(181,7,182,9); carve(187,15,187,17); drain(183,7,187,17); item('chest',181.3,9); for(const r of [14,11.5]) item('dish',184.5,r); sign(188.4,14.3,'DRÆNFELT','byg broer'); }];
 function loadLevel(n){
-  lv=n; L=LEVELS[n]; D=L.d; COLS=L.cols; BX=L.bx; ZONES=L.zones; tiles=new Uint8Array(COLS*ROWS).fill(1);
+  lv=n; L=LEVELS[n]; DF=MODES[mode0]; D=hard(); COLS=L.cols; BX=L.bx; ZONES=L.zones; tiles=new Uint8Array(COLS*ROWS).fill(1);
   for(const a of [movers,lasers,spawns,itemSpawns,checks,signs,props,lamps,switches,crateSpots,presses,arenas,floods,drains]) a.length=0;
   if(L.sp) SP.build(L.sp); else { L.build(); SECRETS[n](); if(n) autoLamps(); } baseTiles=tiles.slice(); clearChunks(); ZONES.forEach((z,i)=>{ if(!z.far) backdrop(z,i+n*9); });
   if(L.boss.k==='king'&&!E.king) E.king=[0,1.5,3,4.5].map(i=>hiRes(()=>phageArt(i)));
@@ -854,7 +864,7 @@ const SPECIAL=[['går gennem den første fjende','går gennem to fjender'],['lyn
 for(let w=0;w<5;w++) UPS.push({k:'d'+w,w,n:'Skade',d:Array(3).fill('20 % mere skade'),p:[20,40,70]},{k:'r'+w,w,n:'Skudhastighed',d:Array(3).fill('skyder 15 % hurtigere'),p:[20,40,70]},
   ...(w?[{k:'e'+w,w,n:'Energi',d:Array(3).fill('30 % flere skud, før det er tomt'),p:[20,35,60]}]:[]),{k:'s'+w,w,n:'Særlig evne',d:SPECIAL[w],p:[40,70]});
 const PERKS=[{at:3,n:'Dobbelthop',d:'hop én gang til i luften'},{at:7,n:'Magnet',d:'skåle flyver hen til dig'},{at:11,n:'Genopliv',d:'rejs dig én gang pr. bane'},{at:15,n:'Gylden kittel',d:'ren pynt, tryk for til/fra'}];
-const up=k=>lab.up[k]|0, perk=i=>lab.gold.length>=PERKS[i].at, maxHp=()=>5+up('hp'), dashTime=()=>.8*(1-.25*up('dash'));
+const up=k=>lab.up[k]|0, perk=i=>lab.gold.length>=PERKS[i].at, maxHp=()=>5+up('hp')+DF.h, dashTime=()=>.8*(1-.25*up('dash'));
 let revived=false, taught=new Set();
 // Hvert våben har en slags fjende, det er bedst mod
 const WEAK={blob:0,boss:0,drone:1,turret:1,tardi:2,beast:2,mold:3,split:3,clone:3,virus:4,phage:4,king:4,moeba:3,chief:1,clot:2};
@@ -885,6 +895,17 @@ const allCells=on=>CELLS.map((_,i)=>i===0||on);
 let cells=allCells(false), rings=[], sel=0, arcs=[], ghosts=[], crumb=new Map(), dashReq=0, selT=0;
 function choose(i){ if(!cells[i]||i===sel) return; if(P?.dry[i]){ popup(P.x,P.y-64,`${CELLS[i].n} lader op`,CELLS[i].c[1]); tone(90,.1,'square',.05); return; } sel=i; selT=1.4; tone(500+i*120,.07,'square',.05,700+i*120); }
 function dropBones(max=0){ let b=movers.filter(m=>m.bone); while(b.length>max){ const m=b.shift(); movers.splice(movers.indexOf(m),1); if(P&&P.mover===m) P.mover=null; puff(m.x+m.w/2,m.y+4,12,['#f0e2b8','#c4b080','#fff'],80); } }
+// Broen lægges i den retning, der sigtes, men aldrig længere væk, end hun kan nå med et hop. Til siden flugter den med fødderne
+const BRX=60, BRY=56;
+function boneSpot(){
+  if(!mouse.on) return null; const mx=mouse.x+cam.x, my=mouse.y+cam.y, fy=P.y+4, ok=(x,y)=>!isSolid(at(Math.floor(x/T),Math.floor((y-3)/T)))&&!isSolid(at(Math.floor(x/T),Math.floor((y-4-H0)/T)))&&sees(P.x,P.y-20,x,y-6)?{x,y}:null;
+  if(!touch&&!pad.on&&Math.hypot((mx-P.x)/BRX,(my-fy)/BRY)<=1){ const v=ok(mx,my); if(v) return v; }
+  const a=Math.atan2(my-(touch||pad.on?P.y-28:fy),mx-P.x); let c=Math.cos(a), q=Math.sin(a);      // pinden peger fra brystet, musen fra fødderne
+  if(Math.abs(q)<.3){ c=Math.sign(c); for(const k of [1,.8,.6]){ const v=ok(P.x+c*BRX*k,fy); if(v) return v; } return ok(P.x+c*BRX,P.y-26); }      // er der gulv i forvejen, bliver den et trin op
+  for(const k of [1,.85,.7,.55]){ const v=ok(P.x+c*BRX*k,fy+q*BRY*k); if(v) return v; }       // tættere på, hvis der er loft eller væg i vejen
+  return null;
+}
+function drawBoneSpot(cx,cy){ const q=boneSpot(); if(!q) return; const x=q.x-cx, y=q.y-cy, k=.5+.12*Math.sin(time*6); ctx.globalAlpha=k; for(const u of [-29,29]) for(const v of [-2.6,3]) dot(ctx,'#f0e2b8',x+u,y+v,3.7); rr(ctx,'#f0e2b8',x-30,y-3.8,60,8.2,2.6); ctx.globalAlpha=1; }
 function addBone(x,y){ dropBones(up('s2')>1?3:1); movers.push({bone:true,x:x-34,y:y-4,dx:0,dy:0,per:1,w:68,t:up('s2')?12:7}); puff(x,y,16,['#f0e2b8','#fff'],110); tone(260,.12,'triangle',.12,520); noise(.06,.05,1800); }
 function endArena(a,st){ a.st=st; a.wave=0; for(const c of [a.x0,a.x1]) fill(c,a.r0,c,a.r1,0); }
 function putCrates(){ crateHp.clear(); for(const [c,r] of crateSpots){ setT(c,r,5); crateHp.set(r*COLS+c,2); } }
@@ -899,7 +920,7 @@ function reset(){
 }
 const ENEMY={blob:{w:13,h:32,hp:3},phage:{w:13,h:40,hp:3},mold:{w:13,h:44,hp:5},boss:{w:50,h:92,hp:135},split:{w:21,h:42,hp:7},turret:{w:15,h:22,hp:5},virus:{w:13,h:30,hp:3},tardi:{w:27,h:34,hp:10},drone:{w:16,h:24,hp:4},
   king:{w:34,h:118,hp:200},beast:{w:58,h:86,hp:160},clone:{w:12,h:48,hp:115},moeba:{w:62,h:120,hp:200},chief:{w:40,h:80,hp:230},clot:{w:60,h:120,hp:360}};
-function makeEnemy(k,x,y){ const d=ENEMY[k], hp=d.hp>50?d.hp:Math.round(d.hp*D.hp); return {k,x,y,hx:x,hy:y,vx:0,vy:0,w:d.w,h:d.h,hp,max:hp,dir:-1,t:Math.random()*2,st:'idle',flash:0,seed:Math.random()*9}; }
+function makeEnemy(k,x,y){ const d=ENEMY[k], hp=d.hp>50?Math.round(d.hp*DF.hp):Math.max(1,Math.round(d.hp*D.hp)); return {k,x,y,hx:x,hy:y,vx:0,vy:0,w:d.w,h:d.h,hp,max:hp,dir:-1,t:Math.random()*2,st:'idle',flash:0,seed:Math.random()*9}; }
 
 /* ================= LYD ================= */
 let AC,master,musicBus,muted=false,noiseBuf,musT=0,musI=0;
@@ -1021,7 +1042,7 @@ const gunPoint=(g,l)=>[g.x+P.face*(Math.cos(g.a)*l-Math.sin(g.a)*GUNY), g.y+Math
 // Flyv: en stråle stamceller under fødderne løfter lige op. A/D styrer til siden som i et hop, og man kan skyde imens.
 function lift(p,dt){ if(p.ground){ p.vy=-200; p.ground=false; p.mover=null; p.coy=0; } if(p.vy>-135) p.vy=Math.max(p.vy-2200*dt,-135); p.cut=false; p.liftT=.1; }
 function fly(dt){
-  const ok=input.f&&!P.drain&&P.hurtT<=0&&P.dashT<=0&&(P.atp>0||P.ammo>(P.ground?30:1));   // fra jorden kræves lidt på tanken, så hun ikke hakker
+  const ok=(input.f||P.hov)&&!P.drain&&P.hurtT<=0&&P.dashT<=0&&(P.atp>0||P.ammo>(P.ground?30:1));   // fra jorden kræves lidt på tanken, så hun ikke hakker
   if(!ok) return;
   if(P.ground) tone(200,.18,'triangle',.1,520);
   if(P.atp<=0) P.ammo=Math.max(0,P.ammo-72/(1+.25*up('fly'))*dt);
@@ -1043,9 +1064,9 @@ function shoot(){
   let hit=null;                      // står spidsen inde i en væg, rammer skuddet væggen med det samme
   for(let l=8;l<=31&&!hit;l+=3){ const [qx,qy]=gunPoint(g,l), c=Math.floor(qx/T), r=Math.floor(qy/T); if(isSolid(at(c,r))) hit=[c,r,...gunPoint(g,l-3)]; }
   if(hit) hitTile(...hit);
-  else for(const k of P.multi?[-1,0,1]:kind===3&&up('s3')?[-.7,.7]:[0]){ const a=g.a+k*.17;
+  else { const spot=kind===2?boneSpot():null; for(const k of P.multi?[-1,0,1]:kind===3&&up('s3')?[-.7,.7]:[0]){ const a=g.a+k*.17;
     shots.push({x:bx,y:by,vx:P.face*Math.cos(a)*w.v,vy:Math.sin(a)*w.v,t:kind===3?1.6:1.2,k:kind,through:kind===0?up('s0'):0,
-      d:kind===2&&k===0&&mouse.on?clamp((mouse.x+cam.x-bx)*P.face*Math.cos(a)+(mouse.y+cam.y-by)*Math.sin(a),2,420):0}); }
+      d:spot&&k===0?Math.max(2,Math.hypot(spot.x-bx,spot.y-by)):0,spot}); } }
   puff(x,y,3,w.c,70,{a:P.face>0?g.a:Math.PI-g.a,g:100});
   shotSound(kind);
 }
@@ -1226,10 +1247,10 @@ function tick(dt){                   // power-ups, dash og våbnenes energi
 }
 function take(i){                    // saml en ting op
       i.got=true;
-      if(i.k==='dish'){ stat.dish++; lab.dish++; tone(900+(stat.dish%6)*70,.08,'square',.04,1400); puff(i.x,i.y,4,C.gold,60); if(stat.dish%50===0){ P.hp=Math.min(maxHp(),P.hp+1); popup(P.x,P.y-60,'50 skåle: +1 liv','#ff8ab4'); } }
+      if(i.k==='dish'){ stat.dish++; lab.dish+=DF.dish; tone(900+(stat.dish%6)*70,.08,'square',.04,1400); puff(i.x,i.y,4,C.gold,60); if(stat.dish%50===0){ P.hp=Math.min(maxHp(),P.hp+1); popup(P.x,P.y-60,'50 skåle: +1 liv','#ff8ab4'); } }
       if(i.k==='coffee'){ P.hp=Math.min(maxHp(),P.hp+2); popup(i.x,i.y-20,'Kaffe! +2','#ffcf6a'); tone(400,.2,'triangle',.12,800); }
       if(i.k==='life'){ if(lab.life<3) lab.life++; else P.hp=maxHp(); saveLab(); popup(i.x,i.y-26,'EKSTRA LIV!','#ffc33a'); puff(i.x,i.y,30,C.gold,170); [0,4,7,12,16].forEach((n,k)=>tone(440*2**(n/12),.16,'triangle',.12,440*2**(n/12),k*.08)); }
-      if(i.k==='chest'){ stat.dish+=30; lab.dish+=30; saveLab(); popup(i.x,i.y-26,'+30 skåle','#ffd86a'); puff(i.x,i.y,30,C.gold,170); [0,3,7,10,12].forEach((n,k)=>tone(660*2**(n/12),.1,'square',.05,900*2**(n/12),k*.06)); }
+      if(i.k==='chest'){ stat.dish+=30; lab.dish+=30*DF.dish; saveLab(); popup(i.x,i.y-26,'+30 skåle','#ffd86a'); puff(i.x,i.y,30,C.gold,170); [0,3,7,10,12].forEach((n,k)=>tone(660*2**(n/12),.1,'square',.05,900*2**(n/12),k*.06)); }
       if(i.k==='adr'){ P.adr=12; popup(i.x,i.y-24,'ADRENALIN! Hurtigere','#ff8a98'); tone(300,.35,'sawtooth',.08,1200); }
       if(i.k==='shield'){ P.shield=true; popup(i.x,i.y-24,'DNA-SKJOLD','#9fe0ff'); tone(400,.35,'sine',.14,900); }
       if(i.k==='atp'){ P.atp=9; popup(i.x,i.y-24,L.sp?`ATP! Skud og ${L.abil.toLowerCase()} er gratis`:'ATP! Flyv og skyd frit','#8fe89a'); tone(350,.35,'triangle',.12,1050); }
@@ -1248,10 +1269,12 @@ function update(dt){
     const jp=input.u&&!prevU; prevU=input.u;
     tick(dt);
     P.drain=drains.some(q=>P.x>q.x0&&P.x<q.x1&&P.y-20>q.y0&&P.y-20<q.y1);
-    if(P.drain){ P.ammo=Math.max(0,P.ammo-260*dt); if(!taught.has('drain')&&input.f){ taught.add('drain'); popup(P.x,P.y-70,'Drænfelt: ingen flyvning her','#d8a8ff'); } }
+    if(P.drain){ P.ammo=Math.max(0,P.ammo-260*dt); if(!taught.has('drain')&&(input.f||P.hov)){ taught.add('drain'); popup(P.x,P.y-70,'Drænfelt: ingen flyvning her','#d8a8ff'); } }
     if(dashReq>0&&P.dashC<=0&&P.hurtT<=0){ dashReq=0; P.dashT=.17; P.dashC=dashTime(); P.dashD=(input.r-input.l)||P.face; P.mover=null; P.cut=false; tone(300,.16,'sawtooth',.06,900); noise(.12,.06,2600); }
     if(P.dashT>0&&(ghosts.length===0||ghosts[ghosts.length-1].t<.23)) ghosts.push({im:heroFrame(),x:P.x,y:P.y,f:P.face,t:.25});
     P.inv-=dt; P.cool-=dt; P.recoil-=dt; P.hurtT-=dt; P.ev=null;
+    // hold hop inde: hun hopper først og flyver fra toppen. Et nyt tryk i luften er dobbelthop, hvis det er låst op, ellers flyver hun med det samme
+    const dbl=perk(0)&&!P.dj&&!P.drain; if(!input.u||P.ground||touch) P.hov=false; else if((P.vy>-40||jp)&&P.coy<=0&&!(jp&&dbl)) P.hov=true;
     if(P.ground) P.dj=false; const dj=jp&&!P.ground&&P.coy<=0&&!P.dj&&!P.drain&&P.hurtT<=0&&perk(0);
     if(dj){ P.dj=true; P.vy=-345; P.cut=true; puff(P.x,P.y,14,['#ffc33a','#fff0a0','#fff'],110,{up:-20,g:60}); tone(330,.15,'square',.06,760); }
     stepPlayer(P,{...input,jp:jp&&!dj},dt,time);
@@ -1303,11 +1326,11 @@ function update(dt){
   for(const s of shots){ s.t-=dt;
     if(s.k===3){ let b=null,bd=300; for(const e of enemies){ const d=Math.hypot(e.x-s.x,e.y-e.h/2-s.y); if(e.hp>0&&d<bd&&sees(s.x,s.y,e.x,e.y-e.h/2)){ bd=d; b=e; } }
       if(b){ const a=Math.atan2(b.y-b.h/2-s.y,b.x-s.x), c=Math.atan2(s.vy,s.vx), q=c+clamp(Math.atan2(Math.sin(a-c),Math.cos(a-c)),-7*dt,7*dt), v=Math.hypot(s.vx,s.vy); s.vx=Math.cos(q)*v; s.vy=Math.sin(q)*v; } }
-    if(s.d>0){ s.d-=Math.hypot(s.vx,s.vy)*dt; if(s.d<=0){ s.t=0; addBone(s.x,s.y); continue; } }
+    if(s.d>0){ s.d-=Math.hypot(s.vx,s.vy)*dt; if(s.d<=0){ s.d=0; addBone(s.spot.x,s.spot.y); } }
     for(let k=0;k<2&&s.t>0;k++){ s.x+=s.vx*dt/2; s.y+=s.vy*dt/2;
       const c=Math.floor(s.x/T), r=Math.floor(s.y/T);
       for(const w of switches) if(!w.on&&Math.hypot(w.x-s.x,w.y-s.y)<17){ w.on=true; s.t=0; const [gc,a,b]=w.gate; fill(gc,a,gc,b,0); puff(gc*T+12,(a+b+1)/2*T,30,['#ffc33a','#93a4bf'],150); popup(w.x,w.y-20,'Porten er åben','#8fe8ff'); tone(440,.15,'square',.08,880); shake=4; }
-      if(isSolid(at(c,r))){ if(s.t>0) hitTile(c,r,s.x-Math.sign(s.vx)*3,s.y-(Math.abs(s.vy)>200?3:0)); s.t=0; if(s.d>0) addBone(s.x-Math.sign(s.vx)*30,s.y-6); break; }
+      if(isSolid(at(c,r))){ if(s.t>0) hitTile(c,r,s.x-Math.sign(s.vx)*3,s.y-(Math.abs(s.vy)>200?3:0)); s.t=0; if(s.d>0) addBone(s.spot.x,s.spot.y); break; }
       for(const e of enemies) if(e.hp>0&&e!==s.last&&Math.abs(s.x-e.x)<e.w+4&&s.y>e.y-e.h-3&&s.y<e.y+3){ if(s.through){ s.through--; s.last=e; } else s.t=0;
         hit(e,CELLS[s.k].dmg*1*(s.k===4?1:1+.1*(e.ab?.length||0)),s.k,s.x,s.y); if(s.k===1) zap(e); if(s.k===4&&e.hp>0) bindAb(e,s); break; }
       if(s.t>0) for(const o of spores) if(!o.wave&&Math.hypot(o.x-s.x,o.y-s.y)<(s.k===4?20:13)){ o.t=0; if(s.k!==4) s.t=0; puff(o.x,o.y,8,C.green,110); break; }
@@ -1317,7 +1340,7 @@ function update(dt){
   const dtAll=dt;
   for(const e of enemies){
     if(e.ab?.length){ for(const a of e.ab) a.t-=dtAll; e.ab=e.ab.filter(a=>a.t>0); }
-    const dt=dtAll*(e===boss?1:1-.1*(e.ab?.length||0));       // hvert antistof sænker farten 10 %, dog ikke for bosser
+    const dt=dtAll*(e===boss?DF.boss:1-.1*(e.ab?.length||0));       // hvert antistof sænker farten 10 %, dog ikke for bosser
     e.flash-=dt; const dx=P.x-e.x, dy=P.y-e.y, near=Math.abs(dx)<VW/2+160&&Math.abs(dy)<330;
     if(!near&&e!==boss) continue;
     if(e.stun>0&&e!==boss){ e.stun-=dt; continue; }
@@ -1406,7 +1429,7 @@ function overlay(cx,cy){             // alt, der ligger oven på lyset: svage pu
   for(const t of texts){ ctx.globalAlpha=Math.min(1,t.t*2); text(t.s,clamp(t.x-cx,60,VW-60),t.y-cy,13,t.c,'center',700); } ctx.globalAlpha=1;
   if(L.sp) SP.front();
   if(started) hud();
-  if(playing&&wheel) drawWheel(); else if(playing&&mouse.on){ if(sel===2&&!P.dry[2]&&!L.sp){ ctx.globalAlpha=.3; rr(ctx,'#f0e2b8',mouse.x-34,mouse.y-4,68,8,3); ctx.globalAlpha=1; } reticle(); }
+  if(playing&&wheel) drawWheel(); else if(playing&&mouse.on){ if(sel===2&&!P.dry[2]&&!L.sp){ drawBoneSpot(cx,cy); } reticle(); }
   GPU?.flush();
 }
 function render(){
@@ -1588,7 +1611,7 @@ function touchFrame(){
   q.u=+on; q.f=+flying;
   if(a&&respawnT<=0){
     q.s=1; const x=P.x, y=P.y-28, dx=a.x-a.x0, dy=a.y-a.y0, d=Math.hypot(dx,dy); let t;
-    if(d>11){ const g=Math.atan2(dy,dx); t=sel===2&&P.drain?null:foeNear(x,y,g); if(!t){ const l=(sel===2?26:60)+Math.min(1,(d-11)/38)*200; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; } }
+    if(d>11){ const g=Math.atan2(dy,dx); t=sel===2?null:foeNear(x,y,g); if(!t){ const l=sel===2?120:60+Math.min(1,(d-11)/38)*200; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; } }
     else t=foeNear(x,y)||[x+P.face*170,y];
     mouse.x=t[0]-cam.x; mouse.y=t[1]-cam.y; mouse.on=true;
   } else mouse.on=false;
@@ -1617,17 +1640,17 @@ function win(){
   const pts=(stat.gold===GOLDTOTAL)+(stat.death===0)+(clock<480)+(stat.dish>=total*.8); runs[lv]={time:clock,death:stat.death,pts};
   done[lv]=Math.max(done[lv]|0,pts+1); try{ localStorage.setItem('foxenfield-baner',JSON.stringify(done)); }catch{} showLevels();
   [0,4,7,12,16,19,24].forEach((n,k)=>tone(262*2**(n/12),.3,'square',.08,262*2**(n/12),k*.11));
-  const bonus=40+8*ord(lv); lab.dish+=bonus;
-  const res=`Tid ${f(clock)}   Skåle ${stat.dish}   Guldpipetter ${stat.gold}/${GOLDTOTAL}   Dødsfald ${stat.death}\nDin titel: ${TITLES[pts]}   Banebonus: ${bonus} skåle`;
+  const bonus=(40+8*ord(lv))*DF.dish; if(DF.k==='mareridt'){ nm[lv]=1; try{ localStorage.setItem('foxenfield-mareridt',JSON.stringify(nm)); }catch{} showLevels(); } lab.dish+=bonus;
+  const res=`Tid ${f(clock)}   Skåle ${stat.dish}   Guldpipetter ${stat.gold}/${GOLDTOTAL}   Dødsfald ${stat.death}\nDin titel: ${TITLES[pts]}   Banebonus: ${bonus} skåle   Sværhedsgrad: ${DF.n}`;
   if(lv!==LAST){ const n=LEVELS[nextLv()]; return pause(`Bane ${ord(lv)+1}, ${L.name}, er klaret!\n\n${res}\n\nNæste: ${n.name}. ${n.intro}`,`Bane ${ord(lv)+2}`); }
   const all=runs.filter(Boolean), sum=k=>all.reduce((a,q)=>a+q[k],0);
   pause(`Klonen er væk, og hævnen er din!\n\n${res}`+(all.length===LEVELS.length?`\n\nAlle syv baner: ${f(sum('time'))}, ${sum('death')} dødsfald. Samlet titel: ${TITLES[Math.floor(sum('pts')/LEVELS.length)]}`:''),'Spil forfra');
 }
 let done=[]; try{ const v=JSON.parse(localStorage.getItem('foxenfield-baner')); if(Array.isArray(v)) done=v.map(Number); }catch{}
 function showLevels(){
-  $('levels').replaceChildren(...ORDER.map((i,at)=>{ const q=LEVELS[i], b=document.createElement('button'), n=document.createElement('b'), t=document.createElement('span'); n.textContent='Bane '+(at+1); t.textContent=q.name; b.append(n,t); if(done[i]>0){ const k=document.createElement('i'); k.textContent=' klaret'; n.append(k); }
+  $('levels').replaceChildren(...ORDER.map((i,at)=>{ const q=LEVELS[i], b=document.createElement('button'), n=document.createElement('b'), t=document.createElement('span'); n.textContent='Bane '+(at+1); t.textContent=q.name; b.append(n,t); if(done[i]>0){ const k=document.createElement('i'); k.textContent=nm[i]?' mareridt':' klaret'; if(nm[i]) k.className='nm'; n.append(k); }
     if(i===lv) b.setAttribute('aria-current','true');
-    b.onclick=e=>{ e.stopPropagation(); if(i===lv&&!won) return play(); loadLevel(i); started=false; pause(`Bane ${at+1}: ${q.name}\n${q.intro}`,'Start'); }; return b; }));
+    b.onclick=e=>{ e.stopPropagation(); if(i===lv&&!won&&DF===MODES[mode0]) return play(); loadLevel(i); started=false; pause(`Bane ${at+1}: ${q.name}\n${q.intro}`,'Start'); }; return b; }));
 }
 /* laboratoriet som menu */
 let labTab='krop', labW=0;
@@ -1676,7 +1699,7 @@ const actionOf=code=>{ for(const k in binds) if(binds[k].code===code) return k; 
 function keyName(e){ const n={Space:'Mellemrum',ShiftLeft:'Shift',ShiftRight:'Højre Shift',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Enter:'Enter',Tab:'Tab',CapsLock:'Caps Lock',AltLeft:'Alt',AltRight:'Højre Alt',Backspace:'Backspace'}[e.code]; return n||(/^(Key|Digit)/.test(e.code)?(/^Digit/.test(e.code)?e.code.slice(5):e.key.toUpperCase()):e.key.length===1?e.key.toUpperCase():e.code); }
 const MOUSE=['Venstre klik','Musehjul-klik','Højre klik','Museknap 4','Museknap 5'];
 function showKeys(){ titleText();
-  const l=label, rows=pad.on?[['Venstre pind','løb, og ned for at dukke'],[l('u'),'hop (hold for at hoppe højere)'],['Højre pind','sigt. Den hjælper dig med at ramme'],[`${l('s')} / ${l('f')}`,'skyd / flyv opad'],[l('dash'),'dash, usårlig et øjeblik'],[l('wheel'),'tryk: næste våben. Hold: våbenhjul'],[l('pause'),'pause']]:touch?[['Venstre finger','løb. Skub op for at hoppe, ned for at dukke'],['Hold op','bliv ved med at holde, så flyver du'],['Højre finger','skyd. Sigter selv, eller træk for at sigte'],['Lynet','dash, usårlig et øjeblik'],['Glas øverst','tryk for at skifte våben']]:[[`${l('l')} ${l('r')}`,'løb'],[l('u'),'hop (hold for at hoppe højere)'],['Mus','sigt med prikken'],[l('s'),'skyd stamceller (hold nede)'],[l('f'),`flyv opad (hold nede), styr med ${l('l')} og ${l('r')}`],[CELLS.map((_,i)=>l('c'+i)).join(' '),'skift våben (eller musehjulet)'],[l('wheel'),'hold nede: våbenhjul, spillet står stille'],[l('dash'),'dash, usårlig et øjeblik'],[l('d'),'duk'],[`${l('pause')} / ${l('mute')} / ${l('full')}`,'pause / lyd / fuld skærm']];
+  const l=label, rows=pad.on?[['Venstre pind','løb, og ned for at dukke'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Højre pind','sigt. Den hjælper dig med at ramme'],[`${l('s')} / ${l('f')}`,'skyd / særlig evne'],[l('dash'),'dash, usårlig et øjeblik'],[l('wheel'),'tryk: næste våben. Hold: våbenhjul'],[l('pause'),'pause']]:touch?[['Venstre finger','løb. Skub op for at hoppe, ned for at dukke'],['Hold op','bliv ved med at holde, så flyver du'],['Højre finger','skyd. Sigter selv, eller træk for at sigte'],['Lynet','dash, usårlig et øjeblik'],['Glas øverst','tryk for at skifte våben']]:[[`${l('l')} ${l('r')}`,'løb'],[l('u'),'hop. Bliv ved med at holde, så flyver du'],['Mus','sigt med prikken'],[l('s'),'skyd stamceller (hold nede)'],[l('f'),'særlig evne i bane 2, 4 og 6. Flyver i de andre'],[CELLS.map((_,i)=>l('c'+i)).join(' '),'skift våben (eller musehjulet)'],[l('wheel'),'hold nede: våbenhjul, spillet står stille'],[l('dash'),'dash, usårlig et øjeblik'],[l('d'),'duk'],[`${l('pause')} / ${l('mute')} / ${l('full')}`,'pause / lyd / fuld skærm']];
   $('keys').replaceChildren(...rows.flatMap(([a,b])=>{ const k=document.createElement('kbd'), t=document.createElement('span'); k.textContent=a; t.textContent=b; return [k,t]; }));
 }
 function showBinds(msg='Klik på en knap, og tryk så den tast eller museknap, du vil bruge.'){
@@ -1691,6 +1714,10 @@ function bind(code,name){
   const nm=q=>ACTIONS.find(a=>a[0]===q)[1];
   showBinds(other?`${nm(k)} er nu ${name}. ${nm(other)} fik ${old.name} i stedet.`:`${nm(k)} er nu ${name}.`); showKeys();
 }
+const showMode=()=>{ $('svaer').textContent='Sværhed: '+MODES[mode0].n; $('svaer').dataset.k=MODES[mode0].k; };
+$('svaer').addEventListener('click',e=>{ e.stopPropagation(); mode0=(mode0+1)%MODES.length; const m=MODES[mode0]; try{ localStorage.setItem('foxenfield-svaer',m.k); }catch{} showMode(); $('svaer').blur();
+  if(!started) loadLevel(lv); $('sub').textContent=`${m.n}: ${m.d}.`+(started&&!won&&DF!==m?` Vælg en bane for at starte den forfra med ${m.n.toLowerCase()}.`:''); });
+showMode();
 const showGfx=()=>{ $('gfx').textContent='Grafik: '+GFX.find(g=>g[0]===gfx)[1]; $('fps').textContent='Vis fps: '+(showFps?'til':'fra'); };
 $('gfx').addEventListener('click',e=>{ e.stopPropagation(); gfx=GFX[(GFX.findIndex(g=>g[0]===gfx)+1)%GFX.length][0]; saver=0; avg=12; try{ localStorage.setItem('foxenfield-grafik',gfx); }catch{} resize(); showGfx(); $('gfx').blur(); });
 $('fps').addEventListener('click',e=>{ e.stopPropagation(); showFps=!showFps; showGfx(); $('fps').blur(); });
@@ -1742,7 +1769,7 @@ addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey&&(!alt||/^(Tab|F\d|Escape)/.test(e.code))) return;
   if(e.altKey) e.preventDefault();
   const k=actionOf(e.code);
-  if(!playing&&(e.code==='Enter'||e.code==='Space')&&['set','full','labb','gfx','fps'].includes(e.target.id)) return;
+  if(!playing&&(e.code==='Enter'||e.code==='Space')&&['set','full','labb','svaer','gfx','fps'].includes(e.target.id)) return;
   if(k||e.code==='Enter') e.preventDefault();
   if(e.repeat) return;
   if(k==='mute'){ muted=!muted; return; }
@@ -1790,7 +1817,7 @@ function padFrame(dt){
 }
 function padAim(fire){ if(L.sp) return;               // højre pind sigter; slippes den, peger hun fremad eller finder selv den nærmeste fjende
   const x=P.x, y=P.y-28, [rx,ry]=pad.r, m=Math.hypot(rx,ry); let t;
-  if(m>.12){ const g=Math.atan2(ry,rx), bone=sel===2; t=bone?null:foeNear(x,y,g); if(!t){ const l=bone?26+m*200:70+m*150; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; } pad.a=null; }
+  if(m>.12){ const g=Math.atan2(ry,rx), bone=sel===2; t=bone?null:foeNear(x,y,g); if(!t){ const l=bone?120:70+m*150; t=[x+Math.cos(g)*l,y+Math.sin(g)*l]; } pad.a=null; }
   else t=fire&&sel!==2&&foeNear(x,y)||[x+(input.r?1:input.l?-1:P.face)*130,y];
   mouse.x=t[0]-cam.x; mouse.y=t[1]-cam.y; mouse.on=true;
 }
