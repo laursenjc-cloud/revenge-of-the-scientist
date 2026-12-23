@@ -170,7 +170,7 @@ class GLCanvas {
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     this.tex = new WeakMap(); this.forget();
     this.white = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.white); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255])); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
-    this.lightTex = gl.createTexture(); this.fbo = gl.createFramebuffer(); this.lw = 0;
+    this.prog = p; this.veins = null; this.lightTex = gl.createTexture(); this.fbo = gl.createFramebuffer(); this.lw = 0;
   }
   forget(){ for (const w of this.words.values()) this.drop(w.im); this.words.clear(); }
   upload(im, mip){
@@ -206,6 +206,7 @@ class GLCanvas {
     const W = im.width, H = im.height, c = this.color([1,1,1,1]);
     if (q.length===8) this.quad(this.texOf(im),q[4],q[5],q[6],q[7],q[0]/W,q[1]/H,(q[0]+q[2])/W,(q[1]+q[3])/H,c); else this.quad(this.texOf(im),q[0],q[1],q[2]??W,q[3]??H,0,0,1,1,c);
   }
+  vein(q){ if (this.lost) return false; this.veins ??= new Vein(this.gl); if (!this.veins.ok) return false; this.fix = true; this.cmds.push({vein:{...q,x:this.m[4]/S,y:this.m[5]/S}, target:0, count:0}); return true; }
   // --- figurer
   beginPath(){ this.path = []; this.last = null; }
   add(x,y){ const [a,b,c,d,e,f] = this.m; if (!this.last) this.path.push(this.last = []); this.last.push(a*x+c*y+e, b*x+d*y+f); }
@@ -260,11 +261,71 @@ class GLCanvas {
   run(target){
     const gl = this.gl; let tex, blend, clip = null;
     for (const q of this.cmds){ if (q.target!==target) continue;
+      if (q.vein){ this.veins.draw(q.vein); gl.useProgram(this.prog); tex = null; continue; }
       if (q.tex!==tex) gl.bindTexture(gl.TEXTURE_2D, tex = q.tex);
       if (q.blend!==blend){ blend = q.blend; if (blend===2) gl.blendFunc(gl.DST_COLOR,gl.ZERO); else gl.blendFunc(gl.ONE, blend?gl.ONE:gl.ONE_MINUS_SRC_ALPHA); }
       if (q.clip!==clip){ clip = q.clip; if (clip){ const [a,b] = clip.split(','); gl.enable(gl.SCISSOR_TEST); gl.scissor(+a,0,Math.max(0,b-a),this.cv.height); } else gl.disable(gl.SCISSOR_TEST); }
       gl.drawArrays(gl.TRIANGLES,q.first,q.count); }
     gl.disable(gl.SCISSOR_TEST);
+  }
+}
+/* ================= ÅREN PÅ GRAFIKKORTET =================
+   Blodbanens væg regnes ud pr. pixel: våde folder, celler, blodkar og sideårer. Hjørnerne følger samme kurve og perspektiv som SP.pro, så forhindringerne sidder fast på væggen. */
+const VEIN_V = `#version 300 es
+  precision highp float; in vec2 g; uniform vec2 view; uniform vec4 cam; uniform vec2 off; uniform float beat; out vec3 pos; out vec2 ad;
+  vec2 cv(float d){ return vec2(sin(d*.00115)*520.+sin(d*.0027)*150., sin(d*.0009+2.)*330.); }
+  void main(){ float z=-215.+2500.*pow(g.y,1.7), d=cam.x+z, a=g.x*6.2831853, r=view.y*.6;
+    r*=1.02+.035*sin(a*3.+d*.004)*sin(d*.0061+1.)+.05*pow(max(0.,sin(d*.0032-beat)),6.);
+    vec2 w=vec2(cos(a),sin(a))*r, c=(cv(d)-cv(cam.x))*.55*min(1.,z/500.)+w; pos=vec3(w,z); ad=vec2(a,d);
+    float k=(260.+z)/260.; vec2 s=(off+view*.5)/view*2.-1.; gl_Position=vec4((s.x*k+c.x/view.x*2.), -(s.y*k+c.y/view.y*2.), 0., k); }`;
+const VEIN_F = `#version 300 es
+  precision highp float; precision highp int; in vec3 pos; in vec2 ad; uniform vec4 cam; uniform vec2 me; uniform float beat, out1, fine; uniform vec3 tone; out vec4 o;
+  uint h1(uvec3 v){ v=v*1664525u+1013904223u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; v^=v>>16u; v.x+=v.y*v.z; v.y+=v.z*v.x; return v.x^v.y; }
+  float hs(ivec3 p){ return float(h1(uvec3(p+4096))&65535u)/65535.; }
+  float ns(vec3 p){ ivec3 i=ivec3(floor(p)); vec3 f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); ivec2 e=ivec2(0,1);
+    return mix(mix(mix(hs(i),hs(i+e.yxx),f.x),mix(hs(i+e.xyx),hs(i+e.yyx),f.x),f.y),mix(mix(hs(i+e.xxy),hs(i+e.yxy),f.x),mix(hs(i+e.xyy),hs(i+e.yyy),f.x),f.y),f.z); }
+  // celler: afstand til nærmeste midte, afstand til kanten og et tal pr. celle. x går rundt om åren
+  vec3 cells(vec2 p,int wrap,int seed){ ivec2 i=ivec2(floor(p)); vec2 f=fract(p); float a=9.,b=9.,id=0.; for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ ivec2 c=i+ivec2(x,y); c.x=(c.x+wrap)%wrap; float q=hs(ivec3(c,seed)), w=hs(ivec3(c,seed+7)); vec2 v=vec2(x,y)+.5+.38*sin(vec2(q,w)*6.28)-f; float l=dot(v,v); if(l<a){ b=a; a=l; id=q; } else if(l<b) b=l; } return vec3(sqrt(a),sqrt(b)-sqrt(a),id); }
+  float zo(float at){ return smoothstep(at-900.,at,ad.y); }
+  void main(){
+    float a=ad.x, d=ad.y, z=pos.z, z1=zo(17000.), z2=zo(34000.), z3=zo(50000.); vec4 w=vec4(1.-z1,z1*(1.-z2),z2*(1.-z3),z3);
+    vec3 q=vec3(cos(a)*264.,sin(a)*264.,d); float far=exp(-max(z,0.)/520.), th=a/6.2831853;
+    float fold=ns(q*vec3(1.,1.,.3)/85.), big=ns(q/210.+7.), mid=ns(q/26.+3.), vs=ns(q*vec3(1.,1.,.55)/62.+vec3(0.,0.,40.)+big*1.5);
+    float vein=smoothstep(.86,.985,1.-abs(vs*2.-1.)), thin=smoothstep(.88,1.,1.-abs(mid*2.-1.));
+    vec3 c0=cells(vec2(th*46.,d/92.+sin(a*2.)*.4),46,3), c1=cells(vec2(th*22.,d/74.),22,11);
+    float edge=smoothstep(.0,.16,c0.y), foam=(1.-smoothstep(0.,.62,c1.x))*smoothstep(0.,.3,c1.y), boil=foam*step(.62,c1.z), fib=sin(a*34.+sin(d*.006+a*2.)*3.+fold*7.), knot=smoothstep(.45,.8,big);
+    // sideårer: mørke huller i væggen
+    float row=floor(d/1300.), ha=hs(ivec3(int(row),5,9))*6.2831853, hd=(row+.3+.4*hs(ivec3(int(row),6,9)))*1300., da=abs(mod(a-ha+3.14159265,6.2831853)-3.14159265)*264., hole=length(vec2(da,(d-hd)*.62))/(48.+26.*hs(ivec3(int(row),7,9))); hole+=.12*(mid-.5);
+    float pit=1.-smoothstep(.72,1.,hole), lip=smoothstep(.8,1.05,hole)*(1.-smoothstep(1.05,1.6,hole));
+    float hgt=fold*15.+big*13.+vein*(5.+5.*w.z)+mid*3.*fine;
+    hgt+=w.x*edge*2.6+w.y*(foam*13.*(.3+.7*knot)+knot*9.)+w.z*(boil*17.+edge*1.6)+w.w*(fib*4.5+edge*1.2);
+    hgt+=lip*13.-pit*22.; hgt*=.35+.65*far;
+    // buler i overfladen ud fra højden
+    vec3 n0=vec3(-cos(a),-sin(a),0.), sx=dFdx(pos), sy=dFdy(pos), r1=cross(sy,n0), r2=cross(n0,sx); float det=dot(sx,r1); vec3 gr=sign(det)*(dFdx(hgt)*r1+dFdy(hgt)*r2), n=normalize(abs(det)*n0-gr+n0*1e-6);
+    vec3 v=normalize(vec3(0.,0.,-260.)-pos), lp=vec3(me*.55,70.)-pos; float ld=length(lp); vec3 l=lp/ld; float dif=max(0.,dot(n,l)*.75+.25), at=1./(1.+ld*ld/160000.), sp=pow(max(0.,dot(n,normalize(l+v))),46.), rim=pow(1.-max(0.,dot(n,v)),3.);
+    vec3 A=w.x*mix(vec3(.50,.045,.085),vec3(.80,.14,.17),fold)+w.y*mix(vec3(.50,.13,.10),vec3(.86,.38,.22),fold)+w.z*mix(vec3(.27,.055,.24),vec3(.60,.15,.42),fold)+w.w*mix(vec3(.46,.035,.03),vec3(.92,.17,.10),fold*.6+.2*fib+.2);
+    A*=.72+.5*big; A=mix(A,A*(.82+.36*c0.z),.5*(w.x+w.w)); A*=mix(1.,.62+.38*edge,w.x*.8+w.z*.45);
+    A=mix(A,mix(vec3(.80,.50,.16),vec3(1.,.85,.48),foam),w.y*(.18+.82*knot)*smoothstep(.12,.55,foam+knot*.25));
+    vec3 vc=w.x*vec3(.26,.02,.17)+w.y*vec3(.36,.03,.06)+w.z*vec3(1.,.22,.42)+w.w*vec3(.22,.0,.03); A=mix(A,vc,vein*.62); A=mix(A,vc*1.25,thin*.22*fine*far);
+    A=mix(A,vec3(1.,.72,.40),w.z*boil*.72); A=mix(A,A*.12,pit); A+=lip*vec3(.13,.03,.03);
+    float wave=pow(max(0.,sin(d*.0032-beat)),10.);
+    vec3 C=A*(dif*at*1.12+.13+.10*rim)+vec3(1.,.82,.74)*sp*at*(.36-.14*w.y)*(1.-pit)+A*wave*.38;
+    C+=w.z*(boil*vec3(.55,.20,.10)*(.55+.45*sin(beat*1.7+c1.z*40.))+vein*vec3(.30,.03,.12)*(.4+wave)); C+=w.w*vec3(.36,.05,.02)*(wave*.7+.16*max(0.,fib)); C+=rim*A*.18; C*=mix(.62,1.,smoothstep(-190.,160.,z));
+    vec3 F=w.x*vec3(.135,.012,.045)+w.y*vec3(.15,.055,.03)+w.z*vec3(.085,.02,.13)+w.w*vec3(.17,.018,.02); C=mix(F,C,exp(-max(z,0.)/560.));
+    C=mix(C,vec3(1.,.90,.78)*(.55+.45*dif),out1*(.35+.65*(1.-far))); o=vec4(pow(C*tone,vec3(.86)),1.); }`;
+class Vein {
+  constructor(gl){
+    this.gl = gl; const sh = (t,s) => { const q = gl.createShader(t); gl.shaderSource(q,s); gl.compileShader(q); if (!gl.getShaderParameter(q,gl.COMPILE_STATUS)&&!gl.isContextLost()) console.error(gl.getShaderInfoLog(q)); return q; }, p = this.p = gl.createProgram();
+    gl.attachShader(p,sh(gl.VERTEX_SHADER,VEIN_V)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,VEIN_F)); gl.bindAttribLocation(p,0,'g'); gl.linkProgram(p); this.ok = gl.getProgramParameter(p,gl.LINK_STATUS);
+    const N = 96, M = 80, v = [], x = []; for (let j=0;j<=M;j++) for (let i=0;i<=N;i++) v.push(i/N,1-j/M); for (let j=0;j<M;j++) for (let i=0;i<N;i++){ const a=j*(N+1)+i, b=a+N+1; x.push(a,a+1,b,a+1,b+1,b); }      // fjernest først
+    this.n = x.length; this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(x),gl.STATIC_DRAW); gl.bindVertexArray(null);
+    this.u = Object.fromEntries(['view','cam','off','beat','me','out1','fine','tone'].map(k => [k,gl.getUniformLocation(p,k)]));
+  }
+  draw(q){
+    const gl = this.gl, u = this.u; gl.useProgram(this.p); gl.bindVertexArray(this.vao); gl.disable(gl.BLEND);
+    gl.uniform2f(u.view,VW,VH); gl.uniform4f(u.cam,q.d,0,0,0); gl.uniform2f(u.off,q.x,q.y); gl.uniform1f(u.beat,q.beat); gl.uniform2f(u.me,q.u*VH*.6,q.v*VH*.6); gl.uniform1f(u.out1,q.out); gl.uniform1f(u.fine,gfx==='fast'?0:1); gl.uniform3f(u.tone,...q.tone);
+    gl.drawElements(gl.TRIANGLES,this.n,gl.UNSIGNED_SHORT,0); gl.bindVertexArray(null); gl.enable(gl.BLEND);
   }
 }
 const webgl = (() => { try{ return cv.getContext('webgl2',{alpha:false,antialias:true,depth:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!window.TEST_GL}); }catch{ return null; } })();
@@ -1805,7 +1866,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=7;                      // sættes af windows/udgiv.mjs
+const UDGAVE=8;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
