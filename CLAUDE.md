@@ -2,7 +2,7 @@
 Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 
 - Ret kun i `game/`. Kør derefter `npm run udgiv` i `windows/`, og commit både `game/` og `dist/`. Et push til `main` er en udgivelse: installerede programmer henter `dist/` ved næste start.
-- `index.html`: motor (egen WebGL2-tegning, `GLCanvas`), sideværts baner, menu, laboratorium, input. `baner.js`: Mikroskopskibet, Nattevagten og Blodbanen (`SP`). `koncepter.js`: prøvebaner. `hero*.js` og `hero.webp`: figurbilleder fra Blender.
+- `index.html`: motor (egen WebGL2-tegning, `GLCanvas`), sideværts baner, menu, laboratorium, input. `baner.js`: Mikroskopskibet, Nattevagten og Blodbanen (`SP`). `hjernen.js`: Hjernen. `koncepter.js`: prøvebaner. `hero*.js` og `hero.webp`: figurbilleder fra Blender.
 - `LEVELS` har faste indeks, fordi fremskridt gemmes efter dem. Rækkefølgen styres af `ORDER`. Nye baner tilføjes sidst i `LEVELS`.
 - Hæv `SHELL` i både `udgiv.mjs` og `main.js`, hvis spillet kræver et nyere program.
 - Sæt `window.TEST_GL=1` før indlæsning for at teste WebGL uden rigtigt grafikkort.
@@ -20,4 +20,5 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Sværhedsgrader ligger i `MODES`. De gælder fra banens start.
 - Mus og tastatur, controller og touch skal alle virke. Taster (`binds`) og controllerknapper (`padBinds`) kan ændres hver for sig.
 - Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper.
-- `game/hjernen.js` er prøvebanen Hjernen. Højdeformlen findes både i JavaScript (`terr`) og i grafikkortets program (`T`); ret dem sammen. Figuren bagfra (`hero3.js`) laves med `blender/bagfra.py`.
+- Banerne spilles i rækkefølge (`toGo`, `mayPlay`). Først når spillet er gennemført (`finished`), kan de vælges frit.
+- `game/hjernen.js` er banen Hjernen (`SP.modes.brain`). Højdeformlen findes både i JavaScript (`terr`) og i grafikkortets program (`T`); ret dem sammen. Figuren bagfra (`hero3.js`) laves med `blender/bagfra.py`.

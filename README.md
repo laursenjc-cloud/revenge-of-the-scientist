@@ -1,6 +1,6 @@
 # Revenge of the Scientist
 
-Et actionspil med Dr. Foxenfield, syv baner, fem slags celler at skyde med og en boss på hver bane. Spilles med mus og tastatur, Xbox- eller PlayStation-controller eller fingrene på mobil.
+Et actionspil med Dr. Foxenfield, otte baner, fem slags celler at skyde med og en boss på hver bane. Spilles med mus og tastatur, Xbox- eller PlayStation-controller eller fingrene på mobil.
 
 ## Hent spillet til Windows
 Gå til [den nyeste udgave](../../releases/latest), hent zip-filen, pak den ud, og start `Revenge of the Scientist.exe`. Programmet leder selv efter en ny udgave, når det starter. Det kræver, at dette repository er offentligt.

@@ -374,5 +374,5 @@ return {art,
   update(dt){ M.t+=dt; const c=ctl(); if(pad.on&&input.u) c.act=true; const dead=respawnT>0; if(dead){ respawnT-=dt; if(respawnT<=0) return respawn(); } else { tick(dt); P.inv-=dt; P.recoil-=dt; P.hurtT-=dt; } if(won) return; mode.step(dt,c,dead||won); smalls(dt); },
   render(){ lights=[]; const q=shake>0?shake*.5:0, X=Math.round((cam.x+rnd(-q,q))*S)/S, Y=Math.round((cam.y+rnd(-q,q))*S)/S; ctx.setTransform(S,0,0,S,0,0); ctx.globalAlpha=1; ctx.imageSmoothingEnabled=true; R(ctx,'#05060c',0,0,VW,VH); ctx.translate(-X,-Y); mode.draw(); drawFx(); drawParts(); shine(mode.amb?.()||[205,215,235],X,Y); overlay(X,Y); },
   front(){ mode.front?.(); if(started) banner(); },
-  get M(){ return M; }, get mode(){ return mode; }, modes, foe, bar };
+  get M(){ return M; }, get mode(){ return mode; }, modes, foe, bar, fn:{RAD,strike,ram,ouch,clocks,slow,adopt,save,fight,put1} };
 })();
