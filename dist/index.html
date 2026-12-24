@@ -11,35 +11,49 @@
   body{display:flex;align-items:center;justify-content:center}
   #wrap{position:relative;flex:none}
   canvas{cursor:none;touch-action:none;display:block;width:100%;height:100%}
-  #menu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(#070a18f2 25%,#070a18a6 75%);cursor:pointer;padding:12px;box-sizing:border-box}
-  .udg{position:absolute;left:12px;top:12px;padding:5px 11px;border:2px solid #3b4a80;border-radius:6px;background:#0c1230;color:#ffe9b0;font:700 clamp(13px,2.3vmin,28px)/1.2 ui-monospace,Consolas,monospace;text-align:left} .touch .udg{left:8px;top:6px;padding:3px 8px;font-size:11px} .udg i{font-style:normal;color:#7dffb0} .udg i.ny{color:#ffb04a}
-  #intro{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5vmin;padding:16px;box-sizing:border-box;text-align:center;cursor:pointer;background:radial-gradient(#070a18d9 20%,#070a1870 80%)}
+  #menu{position:absolute;inset:0;box-sizing:border-box;overflow:auto;background:#070a18d9;--u:clamp(13px,2.7vmin,38px);font-size:var(--u)}
+  #menu[data-k=home]{background:#0a0e22}
+  .art{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#0a0e22 url(t1-1b.webp) 62% 100%/cover}
+  .art::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0a0e22 12%,#0a0e22d0 42%,#0a0e2240 75%)}
+  .art::after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,#ff2f4a59,transparent 60%);animation:alarm 3.2s ease-in-out infinite}
+  .art i{position:absolute;right:0;bottom:0;height:94%;aspect-ratio:3/4;background:url(menu-fox.webp) 100% 100%/auto 100% no-repeat;z-index:1} .art i+i{background-image:url(menu-fox2.webp);animation:blink 5.3s steps(1) infinite}
+  @keyframes alarm{50%{opacity:.25}} @keyframes blink{0%,96%{opacity:0}97%,100%{opacity:1}} @media (prefers-reduced-motion:reduce){.art::after,.art i+i{animation:none} .art i+i{opacity:0}}
+  .udg{position:absolute;z-index:2;left:12px;top:12px;padding:5px 11px;border:2px solid #3b4a80;border-radius:6px;background:#0c1230;color:#ffe9b0;font:700 clamp(13px,2.3vmin,28px)/1.2 ui-monospace,Consolas,monospace;text-align:left} .touch .udg{left:8px;top:6px;padding:3px 8px;font-size:11px} .udg i{font-style:normal;color:#7dffb0} .udg i.ny{color:#ffb04a}
+  #intro{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5vmin;padding:16px;box-sizing:border-box;text-align:center;cursor:pointer;background:#0a0e22} #intro>:not(.art,.udg){position:relative}
   .title #intro{display:flex} .title #menu{display:none!important}
   #intro h1{margin:0;line-height:1.05;font-size:clamp(34px,11vmin,170px);color:#ff6b9d;text-shadow:0 .06em 0 #6b1440,0 0 .5em #ff2f7a88} #intro h1 span{display:block;font-size:.5em;color:#8fe8ff;text-shadow:0 .06em 0 #123a5c}
   #intro p{margin:0;font-size:clamp(17px,4vmin,54px);color:#ffe9b0;animation:puls 1.5s ease-in-out infinite} @keyframes puls{50%{opacity:.35}} @media (prefers-reduced-motion:reduce){#intro p{animation:none}}
-  #menu h1{font-size:clamp(26px,6.2vmin,92px);line-height:1;margin:0 0 12px;color:#ff6b9d;text-shadow:0 3px 0 #6b1440,0 0 30px #ff2f7a88}
-  #sub{font-size:clamp(14px,2.6vmin,36px);margin:0 0 18px;max-width:34em;white-space:pre-line}
-  #keys{display:grid;grid-template-columns:auto auto;gap:6px 14px;text-align:left;font-size:clamp(13px,2.3vmin,32px);margin-bottom:20px}
-  kbd{font:inherit;background:#27315a;border-bottom:3px solid #121836;border-radius:4px;padding:1px 9px;justify-self:end}
-  #go{font:700 clamp(17px,3vmin,42px) 'Pixelify Sans',monospace;padding:10px 32px;border:0;border-bottom:5px solid #a35d08;border-radius:6px;background:#ffc24a;color:#241400;cursor:pointer}
-  #quit{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #8a3a4a;border-radius:6px;background:#2a1220;color:#ffd0d4;cursor:pointer} #quit:focus-visible{outline:3px solid #fff}
-  #full{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #4a5a94;border-radius:6px;background:#141b3a;color:#cfe0ff;cursor:pointer}
-  #menu .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-  #levels{margin-bottom:12px} #levels button:disabled{cursor:default;opacity:.5} #lnote{margin:-4px 0 10px;font-size:clamp(12px,2vmin,26px);color:#9fb0d8} #lnote:empty{display:none}
-  #levels button{font:600 clamp(12px,2.1vmin,28px) 'Pixelify Sans',monospace;display:grid;gap:2px;min-width:8.2em;padding:6px 10px;border:2px solid #4a5a94;border-radius:6px;background:#141b3a;color:#cfe0ff;cursor:pointer}
-  #levels button[aria-current]{border-color:#ffc24a;background:#2a2a4c;color:#fff}
-  #levels b{color:#ffc24a} #levels i{font-style:normal;color:#7dffb0;font-size:.85em}
-  #svaer[data-k=let]{border-color:#3fae7a} #svaer[data-k=mareridt]{border-color:#e0405a;color:#ffc4cc} #levels i.nm{color:#ff8a98}
-  body:not(.touch) #wrap:not(.touch) #keys,html.pad #keys{grid-template-columns:auto auto auto auto;font-size:clamp(12px,2vmin,28px);margin-bottom:14px}
-  #svaer,#set,#forfra,#gfx,#fps{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #4a5a94;border-radius:6px;background:#141b3a;color:#cfe0ff;cursor:pointer}
+  .mp{position:relative;display:none;box-sizing:border-box;min-height:100%;flex-direction:column;justify-content:safe center;gap:1em;padding:3.6em clamp(16px,6vmin,110px) 1.6em}
+  #menu[data-p=home] #p-home,#menu[data-p=baner] #p-baner,#menu[data-p=ind] #p-ind,#menu[data-p=styr] #p-styr,#menu[data-p=spg] #p-spg{display:flex}
+  #p-home>:not(.art){position:relative} #menu:not([data-k=home]) .art{display:none}
+  .mp:not(#p-home){background:linear-gradient(#0a0e22d4,#0a0e22d4),url(t1-1b.webp) 62% 100%/cover} #menu:not([data-k=home]) .mp:not(#p-home){background:#0a0e22f2}
+  #menu h1{margin:0;font-size:clamp(30px,8.2vmin,122px);line-height:.98;color:#ff6b9d;text-shadow:0 .06em 0 #6b1440;text-align:left} #menu h1 span{display:block}
+  #menu h2{margin:0;font-size:clamp(24px,5vmin,72px);line-height:1.05;color:#ff6b9d;text-shadow:0 .06em 0 #6b1440}
+  #mt,[data-k=home] #mt{display:none} #menu:not([data-k=home]) #mt{display:block} #menu:not([data-k=home]) h1{display:none}
+  #sub{margin:0;max-width:34em;white-space:pre-line;line-height:1.35;color:#cfe0ff}
+  .list{display:grid;gap:.4em;width:min(100%,17em)}
+  #menu button,#menu .btn{font:600 1em/1.15 'Pixelify Sans',monospace;text-align:left;padding:.5em .9em;border:0;border-radius:.3em;background:#1b2450;color:#dfe9ff;cursor:pointer;box-shadow:inset .28em 0 0 #3b4a80}
+  #menu button:is(:hover,:focus-visible):not(:disabled){background:#2f3d7d;color:#fff;box-shadow:inset .28em 0 0 #ffc24a;outline:0} #menu button:focus-visible{outline:3px solid #ffc24a;outline-offset:2px}
+  #menu #go,#menu #ja{font-weight:700;font-size:1.25em;background:#ffc24a;color:#241400;box-shadow:inset 0 -.22em 0 #c47c12} #menu #go:is(:hover,:focus-visible),#menu #ja:is(:hover,:focus-visible){background:#ffd884;color:#241400;box-shadow:inset 0 -.22em 0 #c47c12;outline-color:#fff}
+  #menu #ja{font-size:1em} .list button b{float:right;font-weight:600;color:#ffc24a}
+  /* hvad der vises i hovedmenu, pause, klaret bane og før en valgt bane */
+  #menu[data-k=home] :is(#forfra,#kortb,#hjem,#tilb),#menu[data-k=pause] :is(#baneb,#hist,#konb,#quit,#tilb),#menu[data-k=won] :is(#forfra,#kortb,#baneb,#labb,#hist,#konb,#indb,#styrb,#quit,#tilb),#menu[data-k=brief] :is(#forfra,#kortb,#baneb,#labb,#hist,#konb,#indb,#styrb,#hjem,#quit){display:none}
+  .mh{display:flex;align-items:center;gap:1em} .mh h2{order:2}
+  #levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em;width:min(100%,62em)}
+  #levels button{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 .8em;align-items:center;padding:.45em .8em .45em .9em} #levels canvas{grid-row:1/4;width:3.2em;height:3.2em;cursor:inherit}
+  #levels b{font-size:.8em;font-weight:600;color:#9fb6ea} #levels .main b{color:#ffc24a} #levels .main{box-shadow:inset .28em 0 0 #ffc24a;background:#26306a} #levels span{font-weight:700;font-size:1.1em} #levels i{font-style:normal;font-size:.8em;color:#7dffb0} #levels i.nm{color:#ff8a98} #levels i.ny{color:#ffd884} #levels i.nej{color:#a9b8dd}
+  #levels button:disabled{cursor:default;background:#131a3a;color:#a9b8dd} #levels .last canvas{filter:brightness(0) opacity(.45)}
+  #lnote,#inote,#spgt{margin:0;color:#cfe0ff;max-width:46em;line-height:1.35} #lnote:empty{display:none} #inote{min-height:2.7em}
+  #p-ind .list{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,40em)}
+  #keys{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:.6em 1em;align-items:center;width:min(100%,60em)}
+  kbd{font:inherit;background:#27315a;border-bottom:3px solid #121836;border-radius:4px;padding:1px .5em;justify-self:end;text-align:center}
   #binds{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.4vmin;background:#070a18f5;font-size:clamp(12px,2.2vmin,28px);text-align:center;padding:10px;box-sizing:border-box;overflow:auto}
   #binds h2{margin:0;color:#ff6b9d;font-size:1.6em}
   #binds p{margin:0;min-height:1.3em}
   #blist{display:grid;grid-template-columns:repeat(2,auto auto);gap:.5em 1em;align-items:center;text-align:right}
   #binds button{font:600 1em 'Pixelify Sans',monospace;min-width:8.5em;padding:.25em .8em;border:2px solid #4a5a94;border-radius:6px;background:#27315a;color:#fff;cursor:pointer}
   #binds button.wait{background:#ffc24a;color:#241400;border-color:#fff}
-  #binds button:focus-visible,#levels button:focus-visible,#set:focus-visible,#forfra:focus-visible,#gfx:focus-visible,#svaer:focus-visible,#fps:focus-visible,#full:focus-visible,#go:focus-visible{outline:3px solid #fff}
-  #labb{font:700 clamp(15px,2.6vmin,36px) 'Pixelify Sans',monospace;padding:10px 22px;border:0;border-bottom:5px solid #0f5d5c;border-radius:6px;background:#37c9b8;color:#04211f;cursor:pointer}
+  #binds button:focus-visible{outline:3px solid #fff}
   #lab{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:1.6vmin;background:#070a18fa;font-size:clamp(12px,2.1vmin,27px);padding:clamp(10px,3vmin,60px) 14px;box-sizing:border-box;overflow:auto}
   #ltop{display:flex;flex-wrap:wrap;gap:.6em 1.6em;align-items:center;justify-content:center} #lab h2{margin:0;color:#ff6b9d;font-size:1.6em}
   #ltabs{display:flex;gap:.5em} #lmsg{margin:0;min-height:1.3em;text-align:center}
@@ -47,9 +61,7 @@
   #ltabs button[aria-pressed=true]{border-color:#ffc24a;color:#fff;background:#2a2a4c} #lab #ldone{background:#ffc24a;color:#241400;border-color:#ffc24a}
   #lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7em;width:min(100%,64em)} #lgrid.foes{grid-template-columns:repeat(4,minmax(0,1fr))}
   #lsub{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center} #lab #lsub button{display:flex;align-items:center;gap:.4em;padding:.25em .7em} #lsub canvas{width:1.7em;height:1.7em;cursor:inherit} #lsub button[aria-pressed=true]{border-color:var(--c)!important;color:#fff!important;background:#2a2a4c!important}
-  #hist{font:700 clamp(13px,2.3vmin,30px) 'Pixelify Sans',monospace;padding:10px 18px;border:0;border-bottom:5px solid #9a6a08;border-radius:6px;background:#ffd84a;color:#2a1a02;cursor:pointer} #hist:focus-visible{outline:3px solid #fff} .touch #hist{align-self:center;margin:0;padding:8px 14px}
-  #konb{font:700 clamp(13px,2.3vmin,30px) 'Pixelify Sans',monospace;padding:10px 18px;border:0;border-bottom:5px solid #4b2a8a;border-radius:6px;background:#9a6cf0;color:#12062a;cursor:pointer} #konb:focus-visible{outline:3px solid #fff} .touch #konb{align-self:center;margin:0;padding:8px 14px;font-size:clamp(13px,3.2vmin,24px)}
-  .pad button:focus{outline:3px solid #fff!important;outline-offset:3px}
+  .pad button:focus{outline:3px solid #ffc24a!important;outline-offset:3px}
   #kon{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:.7em;padding:1em;overflow:auto;background:#070a18f2;z-index:3} #kon h2,#kon p{margin:0} #kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5em,1fr));gap:.6em;width:100%;max-width:74em}
   #kon button{font:inherit;cursor:pointer} #kbtn{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center} #kbtn button{font-weight:700;padding:.45em 1.1em;border-radius:7px;border:2px solid #4a5a94;background:#141c3c;color:#e9f1ff} #kbtn button:first-child:not(#kout){background:#ffc24a;color:#241400;border-color:#ffc24a}
   #kon .kcard{display:grid;grid-template-columns:3.4em 1fr;gap:.1em .8em;align-content:start;text-align:left;border:2px solid #2c3767;border-radius:8px;background:#0f1530;padding:.6em .8em;color:#e9f1ff;white-space:normal;font-weight:400} #kon .kcard:hover,#kon .kcard:focus-visible,#kon .kcard[aria-current=true]{border-color:#ffc24a} .kcard canvas{width:3.4em;height:3.4em;grid-row:1/3;cursor:inherit} .kcard b{align-self:end;color:#ffc33a} .kcard i{font-style:normal;color:#8ff5e0;font-size:.85em} .kcard small,.kcard em{grid-column:1/-1;font-size:.85em;line-height:1.35} .kcard em{font-style:normal;color:#9fb0d8} .touch #kon{gap:.45em;padding:.6em} .touch .kcard small,.touch .kcard em{display:none} .touch #kgrid{grid-template-columns:repeat(4,minmax(0,1fr))} .touch #kon .kcard{min-width:0;font-size:.86em} .touch #kon .kcard{padding:.5em;grid-template-columns:2.6em 1fr;gap:.1em .5em} .touch .kcard canvas{width:2.6em;height:2.6em} .touch #kon h2{font-size:1.2em}
@@ -57,18 +69,12 @@
   .card canvas{cursor:inherit;width:3em;height:3em;grid-row:1/4;object-fit:contain} .card b{color:#fff} .card small{font-size:.92em;color:#a9b8dd} .card i{font-style:normal;color:#ffc24a;letter-spacing:.15em}
   .card button{grid-column:1/-1;margin-top:.3em} #lab .card button:not(:disabled){background:#37c9b8;border-color:#37c9b8;color:#04211f} #lab .card button:disabled{cursor:default;color:#8b98c4;background:none;border-color:#2c3767}
   .card.locked canvas{filter:grayscale(1) brightness(.5)}
-  #lab button:focus-visible,#labb:focus-visible{outline:3px solid #fff}
-  /* mobil og tablet: menuen i to spalter, så alt kan ses på en lav skærm */
-  @media (max-height:520px){ body:not(.touch) :is(#menu h1,#sub,#levels){margin-bottom:5px} body:not(.touch) #menu .row:last-child button{margin-top:6px} }
-  .touch #menu{display:grid;grid-template-columns:auto auto;gap:9px 26px;justify-content:center;align-content:safe center;justify-items:center;align-items:center;cursor:default;overflow:auto;padding:8px 14px}
-  .touch #menu h1,.touch #sub{grid-column:1/-1;margin:0} .touch #sub{max-width:46em;font-size:clamp(13px,3.2vmin,24px)}
-  .touch #menu h1{font-size:clamp(24px,7vmin,64px)}
-  .touch #keys{grid-column:1;grid-row:3/6;margin:0;gap:7px 10px;font-size:clamp(12px,3vmin,22px);max-width:27em} .touch #keys span{max-width:15em}
-  .touch #levels,.touch #menu .row{grid-column:2;margin:0} .touch #levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .touch #menu .row:last-child{gap:6px;flex-wrap:nowrap} .touch #menu .row:last-child button{margin:0;padding:9px 7px;white-space:nowrap;font-size:clamp(10px,2.7vmin,20px)}
-  .touch #levels button{min-width:0;padding:8px 3px;font-size:clamp(10px,2.9vmin,20px)} .touch #labb{padding:11px 14px;font-size:clamp(13px,3.2vmin,24px)} .touch #go{padding:11px 30px;font-size:clamp(18px,4.6vmin,34px)}
-  html:not(.pad) .touch #set{display:none}
-  .touch #menu{background:radial-gradient(#070a18f7 40%,#070a18dd 100%)} .touch kbd{align-self:center}
+  #lab button:focus-visible{outline:3px solid #fff}
+  /* lave skærme og mobil: to spalter */
+  @media (max-height:560px){ .list{grid-template-columns:1fr 1fr;width:min(100%,26em)} .list #go{grid-column:1/-1} }
+  .touch #menu{--u:clamp(13px,3.7vmin,26px)} .touch .list{grid-template-columns:1fr 1fr;width:min(100%,28em)} .touch .list #go{grid-column:1/-1} .touch .mp{gap:.7em;padding:2.4em 20px 12px} .touch #menu h1{font-size:clamp(24px,8.5vmin,70px)}
+  .touch #menu button{padding:.62em .8em} .touch #levels button{padding:.3em .6em;grid-template-columns:2.6em minmax(0,1fr);gap:0 .6em} .touch #levels canvas{width:2.6em;height:2.6em} .touch #levels{gap:.45em} .touch #inote{min-height:1.4em}
+  .touch #keys{grid-template-columns:auto 1fr} html:not(.pad) .touch #set{display:none}
 </style>
 <link rel="stylesheet" href="tegneserie-skrift.css">
 <link rel="stylesheet" href="tegneserie.css">
@@ -76,15 +82,23 @@
 <body>
 <div id="wrap" class="title">
   <canvas id="c" aria-label="Revenge of the Scientist, et platformspil"></canvas>
-  <div id="menu">
+  <div id="menu" data-k="home" data-p="home">
     <div class="udg" id="udg"><span></span><i></i></div>
-    <h1>REVENGE OF THE SCIENTIST</h1>
-    <p id="sub">Du vågner på gulvet med en pipette i hånden. Strømmen er væk, og dine kulturer har taget huset. Kæmp dig op til Kuplen.</p>
-    <div id="keys"></div>
-    <div id="levels" class="row" aria-label="Baner"></div>
-    <p id="lnote"></p>
-    <div class="row" id="main"><button id="go">Start</button><button id="labb"></button><button id="konb">Prøvebaner</button><button id="hist" type="button">Historie</button></div>
-    <div class="row"><button id="forfra">Forfra</button><button id="set">Skift taster</button><button id="svaer"></button><button id="gfx"></button><button id="fps"></button><button id="full">Fuld skærm</button><button id="quit" type="button">Luk spillet</button></div>
+    <section class="mp" id="p-home">
+      <div class="art" id="art" aria-hidden="true"><i></i><i></i></div>
+      <h1><span>REVENGE</span><span>OF THE SCIENTIST</span></h1>
+      <h2 id="mt"></h2>
+      <p id="sub"></p>
+      <div class="list" id="main">
+        <button id="go">Start</button>
+        <button id="tilb">Tilbage</button><button id="kortb">Kort</button><button id="baneb">Baner</button><button id="labb"></button><button id="hist">Historie</button><button id="konb">Prøvebaner</button><button id="forfra">Start banen forfra</button><button id="indb">Indstillinger</button><button id="styrb">Styring</button><button id="hjem">Til hovedmenuen</button><button id="quit" type="button">Luk spillet</button>
+      </div>
+    </section>
+    <section class="mp" id="p-baner"><div class="mh"><button class="ret">Tilbage</button><h2>Baner</h2></div><div id="levels" aria-label="Baner"></div><p id="lnote"></p></section>
+    <section class="mp" id="p-ind"><div class="mh"><button class="ret">Tilbage</button><h2>Indstillinger</h2></div>
+      <div class="list"><button id="svaer"></button><button id="gfx"></button><button id="vol"></button><button id="fps"></button><button id="mus"></button><button id="full">Fuld skærm</button><button id="slet">Slet fremskridt</button></div><p id="inote" aria-live="polite"></p></section>
+    <section class="mp" id="p-styr"><div class="mh"><button class="ret">Tilbage</button><h2>Styring</h2></div><div id="keys"></div><div class="list"><button id="set">Skift taster</button></div></section>
+    <section class="mp" id="p-spg"><h2 id="spgh"></h2><p id="spgt"></p><div class="list"><button id="nej">Nej, gå tilbage</button><button id="ja"></button></div></section>
   </div>
   <div id="lab" role="dialog" aria-label="Værksted">
     <div id="ltop"><h2>Værksted</h2><div id="ltabs"></div><button id="ldone">Færdig</button></div>
@@ -98,7 +112,7 @@
     <div id="kbtn" class="row"></div>
     <div id="kgrid"></div>
   </div>
-  <div id="intro"><h1><span>Dr. Foxenfield i</span>REVENGE OF THE SCIENTIST</h1><p id="enter">Tryk Enter for at fortsætte</p><div class="udg"><span></span><i></i></div></div>
+  <div id="intro"><div class="art" aria-hidden="true"><i></i><i></i></div><h1><span>Dr. Foxenfield i</span>REVENGE OF THE SCIENTIST</h1><p id="enter">Tryk Enter for at fortsætte</p><div class="udg"><span></span><i></i></div></div>
   <div id="binds">
     <h2>Skift taster</h2>
     <p id="bmsg"></p>
@@ -854,7 +868,8 @@ const W0=8, H0=46, HD=30, GRAV=950;
 let lab={v:3,dish:0,gold:[],parts:[],up:{},skin:true,life:0}, labNote='';
 const readLab=v=>{ if(!v||typeof v!=='object') return; const uniq=q=>Array.isArray(q)?[...new Set(q.filter(q=>typeof q==='string'))]:[]; lab.dish=Math.max(0,Math.floor(+v.dish||0)); lab.gold=uniq(v.gold); lab.parts=uniq(v.parts); lab.skin=v.skin!==false; lab.up={}; for(const u of UPS) if(v.v===3||u.w===undefined) lab.up[u.k]=clamp(Math.floor(+v.up?.[u.k]||0),0,u.p.length); lab.life=clamp(Math.floor(+v.life||0),0,3);
   if(v.v!==3){ let back=0; const pay=v.v===2?[0,1,2,3,4].flatMap(i=>[['d'+i,[20,40,70]],['r'+i,[20,40,70]],['e'+i,[20,35,60]],['s'+i,[40,70]]]):[['tank',[30,60,100]],...[0,1,2,3,4].map(i=>['w'+i,[40,80]])]; for(const [k,p] of pay) for(let i=0;i<(v.up?.[k]|0);i++) back+=p[i]||0; lab.dish+=back; if(back) labNote=`Våbnene er lavet helt om. Du har fået alle ${back} skåle tilbage, som du brugte på de gamle.`; saveLab(); } };      // køb fra de gamle udgaver betales tilbage
-function saveLab(){ try{ localStorage.setItem('foxenfield-lab',JSON.stringify(lab)); }catch{} }
+let wiped=false;                     // fremskridtet er slettet, og siden er ved at genindlæse
+function saveLab(){ if(wiped) return; try{ localStorage.setItem('foxenfield-lab',JSON.stringify(lab)); }catch{} }
 const UPS=[
   {k:'hp',tab:'krop',n:'Flere hjerter',d:['+1 hjerte','+1 hjerte','+1 hjerte'],p:[40,90,150]},
   {k:'fly',tab:'krop',n:'Længere flyvetur',d:['25 % længere','25 % længere','25 % længere'],p:[30,60,100]},
@@ -952,7 +967,7 @@ function boom(x,y,sub){              // kolbens eksplosion
 const RUN='foxenfield-gemt';
 const packRun=()=>L.sp?null:{v:1,lv,m:DF.k,spawn,stat,clock,cells,gear,sel,revived,flags:[...flags],on:checks.map(c=>c.on),got:[...gotI],dead:[...deadE],seen:[...(L.areas?LAB.seen:[])]};
 let gotI=new Set(), deadE=new Set();
-function saveRun(){ try{ const q=packRun(); if(q) localStorage.setItem(RUN,JSON.stringify(q)); }catch{} }
+function saveRun(){ if(wiped) return; try{ const q=packRun(); if(q) localStorage.setItem(RUN,JSON.stringify(q)); }catch{} }
 function clearRun(){ try{ localStorage.removeItem(RUN); }catch{} }
 function openRun(q){                 // læg et gemt spil oven på den nybyggede bane
   if(!q||q.v!==1||q.lv!==lv||L.sp||!Array.isArray(q.flags)||!(q.spawn?.x>0)) return false; const m=MODES.find(m=>m.k===q.m); if(m){ DF=m; D=hard(); reset(); }
@@ -977,11 +992,12 @@ const ENEMY={blob:{w:13,h:32,hp:3},phage:{w:13,h:40,hp:3},mold:{w:13,h:44,hp:5},
 function makeEnemy(k,x,y){ const d=ENEMY[k], hp=d.hp>50?Math.round(d.hp*DF.hp):Math.max(1,Math.round(d.hp*D.hp)); return {k,x,y,hx:x,hy:y,vx:0,vy:0,w:d.w,h:d.h,hp,max:hp,dir:-1,t:Math.random()*2,st:k==='crab'?'cling':'idle',flash:0,seed:Math.random()*9}; }
 
 /* ================= LYD ================= */
-let AC,master,musicBus,muted=false,noiseBuf,musT=0,musI=0;
+let vol=1, mus=1; try{ const v=JSON.parse(localStorage.getItem('foxenfield-lyd')); if(v?.every?.(q=>q>=0&&q<=1)) [vol,mus]=v; }catch{}
+let AC,master,musicBus,musicGain,muted=false,noiseBuf,musT=0,musI=0;
 function audioOn(){
   try{
-    if(!AC){ AC=new AudioContext(); master=AC.createGain(); master.gain.value=.5; master.connect(AC.destination);
-      musicBus=AC.createBiquadFilter(); musicBus.type='lowpass'; musicBus.frequency.value=1500; musicBus.connect(master);
+    if(!AC){ AC=new AudioContext(); master=AC.createGain(); master.gain.value=.5*vol; master.connect(AC.destination);
+      musicBus=AC.createBiquadFilter(); musicBus.type='lowpass'; musicBus.frequency.value=1500; musicGain=AC.createGain(); musicGain.gain.value=mus; musicBus.connect(musicGain).connect(master);
       noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
     AC.resume();
   }catch{}
@@ -1709,30 +1725,39 @@ function touchHud(){
 
 /* ================= MENU OG STYRING ================= */
 const LAST=ORDER[ORDER.length-1], runs=[];
-function play(ready){ if(TS.on) return; if(TS.before(ready)) return; if(window.KON?.on||$('kon').style.display==='flex') return; if($('lab').style.display==='flex') return; audioOn(); if(won&&!ready) return openLab(true); if(won) loadLevel(nextLv()); playing=started=true; $('menu').style.display='none'; $('go').blur(); avg=Math.min(avg,14); if(pad.on) pad.block=pad.was.slice(); }
-function pause(msg,btn='Fortsæt'){ if(L.areas) LAB.open=false; $('forfra').style.display=started&&!won?'':'none'; if(window.KON?.on) return KON.pause(); playing=false; wheel=null; held.clear(); mask=0; for(const k in input) input[k]=0; $('sub').textContent=msg; $('go').textContent=btn; $('keys').style.display=won?'none':''; saveLab(); showWallet(); $('menu').style.display=''; fingers.clear(); }
+/* menuen: data-k er situationen (home, pause, won, brief), data-p er siden (home, baner, ind, styr, spg) */
+const M=$('menu'); let pick=null, yes=null, from=null, back='home';
+const inMenu=()=>!playing&&M.style.display!=='none'&&!atTitle();
+function page(p,focus){ M.dataset.p=p; M.scrollTop=0; if(p==='baner') showLevels(); if(p==='ind') $('inote').textContent=''; const q=$('p-'+p), all=[...q.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent!==null); pad.at=undefined; (all.includes(focus)?focus:p==='home'?$('go'):p==='baner'?q.querySelector('[aria-current]:not(:disabled)')||all[1]||all[0]:p==='ind'?$('svaer'):all[0])?.focus({preventScroll:true}); }
+function kind(k,title,text,btn){ M.dataset.k=k; $('mt').textContent=title; $('sub').textContent=text; $('go').textContent=btn; $('kortb').style.display=L.areas?'':'none'; M.style.display=''; showWallet(); page('home'); }
+function home(text){ pick=null; const fresh=!started&&!done.some(v=>v>0); kind('home','',text||(fresh?L.intro:won?`${L.name} er klaret. Næste: ${LEVELS[nextLv()].name}.`:`${titleOf(lv)}: ${L.name}${started?'':'\n'+L.intro}`),won?'Videre':fresh?'Start':started||!finished?'Fortsæt':'Start'); }
+function menuBack(){ const p=M.dataset.p, k=M.dataset.k; if(p==='spg') return page(back,from); if(p!=='home') return page('home',from); if(k==='pause') play(); else if(k==='brief'){ home(); page('baner'); } }
+function ask(title,text,label,f){ back=M.dataset.p; from=document.activeElement; yes=f; $('spgh').textContent=title; $('spgt').textContent=text; $('ja').textContent=label; page('spg'); }
+function play(ready){ if(TS.on) return; if(pick!==null&&!ready){ const i=pick; pick=null; clearRun(); loadLevel(i); started=false; } if(TS.before(ready)) return; if(window.KON?.on||$('kon').style.display==='flex') return; if($('lab').style.display==='flex') return; audioOn(); if(won&&!ready) return openLab(true); if(won) loadLevel(nextLv()); playing=started=true; $('menu').style.display='none'; document.activeElement?.blur?.(); avg=Math.min(avg,14); if(pad.on) pad.block=pad.was.slice(); }
+function pause(msg,btn='Fortsæt'){ if(L.areas) LAB.open=false; if(window.KON?.on) return KON.pause(); playing=false; wheel=null; held.clear(); mask=0; for(const k in input) input[k]=0; saveLab(); fingers.clear(); pick=null; if(won) kind('won',`${L.name} er klaret!`,msg,btn); else kind('pause','Pause',`${titleOf(lv)}: ${L.name}${/^Pause/.test(msg)?'':'\n'+msg}`,btn); }
 function win(){
   won=true; clearRun(); const f=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`, total=itemSpawns.filter(i=>i.k==='dish').length, TITLES=['Studentermedhjælper','Ph.d.-studerende','Postdoc','Professor','Nobelprismodtager'];
   const pts=(stat.gold===GOLDTOTAL)+(stat.death===0)+(clock<480)+(stat.dish>=total*.8); runs[lv]={time:clock,death:stat.death,pts};
   done[lv]=Math.max(done[lv]|0,pts+1); const last=finished?lv===LAST:toGo()===undefined; if(last&&!finished){ finished=true; try{ localStorage.setItem('foxenfield-faerdig','1'); }catch{} } try{ localStorage.setItem('foxenfield-baner',JSON.stringify(done)); }catch{} showLevels();
   [0,4,7,12,16,19,24].forEach((n,k)=>tone(262*2**(n/12),.3,'square',.08,262*2**(n/12),k*.11));
   const bonus=(40+8*ord(lv))*DF.dish; if(DF.k==='mareridt'){ nm[lv]=1; try{ localStorage.setItem('foxenfield-mareridt',JSON.stringify(nm)); }catch{} showLevels(); } lab.dish+=bonus;
-  const res=`Tid ${f(clock)}   Skåle ${stat.dish}   Guldpipetter ${stat.gold}/${GOLDTOTAL}   Dødsfald ${stat.death}\nDin titel: ${TITLES[pts]}   Banebonus: ${bonus} skåle   Sværhedsgrad: ${DF.n}`;
-  if(!last){ const n=LEVELS[nextLv()]; return pause(`${L.name} er klaret! Du får en våbendel.\n\n${res}\n\nNæste, ${titleOf(nextLv()).toLowerCase()}: ${n.name}. ${n.intro}`,'Videre'); }
+  const res=`Din titel: ${TITLES[pts]}\nTid: ${f(clock)}\nSkåle: ${stat.dish}, og ${bonus} i bonus\nGuldpipetter: ${stat.gold} af ${GOLDTOTAL}\nDødsfald: ${stat.death}\nSværhedsgrad: ${DF.n}`;
+  if(!last){ const n=LEVELS[nextLv()]; return pause(`Du får en våbendel.\n\n${res}\n\nNæste, ${titleOf(nextLv()).toLowerCase()}: ${n.name}. ${n.intro}`,'Videre'); }
   const all=runs.filter(Boolean), sum=k=>all.reduce((a,q)=>a+q[k],0);
   pause(`Klonen er væk, og hævnen er din! Nu kan du frit vælge mellem alle banerne.\n\n${res}`+(all.length===LEVELS.length?`\n\nAlle ${LEVELS.length} baner: ${f(sum('time'))}, ${sum('death')} dødsfald. Samlet titel: ${TITLES[Math.floor(sum('pts')/LEVELS.length)]}`:''),'Spil forfra');
 }
 let done=[]; try{ const v=JSON.parse(localStorage.getItem('foxenfield-baner')); if(Array.isArray(v)) done=v.map(Number); }catch{}
 let finished=false; try{ finished=localStorage.getItem('foxenfield-faerdig')==='1'||[0,4,1,5,2,6,3].every(i=>done[i]>0); if(finished) localStorage.setItem('foxenfield-faerdig','1'); }catch{}      // de syv baner fra før Hjernen kom til tæller som gennemført
 function showLevels(){
-  $('levels').replaceChildren(...ORDER.map((i,at)=>{ const q=LEVELS[i], b=document.createElement('button'), n=document.createElement('b'), t=document.createElement('span'), k=document.createElement('i'), free=mayPlay(i); n.textContent=titleOf(i); if(MAIN.includes(i)) b.classList.add('main'); t.textContent=q.name; b.append(n,t); k.textContent=done[i]>0?nm[i]?' mareridt':' klaret':free?'':' låst'; if(done[i]>0&&nm[i]) k.className='nm'; if(k.textContent) n.append(k);
-    if(i===lv) b.setAttribute('aria-current','true'); b.disabled=!free; if(!free) b.title=done[i]>0?'Kan spilles igen, når spillet er gennemført':'Klar de tidligere baner først';
-    b.onclick=e=>{ e.stopPropagation(); if(i===lv&&!won&&DF===MODES[mode0]) return play(); clearRun(); loadLevel(i); started=false; pause(`${titleOf(i)}: ${q.name}\n${q.intro}`,'Start'); }; return b; }));
-  $('lnote').textContent=finished?'':'Når du har gennemført spillet, kan du frit vælge bane.';
+  $('levels').replaceChildren(...ORDER.map(i=>{ const q=LEVELS[i], b=document.createElement('button'), put=(t,x)=>{ const e=document.createElement(t); e.textContent=x; b.append(e); return e; }, free=mayPlay(i), f=FOES.find(v=>v[2]===q.name);
+    try{ b.append(picture(foePic(f[0]))); }catch{ b.append(canvas(96,96)); } put('b',titleOf(i)); put('span',q.name); const k=put('i',done[i]>0?nm[i]?'Klaret på Mareridt':'Klaret':free?'Næste bane':'Låst'); k.className=done[i]>0?nm[i]?'nm':'':free?'ny':'nej'; if(MAIN.includes(i)) b.classList.add('main');
+    if(i===lv) b.setAttribute('aria-current','true'); b.disabled=!free; b.classList.toggle('last',!free&&!(done[i]>0));
+    b.onclick=()=>{ pick=i; const at=i===lv&&started&&!won; kind('brief',q.name,`${titleOf(i)}. ${q.intro}`+(at?'\n\nDu er i gang med banen. Her starter du den forfra og mister dit gemte punkt.':started&&!won?`\n\nDit gemte punkt i ${L.name} bliver slettet.`:''),'Start'); }; return b; }));
+  $('lnote').textContent=finished?'Du har gennemført spillet og kan frit vælge bane.':'Banerne låses op én ad gangen. Når du har gennemført spillet, kan du frit vælge bane.';
 }
 /* laboratoriet som menu */
 let labTab='krop';
-const showWallet=()=>{ $('labb').textContent=`Værksted: ${lab.dish} skåle`; };
+const showWallet=()=>{ const b=document.createElement('b'); b.textContent=lab.dish+' skåle'; $('labb').replaceChildren('Værksted ',b); };
 function picture(im,w=im.lw??im.width,h=im.lh??im.height){ const c=canvas(96,96), g=c.getContext('2d'), k=Math.min(96/w,96/h); g.drawImage(im,(96-w*k)/2,(96-h*k)/2,w*k,h*k); c.setAttribute('aria-hidden','true'); return c; }
 function card(im,title,dots,desc,btn,locked){ const d=document.createElement('div'); d.className='card'+(locked?' locked':''); const put=(t,x)=>{ const q=document.createElement(t); q.textContent=x; d.append(q); return q; }; d.append(picture(im)); put('b',title); if(dots) put('i',dots); put('small',desc); if(btn){ const q=put('button',btn[0]); q.disabled=!btn[1]; q.setAttribute('aria-label',`${title}: ${btn[0]}`); if(btn[1]) q.onclick=btn[1]; } return d; }
 const FOES=[['bact','Bakterie','Deler sig, hvis den får lov at leve for længe. Skyd den først.'],['shroom','Hattesvamp','Lukker hatten, når du er tæt på. Skyd, når den åbner, eller spræng den.'],['crab','Loftsfag','Hænger i loftet og lader sig falde. Skyd den ned, før du går under.'],['guard','Vagtrobot','Skjoldet stopper skud forfra. Ram bagfra, eller brug nervepuls.'],['blob','Slimbakterie','Løber mod dig'],['virus','Virus','Hopper efter dig'],['phage','Fag','Dykker ned mod dig'],['mold','Svamp','Kaster sporer'],['split','Delende celle','Bliver til to'],['tardi','Bjørnedyr','Stormer lige frem'],['puf','Støvbold','Brister i sporer. Skyd på afstand.'],['turret','Kanon','Sigter, før den skyder'],['drone','Drone','Holder afstand og skyder'],['boss','Moderkolonien','Laboratoriet'],['king','Kejserfagen','Kloakken'],['beast','Urdyret','Biokuplen'],['clone','Klonen','Rumstationen'],['moeba','Kæmpeamøben','Mikroskopskibet'],['chief','Overvagten','Nattevagten'],['clot','Blodproppen','Blodbanen'],['kort','Kortslutningen','Nervebanen'],['migren','Migrænen','Hjernen']];
@@ -1750,15 +1775,20 @@ function showLab(msg){
 }
 let labNext=false;                   // mellem banerne fører laboratoriet videre til næste bane
 function openLab(next){ labNext=next; $('ldone').textContent=next?`Videre til ${LEVELS[nextLv()].name}`:'Færdig'; $('lab').style.display='flex'; if(next) labTab='våben'; showLab(labNote); labNote=''; }
-function closeLab(go){ $('lab').style.display='none'; showWallet(); if(go||LAB.back){ LAB.back=false; play(true); } }
-$('forfra').addEventListener('click',e=>{ e.stopPropagation(); $('forfra').blur(); clearRun(); loadLevel(lv); started=false; pause(`${L.name} starter forfra.\n${L.intro}`,'Start'); });
-$('labb').addEventListener('click',e=>{ e.stopPropagation(); $('labb').blur(); openLab(false); });
-$('ldone').addEventListener('click',()=>{ $('ldone').blur(); closeLab(labNext); });
+function closeLab(go){ $('lab').style.display='none'; showWallet(); if(!go&&!LAB.back&&M.style.display!=='none') $(M.dataset.k==='won'?'go':'labb').focus(); if(go||LAB.back){ LAB.back=false; play(true); } }
+M.addEventListener('click',e=>{ if(M.dataset.p==='home'&&e.target.closest('button')) from=e.target.closest('button'); },true);      // her vender man tilbage til
+const click=(id,f)=>$(id).addEventListener('click',f), go=(id,p)=>click(id,()=>{ from=$(id); page(p); });
+click('go',()=>play()); click('hjem',()=>home()); click('tilb',menuBack); click('nej',menuBack); click('ja',()=>yes?.()); for(const b of document.querySelectorAll('.ret')) b.addEventListener('click',menuBack);
+go('baneb','baner'); go('indb','ind'); go('styrb','styr');
+click('kortb',()=>{ play(); if(playing&&!LAB.open) LAB.toggle(); });
+click('forfra',()=>ask(`Start ${L.name} forfra?`,'Du mister dit gemte punkt i banen. Skåle, opgraderinger og guldpipetter beholder du.','Ja, start forfra',()=>{ clearRun(); loadLevel(lv); started=false; play(); }));
+click('slet',()=>ask('Slet alt fremskridt?','Klarede baner, skåle, opgraderinger, guldpipetter og gemte punkter på denne enhed forsvinder. Det kan ikke fortrydes. Dine taster og indstillinger beholder du.','Ja, slet det hele',()=>{ wiped=true; try{ for(const k of ['lab','baner','mareridt','faerdig','gemt','historie','koncepter']) localStorage.removeItem('foxenfield-'+k); }catch{} location.reload(); }));
+click('labb',()=>openLab(false));
+click('ldone',()=>closeLab(labNext));
 
-$('menu').addEventListener('click',e=>{ if(!touch||e.target===$('go')) play(); });      // på touch må et skævt tryk ikke starte spillet
 function fullscreen(){ try{ const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); p?.catch?.(()=>{}); }catch{} }
 if(!document.fullscreenEnabled) $('full').style.display='none';
-$('full').addEventListener('click',e=>{ e.stopPropagation(); fullscreen(); $('full').blur(); });
+$('full').addEventListener('click',()=>fullscreen());
 document.addEventListener('fullscreenchange',()=>{ resize(); if(!document.fullscreenElement&&playing) pause('Pause'); });
 // Hver handling har én valgfri tast eller museknap. ALT er faste ekstra taster, så længe de ikke er valgt til andet.
 const ACTIONS=[['l','Løb til venstre','KeyA','A'],['r','Løb til højre','KeyD','D'],['u','Hop','Space','Mellemrum'],['d','Duk','KeyS','S'],['s','Skyd','Mouse0','Venstre klik'],['f','Flyv opad','Mouse2','Højre klik'],['dash','Dash','ShiftLeft','Shift'],
@@ -1807,16 +1837,20 @@ function bind(code,name){
   const nm=q=>ACTIONS.find(a=>a[0]===q)[1];
   showBinds(other?`${nm(k)} er nu ${name}. ${nm(other)} fik ${old.name} i stedet.`:`${nm(k)} er nu ${name}.`); showKeys();
 }
-const showMode=()=>{ $('svaer').textContent='Sværhed: '+MODES[mode0].n; $('svaer').dataset.k=MODES[mode0].k; };
-$('svaer').addEventListener('click',e=>{ e.stopPropagation(); mode0=(mode0+1)%MODES.length; const m=MODES[mode0]; try{ localStorage.setItem('foxenfield-svaer',m.k); }catch{} showMode(); $('svaer').blur();
-  if(!started) loadLevel(lv); $('sub').textContent=`${m.n}: ${m.d}.`+(started&&!won&&DF!==m?` Vælg en bane for at starte den forfra med ${m.n.toLowerCase()}.`:''); });
+const opt=(id,name,v)=>{ const b=document.createElement('b'); b.textContent=v; $(id).replaceChildren(name+' ',b); }, note=t=>$('inote').textContent=t;
+const showMode=()=>opt('svaer','Sværhed',MODES[mode0].n);
+click('svaer',()=>{ mode0=(mode0+1)%MODES.length; const m=MODES[mode0]; try{ localStorage.setItem('foxenfield-svaer',m.k); }catch{} showMode(); if(!started&&!won) loadLevel(lv); note(`${m.n}: ${m.d}.`+(started&&!won&&DF!==m?' Det gælder fra næste bane, eller når du starter banen forfra.':'')); });
 showMode();
-const showGfx=()=>{ $('gfx').textContent='Grafik: '+GFX.find(g=>g[0]===gfx)[1]; $('fps').textContent='Vis fps: '+(showFps?'til':'fra'); };
-$('gfx').addEventListener('click',e=>{ e.stopPropagation(); gfx=GFX[(GFX.findIndex(g=>g[0]===gfx)+1)%GFX.length][0]; saver=0; avg=12; try{ localStorage.setItem('foxenfield-grafik',gfx); }catch{} resize(); showGfx(); $('gfx').blur(); });
-$('fps').addEventListener('click',e=>{ e.stopPropagation(); showFps=!showFps; showGfx(); $('fps').blur(); });
+const showGfx=()=>{ opt('gfx','Grafik',GFX.find(g=>g[0]===gfx)[1]); opt('fps','Vis fps',showFps?'Til':'Fra'); };
+click('gfx',()=>{ gfx=GFX[(GFX.findIndex(g=>g[0]===gfx)+1)%GFX.length][0]; saver=0; avg=12; try{ localStorage.setItem('foxenfield-grafik',gfx); }catch{} resize(); showGfx(); note({auto:'Auto sænker selv opløsningen, hvis spillet hakker.',high:'Høj holder altid fuld skarphed.'}[gfx]||'Lavere opløsning giver højere fps.'); });
+click('fps',()=>{ showFps=!showFps; showGfx(); note('Vises nederst til højre, mens du spiller.'); });
 showGfx();
-$('set').addEventListener('click',e=>{ e.stopPropagation(); waiting=waitPad=null; if(pad.on) pad.at=0; $('binds').style.display='flex'; showBinds(); });
-$('bdone').addEventListener('click',()=>{ if(swallow){ swallow=false; return; } waiting=waitPad=null; $('binds').style.display='none'; });
+const showVol=()=>{ const t=v=>v?Math.round(v*100)+' %':'Fra'; opt('vol','Lyd',muted?'Fra':t(vol)); opt('mus','Musik',t(mus)); }, less=v=>v<=0?1:v-.25;
+function setVol(){ audioOn(); if(master){ master.gain.value=.5*vol; musicGain.gain.value=mus; } try{ localStorage.setItem('foxenfield-lyd',JSON.stringify([vol,mus])); }catch{} showVol(); tone(520,.12,'triangle',.1,780); }
+click('vol',()=>{ if(muted){ muted=false; vol=vol||1; } else vol=less(vol); setVol(); note(`Musikken følger med lyden. ${touch?'':`${label('mute')} slår al lyd fra og til.`}`); }); click('mus',()=>{ mus=less(mus); setVol(); note(''); });
+showVol();
+$('set').addEventListener('click',()=>{ waiting=waitPad=null; if(pad.on) pad.at=0; $('binds').style.display='flex'; showBinds(); });
+$('bdone').addEventListener('click',()=>{ if(swallow){ swallow=false; return; } waiting=waitPad=null; $('binds').style.display='none'; if(M.style.display!=='none') $('set').focus(); });
 $('breset').addEventListener('click',()=>{ if(swallow){ swallow=false; return; } waiting=waitPad=null; if(pad.on) padDefaults(); else defaults(); try{ localStorage.removeItem(pad.on?'foxenfield-knapper':'foxenfield-taster'); }catch{} showBinds(pad.on?'Knapperne er nulstillet.':'Tasterne er nulstillet.'); showKeys(); });
 $('binds').addEventListener('mousedown',e=>{ if(waiting){ e.preventDefault(); swallow=e.button===0; bind('Mouse'+e.button,MOUSE[e.button]||'Museknap '+(e.button+1)); if(swallow) setTimeout(()=>swallow=false,400); } });
 showKeys();
@@ -1856,6 +1890,7 @@ addEventListener('keydown',e=>{
     if(/^(Control|Meta|OS|F\d)/.test(e.code)) return showBinds('Den tast bruger browseren selv. Vælg en anden.');
     return bind(e.code,keyName(e));
   }
+  if(!playing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ const k={ArrowUp:0,KeyW:0,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,ArrowLeft:3,KeyA:3}[e.code]; if(k!==undefined){ e.preventDefault(); const q=menuBox(); if(q) q.all.includes(document.activeElement)?navigate(q.all,document.activeElement,k):(q.all.includes(from)?from:q.first).focus(); return; } }
   if($('kon').style.display==='flex'){ if(e.code==='Escape') $('kout').click(); else if(e.code==='KeyP'&&!e.repeat&&KON.on) $('kbtn').firstElementChild?.click(); return; }
   if($('lab').style.display==='flex'){ if(e.code==='Escape') closeLab(false); return; }
   if($('binds').style.display==='flex'){ if(e.code==='Escape') $('bdone').click(); return; }
@@ -1863,12 +1898,12 @@ addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey&&(!alt||/^(Tab|F\d|Escape)/.test(e.code))) return;
   if(e.altKey) e.preventDefault();
   const k=actionOf(e.code);
-  if(!playing&&(e.code==='Enter'||e.code==='Space')&&['set','forfra','full','labb','konb','hist','svaer','gfx','fps'].includes(e.target.id)) return;
+  if(!playing&&(e.code==='Enter'||e.code==='Space')&&e.target.tagName==='BUTTON'&&e.target.offsetParent!==null) return;      // knappen med fokus klarer det selv
   if(k||e.code==='Enter') e.preventDefault();
   if(e.repeat) return;
-  if(k==='mute'){ muted=!muted; return; }
+  if(k==='mute'){ muted=!muted; showVol(); return; }
   if(k==='full') return fullscreen();
-  if(!playing){ if(e.code==='Enter'||k==='pause'&&started&&e.code!=='Escape'||e.code==='Space'&&!won) play(); return; }
+  if(!playing){ if(e.code==='Escape') menuBack(); else if(k==='pause'&&M.dataset.k==='pause') play(); else if((e.code==='Enter'||e.code==='Space')&&M.dataset.p==='home') play(); return; }
   press(e.code);
 });
 addEventListener('keyup',e=>{ if(playing&&(actionOf(e.code)||e.altKey)) e.preventDefault(); release(e.code); });
@@ -1888,14 +1923,14 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=15;                      // sættes af windows/udgiv.mjs
+const UDGAVE=16;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
 if(location.protocol==='file:') fetch('https://raw.githubusercontent.com/laursenjc-cloud/revenge-of-the-scientist/main/dist/udgave.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{ if(m.udgave>udgave) showVersion(`${m.udgave} er klar, genstart`,true); else showVersion('nyeste'); }).catch(()=>showVersion('ikke tjekket (intet internet)',true));      // linket i browseren er altid den nyeste
 /* ---------- titelskærm ---------- */
 const atTitle=()=>$('wrap').classList.contains('title');
-function leaveTitle(){ if(!atTitle()) return; $('wrap').classList.remove('title'); audioOn(); tone(520,.12,'triangle',.1,780); tone(780,.22,'triangle',.08,1040); }
+function leaveTitle(){ if(!atTitle()) return; $('wrap').classList.remove('title'); if(inMenu()) page('home'); audioOn(); tone(520,.12,'triangle',.1,780); tone(780,.22,'triangle',.08,1040); }
 function titleText(){ const t=pad.on?`Tryk ${pad.ps?'✕':'A'} for at fortsætte`:touch?'Tryk på skærmen for at fortsætte':'Tryk Enter for at fortsætte'; if($('enter').textContent!==t) $('enter').textContent=t; }
 $('intro').addEventListener('click',e=>{ e.stopPropagation(); leaveTitle(); });
 addEventListener('keydown',e=>{ if(!atTitle()||e.ctrlKey||e.metaKey||e.altKey||/^(F\d+|Alt|Control|Meta|Shift|Tab)/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); if(!e.repeat) leaveTitle(); },true);
@@ -1924,14 +1959,20 @@ function padAim(){ if(L.sp) return;               // højre pind sigter; slippes
   else t=[x+(input.r?1:input.l?-1:P.face)*AIML,y];
   mouse.x=t[0]-cam.x; mouse.y=t[1]-cam.y; mouse.on=true;
 }
+function menuBox(){ const box=['binds','lab','kon','menu'].map($).find(e=>getComputedStyle(e).display!=='none'); if(!box) return; const all=[...box.querySelectorAll('button')].filter(e=>!e.disabled&&e.offsetParent!==null); if(!all.length) return;
+  return {box,all,first:box.id==='menu'?all.includes($('go'))?$('go'):all[0]:box.id==='lab'?box.querySelector('#lgrid button:not(:disabled)')||$('ldone'):all[0]}; }
+function navigate(all,at,d){           // nærmeste knap i retningen: 0 op, 1 højre, 2 ned, 3 venstre
+  const k=(d+(turned?1:0))%4, v=[[0,-1],[1,0],[0,1],[-1,0]][k], c=e=>{ const r=e.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2,r]; }, o=c(at); let best=null, bd=1e9;
+  for(const e of all){ if(e===at) continue; const z=c(e), dx=z[0]-o[0], dy=z[1]-o[1], along=dx*v[0]+dy*v[1], side=v[0]?Math.max(0,Math.abs(dy)-(z[2].height+o[2].height)/2+4):Math.max(0,Math.abs(dx)-(z[2].width+o[2].width)/2+4); if(along<6||d%2&&side>0) continue; const s=along+side*2+Math.abs(v[0]?dy:dx)*.25; if(s<bd){ bd=s; best=e; } }
+  if(best){ best.focus(); best.scrollIntoView({block:'nearest'}); tone(600,.03,'square',.03); } return best;
+}
 function padMenu(q,b,hit,dt){
-  const box=['binds','lab','kon','menu'].map($).find(e=>getComputedStyle(e).display!=='none'); if(!box) return; const all=[...box.querySelectorAll('button')].filter(e=>!e.disabled&&e.offsetParent!==null); if(!all.length) return;
-  let at=document.activeElement; if(!all.includes(at)){ at=pad.box===box.id&&pad.at!==undefined?all[Math.min(pad.at,all.length-1)]:box.id==='menu'?$('go'):box.id==='lab'?box.querySelector('#lgrid button:not(:disabled)')||$('ldone'):all[0]; at.focus({preventScroll:false}); } pad.box=box.id; pad.at=all.indexOf(at);
-  const [lx,ly]=q.l; let d=b[12]||ly<-.55?0:b[15]||lx>.55?1:b[13]||ly>.55?2:b[14]||lx<-.55?3:-1; if(d<0) pad.nav=-1; else { pad.rep-=dt; if(pad.nav!==d||pad.rep<0){ pad.rep=pad.nav!==d?.36:.13; pad.nav=d; const k=(d+(turned?1:0))%4, v=[[0,-1],[1,0],[0,1],[-1,0]][k], c=e=>{ const r=e.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2,r]; }, o=c(at); let best=null, bd=1e9;
-    for(const e of all){ if(e===at) continue; const z=c(e), dx=z[0]-o[0], dy=z[1]-o[1], along=dx*v[0]+dy*v[1], side=v[0]?Math.max(0,Math.abs(dy)-(z[2].height+o[2].height)/2+4):Math.max(0,Math.abs(dx)-(z[2].width+o[2].width)/2+4); if(along<6||d%2&&side>0) continue; const s=along+side*2+Math.abs(v[0]?dy:dx)*.25; if(s<bd){ bd=s; best=e; } } if(best){ best.focus(); best.scrollIntoView({block:'nearest'}); pad.at=all.indexOf(best); tone(600,.03,'square',.03); } } }
-  if(hit(0)){ pad.at=all.indexOf(document.activeElement); document.activeElement.click(); return; }
-  if(hit(1)){ if(box.id==='binds'){ waiting=null; $('bdone').click(); } else if(box.id==='lab') closeLab(false); else if(box.id==='kon') $('kout').click(); else if(started&&!won) play(); return; }
-  if(hit(9)){ if(box.id==='menu') play(); else if(box.id==='kon') $('kbtn').firstElementChild?.click(); }
+  const w=menuBox(); if(!w) return; const {box,all}=w;
+  let at=document.activeElement; if(!all.includes(at)){ at=pad.box===box.id&&pad.at!==undefined?all[Math.min(pad.at,all.length-1)]:all.includes(from)?from:w.first; at.focus({preventScroll:false}); } pad.box=box.id; pad.at=all.indexOf(at);
+  const [lx,ly]=q.l; let d=b[12]||ly<-.55?0:b[15]||lx>.55?1:b[13]||ly>.55?2:b[14]||lx<-.55?3:-1; if(d<0) pad.nav=-1; else { pad.rep-=dt; if(pad.nav!==d||pad.rep<0){ pad.rep=pad.nav!==d?.36:.13; pad.nav=d; const n=navigate(all,at,d); if(n) pad.at=all.indexOf(n); } }
+  if(hit(0)){ document.activeElement.click(); return; }
+  if(hit(1)){ if(box.id==='binds'){ waiting=null; $('bdone').click(); } else if(box.id==='lab') closeLab(false); else if(box.id==='kon') $('kout').click(); else menuBack(); return; }
+  if(hit(9)){ if(box.id==='menu'){ if(M.dataset.p==='home') play(); } else if(box.id==='kon') $('kbtn').firstElementChild?.click(); }
 }
 let last=performance.now(), avg=16, fps=0, work=0;
 const target=20;                     // ms pr. billede, før Auto sænker opløsningen et trin
@@ -1965,9 +2006,9 @@ async function boot(d){
   const img=new Image(); img.src=HERO.src;
   try{ await img.decode(); cutHero(img); } catch{ $('sub').textContent='Figuren kunne ikke hentes. Genindlæs siden.'; $('go').style.display='none'; return; }
   if(document.readyState==='loading') await new Promise(r=>addEventListener('DOMContentLoaded',r));      // baner.js skal være hentet
-  const at=Number.isInteger(d?.lv)&&LEVELS[d.lv]&&(d.won||mayPlay(d.lv))?d.lv:finished?ORDER[0]:nextLv(); if(d&&at!==d.lv) d.started=false; loadLevel(at); $('sub').textContent=L.intro;
+  const at=Number.isInteger(d?.lv)&&LEVELS[d.lv]&&(d.won||mayPlay(d.lv))?d.lv:finished?ORDER[0]:nextLv(); if(d&&at!==d.lv) d.started=false; loadLevel(at); home();
   let run=d?.started&&!d.won?d.run:null; if(!run) try{ run=JSON.parse(localStorage.getItem(RUN)); }catch{} let opened=false; try{ opened=openRun(run); }catch(e){ clearRun(); loadLevel(at); }
-  if(opened){ started=true; if(d) $('wrap').classList.remove('title'); pause(`${L.name}: fortsæt fra dit sidste gemte punkt.`); }
+  if(opened){ started=true; if(d) $('wrap').classList.remove('title'); home(`${titleOf(lv)}: ${L.name}\nFortsæt fra dit sidste gemte punkt.`); }
   else if(d?.started&&!d.won&&d.spawn&&L.sp){ spawn=d.spawn; stat=d.stat; clock=d.clock; if(d.cells){ cells=allCells(lv>0).map((v,i)=>d.cells[i]??v); sel=cells[d.sel]?d.sel:0; } checks.forEach((c,i)=>c.on=!!d.on?.[i]); P=newP(spawn.x,spawn.y); cam.x=P.x-VW/2; cam.y=clamp(P.y-VH*.7,0,ROWS*T-VH); if(L.sp) SP.respawn(); started=true; $('wrap').classList.remove('title'); pause('Pause'); }
   requestAnimationFrame(loop);
 }

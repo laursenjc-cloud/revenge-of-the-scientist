@@ -68,7 +68,7 @@ function liv(ms){ requestAnimationFrame(liv); if(!on||!S) return; const t=ms/100
   S.el.querySelectorAll('.rude.vis canvas').forEach(c=>{ const w=c.clientWidth, h=c.clientHeight, g=c.getContext('2d'); if(!w) return; if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } g.clearRect(0,0,w,h); g.globalAlpha=1; MAL[c.dataset.k](g,w,h,t); }); }
 requestAnimationFrame(liv);
 function show(k,f){ if(on) return; on=true; laast=performance.now()+200; ko=[...k]; bagefter=f; for(const q in input) input[q]=0; held.clear(); audioOn(); box.classList.add('on'); document.activeElement?.blur?.(); naeste(); }
-const klaret=()=>done[0]||set[2]; $('hist').addEventListener('click',e=>{ e.stopPropagation(); $('hist').blur(); show(klaret()?[1,2]:[1],null); });
+const klaret=()=>done[0]||set[2]; $('hist').addEventListener('click',()=>{ show(klaret()?[1,2]:[1],null); });
 setTimeout(()=>{ if(!set[1]) hent(1); },1500);
 return {get on(){ return on; }, show, pad:padf, SIDER, frem,
   // side 1 vises før den første bane, side 2 når den er klaret. true betyder, at tegneserien overtager

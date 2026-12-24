@@ -14,7 +14,7 @@ function render(n){                  // spillets side med nummer, indbygget skri
   let s=html.replace(NR,`const UDGAVE=${n};`);
   s=s.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis[^>]*>/,()=>`<style>${css}</style>`).replace(/<link[^>]*(gstatic|googleapis)[^>]*>\n?/g,'');
   if(!s.includes(css)||/googleapis|gstatic/.test(s)) throw Error('Skrifttypen blev ikke lagt ind');
-  s=once(s,'<button id="full">Fuld skærm</button>','<button id="full">Fuld skærm</button><button id="quit" type="button">Luk spillet</button>');
+  s=once(s,'<!--luk-->','<button id="quit" type="button">Luk spillet</button>');
   s=s.replace('  #full{',()=>"  #quit{font:600 clamp(13px,2.2vmin,30px) 'Pixelify Sans',monospace;margin-top:12px;padding:6px 18px;border:2px solid #8a3a4a;border-radius:6px;background:#2a1220;color:#ffd0d4;cursor:pointer} #quit:focus-visible{outline:3px solid #fff}\n  #full{");
   const i=s.lastIndexOf('</script>')+9;
   out['index.html']=Buffer.from(s.slice(0,i)+"\n<script>$('quit').addEventListener('click',e=>{ e.stopPropagation(); saveLab(); window.close(); });</script>"+s.slice(i));
