@@ -70,7 +70,7 @@ requestAnimationFrame(liv);
 function show(k,f){ if(on) return; on=true; laast=performance.now()+200; ko=[...k]; bagefter=f; for(const q in input) input[q]=0; held.clear(); audioOn(); box.classList.add('on'); document.activeElement?.blur?.(); naeste(); }
 const klaret=()=>done[0]||set[2]; $('hist').addEventListener('click',()=>{ show(klaret()?[1,2]:[1],null); });
 setTimeout(()=>{ if(!set[1]) hent(1); },1500);
-return {get on(){ return on; }, show, pad:padf, SIDER, frem,
+return {get on(){ return on; }, forget(){ set={}; }, show, pad:padf, SIDER, frem,
   // side 1 vises før den første bane, side 2 når den er klaret. true betyder, at tegneserien overtager
   before(ready){ if(window.KON?.on||$('lab').style.display==='flex'||$('kon').style.display==='flex'||lv!==0) return false; if(won&&!ready&&!set[2]){ show([2],()=>play()); return true; } if(!won&&!started&&!set[1]){ show([1],()=>play()); return true; } return false; }};
 })();

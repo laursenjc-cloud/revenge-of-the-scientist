@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#05060c;color:#e9f1ff;font-family:'Pixelify Sans',ui-monospace,monospace;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+  *{scrollbar-width:none} ::-webkit-scrollbar{display:none}        /* der kan stadig rulles, men bjælken må ikke ses */
   body{display:flex;align-items:center;justify-content:center}
   #wrap{position:relative;flex:none}
   canvas{cursor:none;touch-action:none;display:block;width:100%;height:100%}
@@ -23,7 +24,7 @@
   .title #intro{display:flex} .title #menu{display:none!important}
   #intro h1{margin:0;line-height:1.05;font-size:clamp(34px,11vmin,170px);color:#ff6b9d;text-shadow:0 .06em 0 #6b1440,0 0 .5em #ff2f7a88} #intro h1 span{display:block;font-size:.5em;color:#8fe8ff;text-shadow:0 .06em 0 #123a5c}
   #intro p{margin:0;font-size:clamp(17px,4vmin,54px);color:#ffe9b0;animation:puls 1.5s ease-in-out infinite} @keyframes puls{50%{opacity:.35}} @media (prefers-reduced-motion:reduce){#intro p{animation:none}}
-  .mp{position:relative;display:none;box-sizing:border-box;min-height:100%;flex-direction:column;justify-content:safe center;gap:1em;padding:3.6em clamp(16px,6vmin,110px) 1.6em}
+  .mp{position:relative;display:none;box-sizing:border-box;min-height:100%;flex-direction:column;justify-content:safe center;gap:1em;padding:2.9em clamp(16px,6vmin,110px) 1.4em}
   #menu[data-p=home] #p-home,#menu[data-p=baner] #p-baner,#menu[data-p=ind] #p-ind,#menu[data-p=styr] #p-styr,#menu[data-p=spg] #p-spg{display:flex}
   #p-home>:not(.art){position:relative} #menu:not([data-k=home]) .art{display:none}
   .mp:not(#p-home){background:linear-gradient(#0a0e22d4,#0a0e22d4),url(t1-1b.webp) 62% 100%/cover} #menu:not([data-k=home]) .mp:not(#p-home){background:#0a0e22f2}
@@ -31,19 +32,22 @@
   #menu h2{margin:0;font-size:clamp(24px,5vmin,72px);line-height:1.05;color:#ff6b9d;text-shadow:0 .06em 0 #6b1440}
   #mt,[data-k=home] #mt{display:none} #menu:not([data-k=home]) #mt{display:block} #menu:not([data-k=home]) h1{display:none}
   #sub{margin:0;max-width:34em;white-space:pre-line;line-height:1.35;color:#cfe0ff}
-  .list{display:grid;gap:.4em;width:min(100%,17em)}
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:.45em;width:min(100%,27em)} .list #go{grid-column:1/-1}
   #menu button,#menu .btn{font:600 1em/1.15 'Pixelify Sans',monospace;text-align:left;padding:.5em .9em;border:0;border-radius:.3em;background:#1b2450;color:#dfe9ff;cursor:pointer;box-shadow:inset .28em 0 0 #3b4a80}
   #menu button:is(:hover,:focus-visible):not(:disabled){background:#2f3d7d;color:#fff;box-shadow:inset .28em 0 0 #ffc24a;outline:0} #menu button:focus-visible{outline:3px solid #ffc24a;outline-offset:2px}
   #menu #go,#menu #ja{font-weight:700;font-size:1.25em;background:#ffc24a;color:#241400;box-shadow:inset 0 -.22em 0 #c47c12} #menu #go:is(:hover,:focus-visible),#menu #ja:is(:hover,:focus-visible){background:#ffd884;color:#241400;box-shadow:inset 0 -.22em 0 #c47c12;outline-color:#fff}
   #menu #ja{font-size:1em} .list button b{float:right;font-weight:600;color:#ffc24a}
   /* hvad der vises i hovedmenu, pause, klaret bane og før en valgt bane */
-  #menu[data-k=home] :is(#forfra,#kortb,#hjem,#tilb),#menu[data-k=pause] :is(#baneb,#hist,#konb,#quit,#tilb),#menu[data-k=won] :is(#forfra,#kortb,#baneb,#labb,#hist,#konb,#indb,#styrb,#quit,#tilb),#menu[data-k=brief] :is(#forfra,#kortb,#baneb,#labb,#hist,#konb,#indb,#styrb,#hjem,#quit){display:none}
+  #menu[data-k=home] :is(#forfra,#kortb,#hjem,#tilb,#pro),#menu[data-k=pause] :is(#nyt,#baneb,#hist,#konb,#quit,#tilb),#menu[data-k=won] :is(#nyt,#forfra,#kortb,#labb,#hist,#konb,#indb,#styrb,#quit,#tilb),#menu[data-k=brief] :is(#nyt,#kortb,#baneb,#labb,#hist,#konb,#indb,#styrb,#hjem,#quit){display:none}
+  #pro{display:flex;flex-wrap:wrap;gap:.2em 1.4em;max-width:44em;color:#cfe0ff} #pro b{color:#ffd884;font-weight:600} #pro span:first-child,#pro span:first-child b{color:#8ff5e0}
+  .bar{display:block;height:.42em;border-radius:.2em;background:#0a0e22;overflow:hidden} .bar::before{content:'';display:block;height:100%;width:var(--p);background:#8ff5e0}
   .mh{display:flex;align-items:center;gap:1em} .mh h2{order:2}
   #levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em;width:min(100%,62em)}
-  #levels button{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 .8em;align-items:center;padding:.45em .8em .45em .9em} #levels canvas{grid-row:1/4;width:3.2em;height:3.2em;cursor:inherit}
+  #levels button{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 .8em;align-items:center;padding:.45em .8em .45em .9em} #levels .bar{margin:.25em 0 .15em} #levels small{font-size:.76em;color:#cfe0ff;white-space:nowrap;overflow:hidden} #levels small em{font-style:normal;color:#8ff5e0;font-weight:700}
+  #levels canvas{grid-row:1/6;width:3.2em;height:3.2em;cursor:inherit}
   #levels b{font-size:.8em;font-weight:600;color:#9fb6ea} #levels .main b{color:#ffc24a} #levels .main{box-shadow:inset .28em 0 0 #ffc24a;background:#26306a} #levels span{font-weight:700;font-size:1.1em} #levels i{font-style:normal;font-size:.8em;color:#7dffb0} #levels i.nm{color:#ff8a98} #levels i.ny{color:#ffd884} #levels i.nej{color:#a9b8dd}
   #levels button:disabled{cursor:default;background:#131a3a;color:#a9b8dd} #levels .last canvas{filter:brightness(0) opacity(.45)}
-  #lnote,#inote,#spgt{margin:0;color:#cfe0ff;max-width:46em;line-height:1.35} #lnote:empty{display:none} #inote{min-height:2.7em}
+  #spgt{white-space:pre-line} #lnote,#inote,#spgt{margin:0;color:#cfe0ff;max-width:46em;line-height:1.35} #lnote:empty{display:none} #inote{min-height:2.7em}
   #p-ind .list{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,40em)}
   #keys{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:.6em 1em;align-items:center;width:min(100%,60em)}
   kbd{font:inherit;background:#27315a;border-bottom:3px solid #121836;border-radius:4px;padding:1px .5em;justify-self:end;text-align:center}
@@ -71,8 +75,7 @@
   .card.locked canvas{filter:grayscale(1) brightness(.5)}
   #lab button:focus-visible{outline:3px solid #fff}
   /* lave skærme og mobil: to spalter */
-  @media (max-height:560px){ .list{grid-template-columns:1fr 1fr;width:min(100%,26em)} .list #go{grid-column:1/-1} }
-  .touch #menu{--u:clamp(13px,3.7vmin,26px)} .touch .list{grid-template-columns:1fr 1fr;width:min(100%,28em)} .touch .list #go{grid-column:1/-1} .touch .mp{gap:.7em;padding:2.4em 20px 12px} .touch #menu h1{font-size:clamp(24px,8.5vmin,70px)}
+  .touch #menu{--u:clamp(13px,3.7vmin,26px)} .touch .list{width:min(100%,28em)} .touch .mp{gap:.7em;padding:2.4em 20px 12px} .touch #menu h1{font-size:clamp(24px,8.5vmin,70px)}
   .touch #menu button{padding:.62em .8em} .touch #levels button{padding:.3em .6em;grid-template-columns:2.6em minmax(0,1fr);gap:0 .6em} .touch #levels canvas{width:2.6em;height:2.6em} .touch #levels{gap:.45em} .touch #inote{min-height:1.4em}
   .touch #keys{grid-template-columns:auto 1fr} html:not(.pad) .touch #set{display:none}
 </style>
@@ -89,14 +92,15 @@
       <h1><span>REVENGE</span><span>OF THE SCIENTIST</span></h1>
       <h2 id="mt"></h2>
       <p id="sub"></p>
+      <div id="pro"></div>
       <div class="list" id="main">
         <button id="go">Start</button>
-        <button id="tilb">Tilbage</button><button id="kortb">Kort</button><button id="baneb">Baner</button><button id="labb"></button><button id="hist">Historie</button><button id="konb">Prøvebaner</button><button id="forfra">Start banen forfra</button><button id="indb">Indstillinger</button><button id="styrb">Styring</button><button id="hjem">Til hovedmenuen</button><!--luk-->
+        <button id="nyt">Nyt spil</button><button id="tilb">Tilbage</button><button id="kortb">Kort</button><button id="baneb">Baner</button><button id="labb"></button><button id="hist">Historie</button><button id="konb">Prøvebaner</button><button id="forfra">Start banen forfra</button><button id="indb">Indstillinger</button><button id="styrb">Styring</button><button id="hjem">Til hovedmenuen</button><!--luk-->
       </div>
     </section>
     <section class="mp" id="p-baner"><div class="mh"><button class="ret">Tilbage</button><h2>Baner</h2></div><div id="levels" aria-label="Baner"></div><p id="lnote"></p></section>
     <section class="mp" id="p-ind"><div class="mh"><button class="ret">Tilbage</button><h2>Indstillinger</h2></div>
-      <div class="list"><button id="svaer"></button><button id="gfx"></button><button id="vol"></button><button id="fps"></button><button id="mus"></button><button id="full">Fuld skærm</button><button id="slet">Slet fremskridt</button></div><p id="inote" aria-live="polite"></p></section>
+      <div class="list"><button id="svaer"></button><button id="gfx"></button><button id="vol"></button><button id="fps"></button><button id="mus"></button><button id="full">Fuld skærm</button></div><p id="inote" aria-live="polite"></p></section>
     <section class="mp" id="p-styr"><div class="mh"><button class="ret">Tilbage</button><h2>Styring</h2></div><div id="keys"></div><div class="list"><button id="set">Skift taster</button></div></section>
     <section class="mp" id="p-spg"><h2 id="spgh"></h2><p id="spgt"></p><div class="list"><button id="nej">Nej, gå tilbage</button><button id="ja"></button></div></section>
   </div>
@@ -721,8 +725,8 @@ const LEVELS=[
 const ORDER=[0,4,1,5,6,2,8,7,3], ord=n=>ORDER.indexOf(n);
 // Hovedbanerne er dem, der ses fra siden. Resten er korte afbræk med deres egen spilletype
 const MAIN=[0,1,2,3], titleOf=i=>MAIN.includes(i)?'Hovedbane '+(MAIN.indexOf(i)+1):'Afbræk';
-// Banerne spilles i rækkefølge. Først når spillet er gennemført, kan de vælges frit. toGo er den første, der mangler
-const toGo=()=>ORDER.find(i=>!(done[i]>0)), mayPlay=i=>finished||i===(toGo()??ORDER[0]), nextLv=()=>finished?ORDER[(ord(lv)+1)%ORDER.length]:toGo()??ORDER[0];
+// Banerne låses op i rækkefølge. En klaret bane kan altid spilles igen. toGo er den første, der mangler
+const toGo=()=>ORDER.find(i=>!(done[i]>0)), mayPlay=i=>finished||done[i]>0||i===(toGo()??ORDER[0]), nextLv=()=>finished?ORDER[(ord(lv)+1)%ORDER.length]:toGo()??ORDER[0];
 // Sværhedsgrad: hjerter, fjendernes liv, fart og skudtakt, bossens tempo og hvor meget skåle er værd
 const MODES=[{k:'let',n:'Let',h:2,hp:.7,spd:.88,rate:.75,boss:.85,dish:1,d:'to hjerter mere, og fjenderne er svagere og langsommere'},
   {k:'normal',n:'Normal',h:0,hp:1,spd:1,rate:1,boss:1,dish:1,d:'spillet, som du kender det'},
@@ -747,7 +751,7 @@ function loadLevel(n){
   if(L.boss.k==='king'&&!E.king) E.king=[0,1.5,3,4.5].map(i=>hiRes(()=>phageArt(i)));
   if(L.boss.k==='beast'&&!E.beast) E.beast=[0,1,2,3].map(i=>hiRes(()=>tardiArt(i)));
   GOLDTOTAL=itemSpawns.filter(i=>i.k==='gold').length+arenas.filter(a=>a.drops.includes('gold')).length;
-  reset(); showLevels();
+  TOT[n]=tally(); reset(); showLevels();
 }
 
 
@@ -868,8 +872,19 @@ const W0=8, H0=46, HD=30, GRAV=950;
 let lab={v:3,dish:0,gold:[],parts:[],up:{},skin:true,life:0}, labNote='';
 const readLab=v=>{ if(!v||typeof v!=='object') return; const uniq=q=>Array.isArray(q)?[...new Set(q.filter(q=>typeof q==='string'))]:[]; lab.dish=Math.max(0,Math.floor(+v.dish||0)); lab.gold=uniq(v.gold); lab.parts=uniq(v.parts); lab.skin=v.skin!==false; lab.up={}; for(const u of UPS) if(v.v===3||u.w===undefined) lab.up[u.k]=clamp(Math.floor(+v.up?.[u.k]||0),0,u.p.length); lab.life=clamp(Math.floor(+v.life||0),0,3);
   if(v.v!==3){ let back=0; const pay=v.v===2?[0,1,2,3,4].flatMap(i=>[['d'+i,[20,40,70]],['r'+i,[20,40,70]],['e'+i,[20,35,60]],['s'+i,[40,70]]]):[['tank',[30,60,100]],...[0,1,2,3,4].map(i=>['w'+i,[40,80]])]; for(const [k,p] of pay) for(let i=0;i<(v.up?.[k]|0);i++) back+=p[i]||0; lab.dish+=back; if(back) labNote=`Våbnene er lavet helt om. Du har fået alle ${back} skåle tilbage, som du brugte på de gamle.`; saveLab(); } };      // køb fra de gamle udgaver betales tilbage
-let wiped=false;                     // fremskridtet er slettet, og siden er ved at genindlæse
-function saveLab(){ if(wiped) return; try{ localStorage.setItem('foxenfield-lab',JSON.stringify(lab)); }catch{} }
+/* hvad der er fundet i hver bane. Guldpipetter og dele står i lab; her er skåle, hemmelige steder og hvor langt man er nået */
+let TOT=[[126,["0,28,44","0,54,64","0,179,83","0,11,12","0,143,29"],["0,82,85","0,148,48","0,71,11","0,34,73","0,53,37"],["0,82,85","life"]],[78,["1,49,8","1,64,10","1,147,10","1,187,17"],[],["life"]],[97,["2,47,4","2,72,10","2,129,7","2,178,17"],[],["chest"]],[135,["3,32,11","3,85,6","3,254,12","3,208,17"],[],["life","chest"]],[129,["4,a","4,b","4,c"],[],["life"]],[129,["5,a","5,b","5,c"],[],["boks"]],[147,["6,a","6,b","6,c"],[],["life","chest"]],[89,["7,a","7,b","7,c"],[],["chest","life"]],[49,["8,a","8,b","8,c"],[],["chest","life"]]];      // skåle, guld, dele, hemmelige steder. Regnes om, når en bane indlæses
+let rec={}; try{ const v=JSON.parse(localStorage.getItem('foxenfield-fund')); if(v&&typeof v==='object'&&!Array.isArray(v)) for(const i in v) if(LEVELS[i]&&Array.isArray(v[i]?.d)&&Array.isArray(v[i]?.h)) rec[i]={d:v[i].d,h:v[i].h,w:+v[i].w||0}; }catch{}
+const itemId=(i,n=lv)=>i.id||[n,Math.round(i.x/T),Math.round(i.y/T)].join(), HID={'0,82,85':'0,82,85'};
+const hidden=(i,n=lv)=>i.k==='life'||i.k==='chest'?n===5?'boks':i.k:HID[itemId(i,n)];      // i Nattevagten ligger begge i boksen
+const dropX=(a,i)=>((a.x0+a.x1)/2-(a.drops.length-1)*1.5+i*3)*T+12;
+function tally(){ const all=[...itemSpawns,...arenas.flatMap(a=>a.drops.map((k,i)=>({k,x:dropX(a,i),y:(a.fl-1)*T})))], ids=k=>all.filter(i=>i.k===k).map(i=>itemId(i)); return [itemSpawns.filter(i=>i.k==='dish').length,ids('gold'),ids('part'),[...new Set(all.map(i=>hidden(i)).filter(Boolean))]]; }
+const recOf=i=>rec[i]??={d:[],h:[],w:0};
+function note1(i){ const q=recOf(lv), h=hidden(i); if(h&&!q.h.includes(h)) q.h.push(h); if(i.k==='dish'&&i.si!==undefined&&!q.d.includes(i.si)) q.d.push(i.si); }
+function way(){ if(L.sp||!checks.length) return; const q=recOf(lv); q.w=Math.max(q.w,checks.filter(c=>c.on).length/(checks.length+1)); }
+function progress(i){ const q=rec[i]||{d:[],h:[],w:0}, [d,g,p,h]=TOT[i], n=(a,b)=>a.filter(x=>b.includes(x)).length, w=done[i]>0?1:Math.min(.95,q.w), rows=[['Guldpipetter',n(g,lab.gold),g.length,15],['Hemmelige steder',n(h,[...q.h,...lab.parts]),h.length,15],['Våbendele',n(p,lab.parts),p.length,10],['Skåle',Math.min(d,q.d.length),d,10]].filter(r=>r[2]);
+  return {p:Math.floor((50*w+rows.reduce((a,r)=>a+r[3]*r[1]/r[2],0))/(50+rows.reduce((a,r)=>a+r[3],0))*100+1e-6),rows}; }
+function saveLab(){ try{ localStorage.setItem('foxenfield-fund',JSON.stringify(rec)); }catch{} try{ localStorage.setItem('foxenfield-lab',JSON.stringify(lab)); }catch{} }
 const UPS=[
   {k:'hp',tab:'krop',n:'Flere hjerter',d:['+1 hjerte','+1 hjerte','+1 hjerte'],p:[40,90,150]},
   {k:'fly',tab:'krop',n:'Længere flyvetur',d:['25 % længere','25 % længere','25 % længere'],p:[30,60,100]},
@@ -967,8 +982,12 @@ function boom(x,y,sub){              // kolbens eksplosion
 const RUN='foxenfield-gemt';
 const packRun=()=>L.sp?null:{v:1,lv,m:DF.k,spawn,stat,clock,cells,gear,sel,revived,flags:[...flags],on:checks.map(c=>c.on),got:[...gotI],dead:[...deadE],seen:[...(L.areas?LAB.seen:[])]};
 let gotI=new Set(), deadE=new Set();
-function saveRun(){ if(wiped) return; try{ const q=packRun(); if(q) localStorage.setItem(RUN,JSON.stringify(q)); }catch{} }
-function clearRun(){ try{ localStorage.removeItem(RUN); }catch{} }
+let saves={}, lastRun; try{ const v=JSON.parse(localStorage.getItem(RUN)); if(v?.v===1) saves={[lastRun=v.lv]:v}; else if(v?.v===2&&v.s){ saves=v.s; lastRun=v.last; } }catch{}      // et gemt punkt for hver hovedbane
+const putRuns=()=>{ try{ localStorage.setItem(RUN,JSON.stringify({v:2,last:lastRun,s:saves})); }catch{} };
+function saveRun(){ way(); saveLab(); const q=packRun(); if(q){ saves[lv]=JSON.parse(JSON.stringify(q)); lastRun=lv; putRuns(); } }
+function clearRun(n=lv){ delete saves[n]; if(lastRun===n) lastRun=undefined; putRuns(); }
+function enter(n,fresh){             // gå ind i en bane, fra det gemte punkt eller forfra
+  if(fresh) clearRun(n); loadLevel(n); started=false; if(saves[n]) try{ started=openRun(saves[n]); }catch{ clearRun(n); loadLevel(n); } }
 function openRun(q){                 // læg et gemt spil oven på den nybyggede bane
   if(!q||q.v!==1||q.lv!==lv||L.sp||!Array.isArray(q.flags)||!(q.spawn?.x>0)) return false; const m=MODES.find(m=>m.k===q.m); if(m){ DF=m; D=hard(); reset(); }
   spawn=q.spawn; stat=q.stat; clock=q.clock; cells=CELLS.map((_,i)=>i===0||!!q.cells?.[i]); for(const k in gear) gear[k]=!!q.gear?.[k]; sel=cells[q.sel]?q.sel:0; revived=!!q.revived;
@@ -1327,7 +1346,7 @@ function tick(dt){                   // power-ups, dash og våbnenes energi
     for(let i=1;i<CELLS.length;i++){ P.rest[i]+=dt; if(P.rest[i]>1.2||P.dry[i]) P.en[i]=Math.min(100,P.en[i]+11*dt); if(P.dry[i]&&P.en[i]>=40) P.dry[i]=false; }
 }
 function take(i){                    // saml en ting op
-      i.got=true; if(i.si!==undefined&&!L.sp) gotI.add(i.si); if(L.areas&&LAB.take(i)) return;
+      i.got=true; note1(i); if(i.si!==undefined&&!L.sp) gotI.add(i.si); if(L.areas&&LAB.take(i)) return;
       if(i.k==='dish'){ stat.dish++; lab.dish+=DF.dish; tone(900+(stat.dish%6)*70,.08,'square',.04,1400); puff(i.x,i.y,4,C.gold,60); if(stat.dish%50===0){ P.hp=Math.min(maxHp(),P.hp+1); popup(P.x,P.y-60,'50 skåle: +1 liv','#ff8ab4'); } }
       if(i.k==='coffee'){ P.hp=Math.min(maxHp(),P.hp+2); popup(i.x,i.y-20,'Kaffe! +2','#ffcf6a'); tone(400,.2,'triangle',.12,800); }
       if(i.k==='life'){ if(lab.life<3) lab.life++; else P.hp=maxHp(); saveLab(); popup(i.x,i.y-26,'EKSTRA LIV!','#ffc33a'); puff(i.x,i.y,30,C.gold,170); [0,4,7,12,16].forEach((n,k)=>tone(440*2**(n/12),.16,'triangle',.12,440*2**(n/12),k*.08)); }
@@ -1384,7 +1403,7 @@ function update(dt){
   padAnim-=dt;
   for(const a of arenas) if(a.st==='on'&&!enemies.some(e=>e.arena===a&&e.hp>0)){
     const m=(a.x0+a.x1)/2;
-    if(++a.wave>=a.waves.length){ endArena(a,'done'); flags.add('arena'+arenas.indexOf(a)); popup(m*T,(a.fl-6)*T,'Karantænen er ophævet','#7dffb0'); a.drops.forEach((k,i)=>items.push({k,x:(m-(a.drops.length-1)*1.5+i*3)*T+12,y:(a.fl-1)*T,got:false,extra:true})); tone(520,.3,'square',.08,1040); }
+    if(++a.wave>=a.waves.length){ endArena(a,'done'); flags.add('arena'+arenas.indexOf(a)); popup(m*T,(a.fl-6)*T,'Karantænen er ophævet','#7dffb0'); a.drops.forEach((k,i)=>items.push({k,x:dropX(a,i),y:(a.fl-1)*T,got:false,extra:true})); tone(520,.3,'square',.08,1040); }
     else { popup(m*T,(a.fl-9)*T,`Bølge ${a.wave+1} af ${a.waves.length}`,'#ffd86a'); for(const [k,c,q] of a.waves[a.wave]){ const e=makeEnemy(k,c*T+12,q*T); e.arena=a; e.stun=.7; enemies.push(e); puff(e.x,e.y-20,18,['#5fe8ff','#fff'],130); } }
   }
   updHazards(dt);
@@ -1729,31 +1748,35 @@ const LAST=ORDER[ORDER.length-1], runs=[];
 const M=$('menu'); let pick=null, yes=null, from=null, back='home';
 const inMenu=()=>!playing&&M.style.display!=='none'&&!atTitle();
 function page(p,focus){ M.dataset.p=p; M.scrollTop=0; if(p==='baner') showLevels(); if(p==='ind') $('inote').textContent=''; const q=$('p-'+p), all=[...q.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent!==null); pad.at=undefined; (all.includes(focus)?focus:p==='home'?$('go'):p==='baner'?q.querySelector('[aria-current]:not(:disabled)')||all[1]||all[0]:p==='ind'?$('svaer'):all[0])?.focus({preventScroll:true}); }
-function kind(k,title,text,btn){ M.dataset.k=k; $('mt').textContent=title; $('sub').textContent=text; $('go').textContent=btn; $('kortb').style.display=L.areas?'':'none'; M.style.display=''; showWallet(); page('home'); }
+function kind(k,title,text,btn){ M.dataset.k=k; $('mt').textContent=title; $('sub').textContent=text; $('go').textContent=btn; $('kortb').style.display=L.areas?'':'none'; $('forfra').style.display=k==='brief'&&!running(pick)?'none':''; $('nyt').style.display=done.some(v=>v>0)||started||lastRun!==undefined?'':'none'; if(k!=='home'){ way(); showPro(pick??lv); } M.style.display=''; showWallet(); page('home'); }
+const running=i=>!!saves[i]||i===lv&&started&&!won;
+function showPro(i){ const {p,rows}=progress(i), one=(n,v)=>{ const e=document.createElement('span'), b=document.createElement('b'); b.textContent=v; e.append(n+' ',b); return e; }; $('pro').replaceChildren(one('Gennemført',p+' %'),...rows.map(([n,a,b])=>one(n,`${a} af ${b}`))); }
+function newGame(){ done=[]; nm=[]; finished=false; runs.length=0; saves={}; lastRun=undefined; rec={}; labNote=''; readLab({v:3}); TS.forget(); try{ for(const k of ['lab','baner','mareridt','faerdig','gemt','historie','fund']) localStorage.removeItem('foxenfield-'+k); }catch{} pick=null; enter(0,true); play(); }
 function home(text){ pick=null; const fresh=!started&&!done.some(v=>v>0); kind('home','',text||(fresh?L.intro:won?`${L.name} er klaret. Næste: ${LEVELS[nextLv()].name}.`:`${titleOf(lv)}: ${L.name}${started?'':'\n'+L.intro}`),won?'Videre':fresh?'Start':started||!finished?'Fortsæt':'Start'); }
 function menuBack(){ const p=M.dataset.p, k=M.dataset.k; if(p==='spg') return page(back,from); if(p!=='home') return page('home',from); if(k==='pause') play(); else if(k==='brief'){ home(); page('baner'); } }
 function ask(title,text,label,f){ back=M.dataset.p; from=document.activeElement; yes=f; $('spgh').textContent=title; $('spgt').textContent=text; $('ja').textContent=label; page('spg'); }
-function play(ready){ if(TS.on) return; if(pick!==null&&!ready){ const i=pick; pick=null; clearRun(); loadLevel(i); started=false; } if(TS.before(ready)) return; if(window.KON?.on||$('kon').style.display==='flex') return; if($('lab').style.display==='flex') return; audioOn(); if(won&&!ready) return openLab(true); if(won) loadLevel(nextLv()); playing=started=true; $('menu').style.display='none'; document.activeElement?.blur?.(); avg=Math.min(avg,14); if(pad.on) pad.block=pad.was.slice(); }
+function play(ready){ if(TS.on) return; if(pick!==null&&!ready){ const i=pick; pick=null; if(i!==lv||won||!started) enter(i); } if(TS.before(ready)) return; if(window.KON?.on||$('kon').style.display==='flex') return; if($('lab').style.display==='flex') return; audioOn(); if(won&&!ready) return openLab(true); if(won) enter(nextLv()); playing=started=true; $('menu').style.display='none'; document.activeElement?.blur?.(); avg=Math.min(avg,14); if(pad.on) pad.block=pad.was.slice(); }
 function pause(msg,btn='Fortsæt'){ if(L.areas) LAB.open=false; if(window.KON?.on) return KON.pause(); playing=false; wheel=null; held.clear(); mask=0; for(const k in input) input[k]=0; saveLab(); fingers.clear(); pick=null; if(won) kind('won',`${L.name} er klaret!`,msg,btn); else kind('pause','Pause',`${titleOf(lv)}: ${L.name}${/^Pause/.test(msg)?'':'\n'+msg}`,btn); }
 function win(){
-  won=true; clearRun(); const f=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`, total=itemSpawns.filter(i=>i.k==='dish').length, TITLES=['Studentermedhjælper','Ph.d.-studerende','Postdoc','Professor','Nobelprismodtager'];
+  won=true; clearRun(); const first=!(done[lv]>0), f=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`, total=itemSpawns.filter(i=>i.k==='dish').length, TITLES=['Studentermedhjælper','Ph.d.-studerende','Postdoc','Professor','Nobelprismodtager'];
   const pts=(stat.gold===GOLDTOTAL)+(stat.death===0)+(clock<480)+(stat.dish>=total*.8); runs[lv]={time:clock,death:stat.death,pts};
   done[lv]=Math.max(done[lv]|0,pts+1); const last=finished?lv===LAST:toGo()===undefined; if(last&&!finished){ finished=true; try{ localStorage.setItem('foxenfield-faerdig','1'); }catch{} } try{ localStorage.setItem('foxenfield-baner',JSON.stringify(done)); }catch{} showLevels();
   [0,4,7,12,16,19,24].forEach((n,k)=>tone(262*2**(n/12),.3,'square',.08,262*2**(n/12),k*.11));
   const bonus=(40+8*ord(lv))*DF.dish; if(DF.k==='mareridt'){ nm[lv]=1; try{ localStorage.setItem('foxenfield-mareridt',JSON.stringify(nm)); }catch{} showLevels(); } lab.dish+=bonus;
-  const res=`Din titel: ${TITLES[pts]}\nTid: ${f(clock)}\nSkåle: ${stat.dish}, og ${bonus} i bonus\nGuldpipetter: ${stat.gold} af ${GOLDTOTAL}\nDødsfald: ${stat.death}\nSværhedsgrad: ${DF.n}`;
-  if(!last){ const n=LEVELS[nextLv()]; return pause(`Du får en våbendel.\n\n${res}\n\nNæste, ${titleOf(nextLv()).toLowerCase()}: ${n.name}. ${n.intro}`,'Videre'); }
+  const res=`Din titel: ${TITLES[pts]}\nTid: ${f(clock)}\nBonus: ${bonus} skåle\nDødsfald: ${stat.death}\nSværhedsgrad: ${DF.n}`;
+  if(!last){ const n=LEVELS[nextLv()]; return pause(`${first?'Du får en våbendel.\n\n':''}${res}\n\nNæste, ${titleOf(nextLv()).toLowerCase()}: ${n.name}. ${n.intro}`,'Videre'); }
   const all=runs.filter(Boolean), sum=k=>all.reduce((a,q)=>a+q[k],0);
-  pause(`Klonen er væk, og hævnen er din! Nu kan du frit vælge mellem alle banerne.\n\n${res}`+(all.length===LEVELS.length?`\n\nAlle ${LEVELS.length} baner: ${f(sum('time'))}, ${sum('death')} dødsfald. Samlet titel: ${TITLES[Math.floor(sum('pts')/LEVELS.length)]}`:''),'Spil forfra');
+  pause(`Klonen er væk, og hævnen er din! Find resten af hemmelighederne under Baner.\n\n${res}`+(all.length===LEVELS.length?`\n\nAlle ${LEVELS.length} baner: ${f(sum('time'))}, ${sum('death')} dødsfald. Samlet titel: ${TITLES[Math.floor(sum('pts')/LEVELS.length)]}`:''),'Spil forfra');
 }
 let done=[]; try{ const v=JSON.parse(localStorage.getItem('foxenfield-baner')); if(Array.isArray(v)) done=v.map(Number); }catch{}
 let finished=false; try{ finished=localStorage.getItem('foxenfield-faerdig')==='1'||[0,4,1,5,2,6,3].every(i=>done[i]>0); if(finished) localStorage.setItem('foxenfield-faerdig','1'); }catch{}      // de syv baner fra før Hjernen kom til tæller som gennemført
 function showLevels(){
   $('levels').replaceChildren(...ORDER.map(i=>{ const q=LEVELS[i], b=document.createElement('button'), put=(t,x)=>{ const e=document.createElement(t); e.textContent=x; b.append(e); return e; }, free=mayPlay(i), f=FOES.find(v=>v[2]===q.name);
-    try{ b.append(picture(foePic(f[0]))); }catch{ b.append(canvas(96,96)); } put('b',titleOf(i)); put('span',q.name); const k=put('i',done[i]>0?nm[i]?'Klaret på Mareridt':'Klaret':free?'Næste bane':'Låst'); k.className=done[i]>0?nm[i]?'nm':'':free?'ny':'nej'; if(MAIN.includes(i)) b.classList.add('main');
-    if(i===lv) b.setAttribute('aria-current','true'); b.disabled=!free; b.classList.toggle('last',!free&&!(done[i]>0));
-    b.onclick=()=>{ pick=i; const at=i===lv&&started&&!won; kind('brief',q.name,`${titleOf(i)}. ${q.intro}`+(at?'\n\nDu er i gang med banen. Her starter du den forfra og mister dit gemte punkt.':started&&!won?`\n\nDit gemte punkt i ${L.name} bliver slettet.`:''),'Start'); }; return b; }));
-  $('lnote').textContent=finished?'Du har gennemført spillet og kan frit vælge bane.':'Banerne låses op én ad gangen. Når du har gennemført spillet, kan du frit vælge bane.';
+    try{ b.append(picture(foePic(f[0]))); }catch{ b.append(canvas(96,96)); } put('b',titleOf(i)); put('span',q.name); if(MAIN.includes(i)) b.classList.add('main');
+    if(free){ const {p,rows}=progress(i), bar=put('i',''), m=put('small',''), e=document.createElement('em'); bar.className='bar'; bar.style.setProperty('--p',p+'%'); e.textContent=p+' %'; m.append(e,`  Guld ${rows[0][1]}/${rows[0][2]}  Hemmeligt ${rows[1][1]}/${rows[1][2]}`); if(!(done[i]>0)){ const k=put('i',running(i)?'I gang':'Næste bane'); k.className='ny'; } else if(nm[i]){ const k=put('i','Klaret på Mareridt'); k.className='nm'; } } else put('i','Låst').className='nej';
+    if(i===lv) b.setAttribute('aria-current','true'); b.disabled=!free; b.classList.toggle('last',!free);
+    b.onclick=()=>{ pick=i; kind('brief',q.name,`${titleOf(i)}. ${q.intro}`+(started&&!won&&L.sp&&i!==lv?`\n\nDu er midt i ${L.name}. Afbræk gemmes ikke undervejs, så den starter forfra næste gang.`:''),running(i)?'Fortsæt':done[i]>0?'Spil igen':'Start'); }; return b; }));
+  const sum=Math.floor(ORDER.reduce((a,i)=>a+progress(i).p,0)/ORDER.length); $('lnote').textContent=`Hele spillet: ${sum} %. Vælg en bane for at spille den igen og se, hvad du mangler.`+(finished?'':' De låste åbner én ad gangen.');
 }
 /* laboratoriet som menu */
 let labTab='krop';
@@ -1781,8 +1804,8 @@ const click=(id,f)=>$(id).addEventListener('click',f), go=(id,p)=>click(id,()=>{
 click('go',()=>play()); click('hjem',()=>home()); click('tilb',menuBack); click('nej',menuBack); click('ja',()=>yes?.()); for(const b of document.querySelectorAll('.ret')) b.addEventListener('click',menuBack);
 go('baneb','baner'); go('indb','ind'); go('styrb','styr');
 click('kortb',()=>{ play(); if(playing&&!LAB.open) LAB.toggle(); });
-click('forfra',()=>ask(`Start ${L.name} forfra?`,'Du mister dit gemte punkt i banen. Skåle, opgraderinger og guldpipetter beholder du.','Ja, start forfra',()=>{ clearRun(); loadLevel(lv); started=false; play(); }));
-click('slet',()=>ask('Slet alt fremskridt?','Klarede baner, skåle, opgraderinger, guldpipetter og gemte punkter på denne enhed forsvinder. Det kan ikke fortrydes. Dine taster og indstillinger beholder du.','Ja, slet det hele',()=>{ wiped=true; try{ for(const k of ['lab','baner','mareridt','faerdig','gemt','historie','koncepter']) localStorage.removeItem('foxenfield-'+k); }catch{} location.reload(); }));
+click('forfra',()=>{ const n=pick??lv; ask(`Start ${LEVELS[n].name} forfra?`,'Du mister dit gemte punkt i banen. Skåle, opgraderinger og alt, du har fundet, beholder du.','Ja, start forfra',()=>{ pick=null; enter(n,true); play(); }); });
+click('nyt',()=>ask('Start et nyt spil?',`Alt nulstilles: klarede baner, skåle, opgraderinger, guldpipetter og hemmeligheder på denne enhed. Det kan ikke fortrydes. Taster og indstillinger beholder du.\n\nSværhedsgrad: ${MODES[mode0].n}. Den kan du skifte under Indstillinger.`,'Ja, start nyt spil',newGame));
 click('labb',()=>openLab(false));
 click('ldone',()=>closeLab(labNext));
 
@@ -1923,7 +1946,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=16;                      // sættes af windows/udgiv.mjs
+const UDGAVE=17;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
@@ -2006,8 +2029,8 @@ async function boot(d){
   const img=new Image(); img.src=HERO.src;
   try{ await img.decode(); cutHero(img); } catch{ $('sub').textContent='Figuren kunne ikke hentes. Genindlæs siden.'; $('go').style.display='none'; return; }
   if(document.readyState==='loading') await new Promise(r=>addEventListener('DOMContentLoaded',r));      // baner.js skal være hentet
-  const at=Number.isInteger(d?.lv)&&LEVELS[d.lv]&&(d.won||mayPlay(d.lv))?d.lv:finished?ORDER[0]:nextLv(); if(d&&at!==d.lv) d.started=false; loadLevel(at); home();
-  let run=d?.started&&!d.won?d.run:null; if(!run) try{ run=JSON.parse(localStorage.getItem(RUN)); }catch{} let opened=false; try{ opened=openRun(run); }catch(e){ clearRun(); loadLevel(at); }
+  const at=Number.isInteger(d?.lv)&&LEVELS[d.lv]&&(d.won||mayPlay(d.lv))?d.lv:LEVELS[lastRun]&&mayPlay(lastRun)?lastRun:finished?ORDER[0]:nextLv(); if(d&&at!==d.lv) d.started=false; loadLevel(at); home();
+  let run=d?.started&&!d.won?d.run:null; if(!run) run=saves[at]; let opened=false; try{ opened=openRun(run); }catch(e){ clearRun(); loadLevel(at); }
   if(opened){ started=true; if(d) $('wrap').classList.remove('title'); home(`${titleOf(lv)}: ${L.name}\nFortsæt fra dit sidste gemte punkt.`); }
   else if(d?.started&&!d.won&&d.spawn&&L.sp){ spawn=d.spawn; stat=d.stat; clock=d.clock; if(d.cells){ cells=allCells(lv>0).map((v,i)=>d.cells[i]??v); sel=cells[d.sel]?d.sel:0; } checks.forEach((c,i)=>c.on=!!d.on?.[i]); P=newP(spawn.x,spawn.y); cam.x=P.x-VW/2; cam.y=clamp(P.y-VH*.7,0,ROWS*T-VH); if(L.sp) SP.respawn(); started=true; $('wrap').classList.remove('title'); pause('Pause'); }
   requestAnimationFrame(loop);

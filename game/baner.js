@@ -369,7 +369,7 @@ function bro(ask){ if(!mode?.bone) return false; if(ask) return true; const a=M.
 function puls(q){ for(const o of spores) if(o.t>0&&Math.hypot(o.x-P.x,o.y-P.y)<q) o.t=0; mode.puls?.(q); }
 return {bro,puls,art,
   build(k){ mode=modes[k]; mode.build(); },
-  init(){ mode=modes[L.sp]; M={t:0,out:0}; items=itemSpawns.map(i=>({...i,got:false})); mode.init(); },
+  init(){ mode=modes[L.sp]; M={t:0,out:0}; items=itemSpawns.map((i,n)=>({...i,si:n,got:false})); mode.init(); },
   respawn(){ P=newP(P.x,P.y); P.inv=2; shots=[]; spores=[]; items=items.filter(i=>!i.extra); if(bossState!=='dead'){ bossState='wait'; boss=null; } if(L.sp!=='top') enemies=[]; mode.respawn(); },
   sees:(x,y,a,b)=>mode.sees?mode.sees(x,y,a,b):true,
   bossDead(){ bossState='dead'; const b=boss, y=cy(b); enemies=enemies.filter(e=>!e.minion&&e!==b); boss=null; spores=[]; M.out=0; for(let i=0;i<6;i++) puff(b.x+rnd(-45,45),y+rnd(-45,45),28,[...C.mag,...C.green,...C.med],280,{s:6,life:2,g:60}); freeze=.25; shake=16; flash=.5; noise(.5,.25,2500); tone(120,1,'sawtooth',.16,25); stat.kill++; popup(b.x,y-70,L.boss.out,'#ffc33a'); for(let i=0;i<12;i++) items.push({k:'dish',x:b.x+rnd(-60,60),y:y+rnd(-50,50),got:false,extra:true}); mode.after?.(b); },

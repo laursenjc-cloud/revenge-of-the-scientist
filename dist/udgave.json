@@ -1,15 +1,15 @@
 {
- "udgave": 16,
+ "udgave": 17,
  "shell": 1,
  "files": {
-  "baner.js": "c251ae2a1eda632de6e491b53d8c984d738767deabc87df959090bb8eb23782e",
+  "baner.js": "93b105e262e724e756e1e606a05d2504b34d58ca67cb69b7de42e5ea0a2fec0f",
   "font-licens.txt": "8ed5cd9e189e30dfdb0df2d5c2771556b50e9d502d899221328c3245caf8423c",
   "hero.js": "94641119ba4ffd80ca6af4422ae5b4b2e1e46cad934bcaadfbffe056e9381af8",
   "hero.webp": "775ab307fdf7f2def90a7308a66d8711ee86391ed2779d1f9cba3514e8b4686e",
   "hero2.js": "6e9de7295317fe6c59c8d4d2fce7ad1821f04148a19abf47db41be912559d48d",
   "hero3.js": "2a7bd1277759f4adf0978feb3d4145f089db3de57b70d89723d658d7ec3a5d88",
   "hjernen.js": "2480390dfcee83889638ceb2e392264900c5e204fdf5415ceff2c2e5d43dae3d",
-  "index.html": "42fe48b888fec634c41ad65f82bbf2fdb9311d3897c1b9572edd1c05329bc54a",
+  "index.html": "851abc3538fd6fda96667b5f7cd8c2752c64f5912496491e1e693db51c26e968",
   "koncepter.js": "7ae429fa9b12f97562db2b128161e511f2e81d1f532badf95cff97c51315a5e5",
   "laboratoriet.js": "1802059b1d0687832c2480fccfbe9290c85575755c9c70e9fa8550e0ecd91f3d",
   "menu-fox.webp": "aecb44958672c237ad07dee62a42518c3f6ce331717f16744c2e0ca544822883",
@@ -37,6 +37,6 @@
   "t2-7f.webp": "e243f7b6512a8c37c61c62be50b391168eae30b32d97a160839e451379f0c611",
   "tegneserie-skrift.css": "36b028e6968b634b3ef6d764b1184197d8e152affe5ad60e63109c04a324d689",
   "tegneserie.css": "1a084964afa3fae28baa426e6def6cbc458742fc062be6ba0838400c308f041e",
-  "tegneserie.js": "7288764c5ad5fe763a84c4e222b38cb9a01af254544abc3f773a72bfa1ccc66f"
+  "tegneserie.js": "c6568be12f2ebb893dbe9f1e64469bb7f111db6125e538b9df95d840ae61cf76"
  }
 }
