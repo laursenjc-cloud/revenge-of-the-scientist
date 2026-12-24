@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kort over Tarmen</title>
+<meta name="claude:search" content="Kort over banen Tarmen i spillet Revenge of the Scientist. Et billede af hele tarmen med ruten tegnet ind, og en forklaring til hvert af de ti områder: hvad der sker, og hvorfor det er bygget sådan. Mørk side i spillets egne farver.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1026;--p:#161f45;--ink:#eef3ff;--dim:#b3c1e6;--hot:#ff6b9d;--sun:#ffd23a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Pixelify Sans',Figtree,monospace;line-height:1.08;margin:0}h1{font-size:clamp(32px,5vw,52px);color:var(--hot)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}h3{font-size:25px}
+p{margin:0;max-width:68ch}.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header p{color:var(--dim);margin-top:10px}
+.scroll{overflow-x:auto;background:#050816}.map{position:relative;min-width:1080px;max-width:2000px;margin:auto}.map img{display:block;width:100%;height:auto}.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map a{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--sun);color:#1b1300;font:700 18px/30px 'Pixelify Sans',monospace;text-align:center;text-decoration:none;border:2px solid #1b1300}
+.map a:focus-visible{outline:3px solid #fff}.note{color:var(--dim);font-size:15px;margin-top:10px}
+.why{background:var(--hot);color:#240715}.why h2{color:#240715}.why .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px 40px}.why b{display:block;font-size:19px}
+article{padding:30px 0;scroll-margin-top:12px}article+article{border-top:1px solid #2c3866}
+.crop{height:clamp(120px,17vw,215px);border-radius:6px;background:url(tarm.webp) no-repeat;margin:14px 0 16px}
+.t{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.t i{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#1b1300;font:700 20px/38px 'Pixelify Sans',monospace;text-align:center}.t span{color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px 44px}.two b{color:var(--sun);display:block}.two div:last-child b{color:var(--hot)}
+.gem{margin-top:12px;color:var(--dim)}
+.foe{background:var(--p)}.foe .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 36px}.foe img{height:104px;image-rendering:auto;display:block;margin-bottom:10px}
+</style></head><body>
+<header class="band"><div class="in"><h1>Tarmen</h1><p>Én lang vej, der folder sig gennem maven. Følg den gule linje fra 1 til 10: ned gennem mavesækken, frem og tilbage gennem tyndtarmen og op igen til Dronningeormen. Kortet er tegnet af den rigtige bane i spillet.</p></div></header>
+<div class="scroll" tabindex="0" aria-label="Kort, kan rulles sidelæns"><div class="map" id="map"><img src="tarm.webp" alt="Tværsnit af hele Tarmen med alle områder" width="3000" height="1770"><svg viewBox="0 0 200 118" preserveAspectRatio="none" id="rute"></svg></div></div>
+<div class="band" style="padding-block:14px 34px"><p class="in note">Tryk på et tal for at springe til området. På en telefon kan du rulle kortet sidelæns.</p></div>
+<section class="band why"><div class="in"><h2>Tankerne bag</h2><div class="g">
+<p><b>Vejen følger maden</b>Laboratoriet er et hus om en skakt. Tarmen er én vej, der folder sig i den samme rækkefølge som i kroppen. Derfor føles de to baner forskellige.</p>
+<p><b>Banen bevæger sig</b>Syren stiger og falder, bølger skubber dig, og gas løfter dig. Hvert område bruger bevægelsen på sin egen måde.</p>
+<p><b>Fire monstre, fire svar</b>Flyt dig fra ormene, lok spiralerne ind i væggen, hop på gæren, og giv ædecellen en kolbe. De kommer ét ad gangen, før de bliver blandet.</p>
+<p><b>Skiftende tempo</b>Efter opgaverne i midten kommer tre lange slyng med kamp og fart. Blindtarmen er bunden, og derfra går det kun opad.</p></div></div></section>
+<main class="band"><div class="in" id="omr"><h2>De ti områder</h2></div></main>
+<section class="band foe"><div class="in"><h2>De fire monstre</h2><div class="g" id="foe"></div></div></section>
+<script>{
+const A=[
+['Mavesækken','Øverst',2,2,66,40,36,26,'Syren stiger og falder. Du hopper mellem øer og flydende mad og skyder tre pumper i stykker. Så falder syren for altid, og vejen ud åbner.','Tidevandet lærer dig at se tiden an, før du løber. Pumperne sidder i tre højder, så du kommer rundt i hele rummet.','En våbendel bag en revnet væg under det første gulv og en guldpipette højt oppe.'],
+['Tolvfingertarmen','Efter mavesækken',66,25,198,40,83,34,'Tre propper af mad spærrer vejen: brød, kød og fedt. Hver skal opløses med sit eget enzym. Her er også et værksted.','Banens midtpunkt. Du ser alle tre propper på en tavle, så du altid ved, hvad du mangler.','En guldpipette over syrehullet til højre.'],
+['Bugspytkirtlen','Over tolvfingertarmen',102,3,198,25,150,15,'En rundtur: ud ad den nederste gang og hjem ad den øverste. Du finder Elektroden, hvis du mangler den, og to enzymer.','Du går ikke den samme vej tilbage. Den øverste gang er sværere og blander alle fire monstre.',''],
+['Galdeblæren','Over tolvfingertarmen',68,3,101,25,85,12,'Fire haner skal være åbne på samme tid, men hver hane vender også naboen. Når de står rigtigt, løber galden.','En rolig tænkeopgave mellem kampene. Du kan prøve dig frem, og intet haster.','En guldpipette bag galdestenene. Spræng dem med kolber.'],
+['Tyndtarmen','Første slyng',43,54,198,71,150,63,'Bølger løber gennem tarmen og skubber dig frem over syren. Midtvejs bliver du låst inde med tre bølger monstre.','Her er bølgen din ven. Du lærer dens rytme at kende, før den vender sig mod dig.','En kiste på den anden side af skakten, som du kun når med knoglebroer, og en guldpipette.'],
+['Modstrømmen','Andet slyng',43,71,198,85,84,78,'Nu går bølgerne imod dig, og du må søge læ bag folderne. Længere fremme hopper du på en gærcelle for at nå en kontakt.','Den samme idé vendt om. Gærcellen skifter fra fjende til trampolin, og pulsen giver strøm til døren.','En guldpipette over membranerne.'],
+['Ormereden','Tredje slyng',43,85,198,106,122,97,'Mørkt og fyldt med ormeyngel. Til sidst skal du rydde reden for at åbne klappen til blindtarmen.','Banens hårdeste kamp. Du kender ormene nu, så her handler det om at holde sig i bevægelse.','Et ekstra liv oppe i drænfeltet, hvor kun knoglebroen virker.'],
+['Blindtarmen','Nederst',2,92,43,118,22,109,'Du kravler helt ned i spidsen og finder de gode bakterier. De vækker tarmen, og slimet begynder at stige.','Banens bund og vendepunkt. Værkstedet står lige før, så du kan gøre dig klar.','En guldpipette på en lille hylde i spidsen.'],
+['Tyktarmen','Op ad venstre side',2,42,36,92,24,70,'Slimet stiger under dig, og gassen løfter dig fra hylde til hylde.','Hele banen har ført dig nedad. Nu går det hurtigt opad, og skålene viser vejen.','En guldpipette på den øverste hylde.'],
+['Tyktarmens sving','Tværs over maven',36,36,182,53,110,46,'Et sidste stræk med alt, du har mødt, og så Dronningeormen. Hun bryder op gennem gulvet, spytter syre og springer i en bue hen over dig.','Gulvet ryster, før hun kommer, og det lyser rødt, hvor hun lander. Det er den samme regel, som ormeynglen lærte dig.','']];
+const R=[[7,8],[8,30],[26,31],[40,29],[55,31],[66,30],[72,38],[113,38],[113,24],[192,24],[192,14],[111,14],[111,24],[113,38],[88,38],[88,24],[88,38],[190,38],[190,67],[47,67],[47,83],[190,83],[190,103],[9,103],[9,115],[32,115],[9,115],[9,103],[29,103],[29,86],[19,80],[29,72],[19,64],[29,56],[36,51],[174,51]];
+const $=i=>document.getElementById(i);
+$('rute').innerHTML=['#1b1300','#ffd23a'].map((c,i)=>`<polyline fill="none" stroke="${c}" stroke-width="${i?3:6}" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${i?'stroke-dasharray="10 5"':''} points="${R.map(([x,y])=>x+','+(y-2)).join(' ')}"/>`).join('');
+$('map').insertAdjacentHTML('beforeend',A.map((a,i)=>`<a href="#o${i+1}" aria-label="${i+1}: ${a[0]}" style="left:${a[6]/2}%;top:${(a[7]-2)/1.18}%">${i+1}</a>`).join(''));
+$('omr').insertAdjacentHTML('beforeend',A.map((a,i)=>`<article id="o${i+1}"><div class="t"><i>${i+1}</i><h3>${a[0]}</h3><span>${a[1]}</span></div><div class="crop" data-i="${i}" role="img" aria-label="Udsnit af kortet: ${a[0]}"></div><div class="two"><div><b>Det sker her</b>${a[8]}</div><div><b>Derfor er det sådan</b>${a[9]}</div></div>${a[10]?`<p class="gem">Gemt her: ${a[10]}</p>`:''}</article>`).join(''));
+const F=[['orm','Ormeynglen','Bor under gulvet og hugger op, hvor du står. Den tvinger dig til at blive ved med at flytte dig.'],['spir','Spiralbakterien','Sigter og borer sig lige frem. Lok den ind i en væg, så sidder den fast og tager dobbelt skade.'],['gaer','Gærcellen','Gør intet, før den slipper sin gas. Hop på den for at komme højt op, eller skyd den på afstand.'],['aede','Ædecellen','Suger dig ind og æder dine skud. Skyd en kolbe ned i gabet, eller vent, til den tygger.']];
+$('foe').innerHTML=F.map(f=>`<div><img src="${f[0]}.webp" alt=""><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const fit=()=>{for(const e of document.querySelectorAll('.crop')){const a=A[e.dataset.i],w=e.clientWidth,h=e.clientHeight,k=Math.max(w/(a[4]-a[2]),h/(a[5]-a[3])),cx=(a[2]+a[4])/2,cy=(a[3]+a[5])/2-2;e.style.backgroundSize=k*200+'px '+k*118+'px';e.style.backgroundPosition=`${Math.min(0,w/2-cx*k)}px ${Math.min(0,h/2-cy*k)}px`;}};
+fit();const ro=new ResizeObserver(fit);ro.observe($('omr'));
+}</script></body></html>

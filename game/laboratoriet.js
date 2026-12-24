@@ -17,9 +17,14 @@ const AREA=[                         // [navn, etage, x0, y0, x1, y1, lys, tekst
   ['Toplaboratoriet','2. sal',2,4,92,23,[130,138,178],'Her blev de skabt'],
   ['Arkivet','1. sal',107,23,198,41,[116,120,168],'Det røde kort er her'],
   ['Kuplen','2. sal',107,4,160,23,[134,104,146],'Moderkolonien']];
-LEVELS[0].areas=AREA;
+Object.assign(LEVELS[0],{areas:AREA,work:[[103.4,56]],keys:{
+  key1:{c:'#5d97ff',h:'BLÅT KORT',s:'Åbner Sikkerhedsfløjen i stuen'},
+  key2:{c:'#ffd23a',h:'GULT KORT',s:'Åbner Karantænen på 1. sal'},
+  key3:{c:'#ff4f5f',h:'RØDT KORT',s:'Alarm! Slimet kommer. LØB!'}}});
 const GOAL=[['nåede skakten','Find vejen til elevatorskakten'],['w3','Elevatoren er død. Klatr ned i Dyrkningshallen'],['bro','Klatr videre ned, og find vej gennem Syrekælderen'],['tømt','Byg dig op til ventilen, og tøm syren'],['puls','Gå ind i Generatorrummet'],['strøm','Start alle tre generatorer med nervepulsen'],['key1','Find det blå nøglekort'],['w2','Tag elevatoren op til Sikkerhedsfløjen'],['key2','Spræng den revnede væg, og find det gule kort'],['jet','Tag det gule kort til Karantænen på 1. sal'],['arkiv','Flyv op i Toplaboratoriet, og lås Arkivet op'],['key3','Find det røde kort i Arkivet på 1. sal'],['flugt','LØB tilbage til elevatoren!'],['',"Åbn Kuplen på 2. sal, og stop Moderkolonien"]];
 const POINT={'nåede skakten':[93,55],w3:[39,73],bro:[44,91],'tømt':[73,83],puls:[112,91],'strøm':[146,85],key1:[179,91],w2:[163,55],key2:[195,55],jet:[34,37],arkiv:[84,17],key3:[186,37],flugt:[104,37],'':[111,19]};
+
+Object.assign(LEVELS[0],{goals:GOAL,points:POINT});
 
 /* ---------- tegninger ---------- */
 E.bact=E.blob; E.shroom=E.mold; E.crab=E.phage;
@@ -40,7 +45,7 @@ I.part=spr(26,26,s=>{ for(let i=0;i<8;i++){ const a=i*.785; s.cap(13,13,13+Math.
 [['key1','#2f66d8','#a9ccff'],['key2','#d89a10','#ffe88a'],['key3','#c81c34','#ffa0a8']].forEach(([k,a,b])=>{ I[k]=spr(30,22,s=>{ s.rect(2,3,26,16,a).rect(2,3,26,2,b).rect(2,8,26,3,'#10182c').rect(5,13,7,4,'#ffc33a').rect(15,14,10,1.4,'#fff').rect(15,16.4,7,1.2,b); }); });
 
 window.LAB=(()=>{
-const M={open:false,back:false,seen:new Set()}, KC={key1:'#5d97ff',key2:'#ffd23a',key3:'#ff4f5f'};
+const M={open:false,back:false,seen:new Set()}, KC={key1:'#5d97ff',key2:'#ffd23a',key3:'#ff4f5f'}, own=()=>lv===0;
 let cur=-1, seq=0, wUp=false, mapIm=null;
 const ORDER3=['blå','rosa','gul'], CUL={blå:'#4f8cff',rosa:'#ff5f97',gul:'#ffd23a'};
 const crab=(c,top)=>spawns.push({k:'crab',x:c*T+12,y:top*T+42});
@@ -114,26 +119,25 @@ function build(){
   for(let c=5;c<COLS-3;c+=7) if(c<92||c>106) for(let r=6;r<ROWS-5;r++) if(at(c,r)===0&&at(c,r-1)===1&&!at(c,r+1)&&!at(c,r+2)&&!at(c,r+3)&&!at(c,r+4)) lamps.push({x:c*T+12,y:r*T});
 }
 /* ---------- fremdrift ---------- */
-function reset(){ cur=-1; seq=0; M.seen=new Set(); mapIm=null; M.open=false; }
-const step=()=>GOAL.find(([f])=>!f||!flags.has(f));
+function reset(){ cur=-1; seq=0; M.seen=new Set(); mapIm=null; M.open=false; L.m?.reset(); }
+const step=()=>L.goals.find(([f])=>!f||!flags.has(f));
 function take(i){
-  if(KC[i.k]){ setFlag(i.k); banner={t:4,h:{key1:'BLÅT KORT',key2:'GULT KORT',key3:'RØDT KORT'}[i.k],s:{key1:'Åbner Sikkerhedsfløjen i stuen',key2:'Åbner Karantænen på 1. sal',key3:'Alarm! Slimet kommer. LØB!'}[i.k],c:KC[i.k]}; puff(i.x,i.y,26,[KC[i.k],'#fff'],160); [0,7,12].forEach((n,k)=>tone(523*2**(n/12),.16,'square',.07,523*2**(n/12),k*.08)); return true; }
+  const key=L.keys[i.k]; if(key){ setFlag(i.k); banner={t:4,h:key.h,s:key.s,c:key.c}; puff(i.x,i.y,26,[key.c,'#fff'],160); [0,7,12].forEach((n,k)=>tone(523*2**(n/12),.16,'square',.07,523*2**(n/12),k*.08)); return true; }
   if(i.k in gear){ gear[i.k]=true; flags.add(i.k); banner={t:6,...{bro:{h:'NY EVNE: KNOGLEBRO',s:`Hold ${label('bro')}, sigt, og slip. Lader op, når du står på jorden`},puls:{h:'NY EVNE: NERVEPULS',s:`${label('puls')}: giver strøm og lammer alt omkring dig`},jet:{h:'NY EVNE: JETPIPETTE',s:`Hold ${label('u')} inde i luften for at flyve`}}[i.k],c:{bro:'#f0e2b8',puls:'#4fd8ff',jet:'#ff8ab4'}[i.k]}; if(touch&&!pad.on) banner.s={bro:'Hold bro-knappen, sigt, og slip',puls:'Puls-knappen giver strøm og lammer',jet:'Hold pinden eller hop-knappen inde for at flyve'}[i.k]; puff(i.x,i.y,40,['#fff',banner.c],200); [0,4,7,12,16].forEach((n,k)=>tone(330*2**(n/12),.22,'triangle',.12,330*2**(n/12),k*.1)); return true; }
   if(/^w\d$/.test(i.k)) flags.add(i.k);
   return false;
 }
-const areaAt=(x,y)=>AREA.findIndex(a=>x>=a[2]*T&&x<a[4]*T&&y>=a[3]*T&&y<a[5]*T);
-const WORK=[103.4,56];
+const areaAt=(x,y)=>L.areas.findIndex(a=>x>=a[2]*T&&x<a[4]*T&&y>=a[3]*T&&y<a[5]*T);
 function update(){
   if(respawnT>0) return; const a=areaAt(P.x,P.y-20), c=P.x/T|0, r=P.y/T|0;
-  if(a>=0&&a!==cur){ cur=a; const fresh=!flags.has('sted'+a); flags.add('sted'+a); if(!banner||!fresh){ if(fresh) banner={t:3.2,h:AREA[a][0].toUpperCase(),s:`${AREA[a][1]}. ${AREA[a][7]}`,c:'#ffd86a'}; } if(a===1) flags.add('nåede skakten'); }
+  if(a>=0&&a!==cur){ cur=a; const fresh=!flags.has('sted'+a); flags.add('sted'+a); if(!banner||!fresh){ if(fresh) banner={t:3.2,h:L.areas[a][0].toUpperCase(),s:`${L.areas[a][1]}. ${L.areas[a][7]}`,c:'#ffd86a'}; } if(own()&&a===1) flags.add('nåede skakten'); }
   for(let u=-9;u<=9;u+=3) for(let v=-9;v<=3;v+=3) M.seen.add(Math.max(0,(c+u)/4|0)+Math.max(0,(r+v)/4|0)*60);
-  if(c>156&&c<176&&r>44&&r<58) setFlag('igennem');
+  L.m?.update(); if(own()&&c>156&&c<176&&r>44&&r<58) setFlag('igennem');
   if(flags.has('key3')&&!flags.has('flugt')&&c<106&&r>24&&r<42) setFlag('flugt');
-  const near=Math.abs(P.x-WORK[0]*T)<30&&P.y===WORK[1]*T; M.near=near; if(near&&input.w&&!wUp){ wUp=true; M.back=true; saveRun(); pause('Pause'); labTab='våben'; openLab(false); return; } wUp=!!input.w;
+  const near=L.work.some(([x,y])=>Math.abs(P.x-x*T)<30&&P.y===y*T); M.near=near; if(near&&input.w&&!wUp){ wUp=true; M.back=true; saveRun(); pause('Pause'); labTab='våben'; openLab(false); return; } wUp=!!input.w;
 }
-function sync(){ for(const w of switches){ if(w.opens&&flags.has('dør:'+w.opens)) w.on=true; if(w.grp==='kultur'&&flags.has('dør:d2')||w.grp==='gen'&&flags.has('strøm')||w.grp==='top'&&(flags.has('lås-'+w.id)||flags.has('dør:d7'))||w.id==='ventil'&&flags.has('tømt')||w.id==='term'&&flags.has('arkiv')){ w.on=true; w.left=0; } } if(flags.has('dør:d2')) seq=3; }
-function amb(){ const a=AREA[Math.max(0,cur)][6]; return flags.has('strøm')?a:a.map((v,i)=>v*[.58,.6,.68][i]); }
+function sync(){ if(L.m) return L.m.sync(); for(const w of switches){ if(w.opens&&flags.has('dør:'+w.opens)) w.on=true; if(w.grp==='kultur'&&flags.has('dør:d2')||w.grp==='gen'&&flags.has('strøm')||w.grp==='top'&&(flags.has('lås-'+w.id)||flags.has('dør:d7'))||w.id==='ventil'&&flags.has('tømt')||w.id==='term'&&flags.has('arkiv')){ w.on=true; w.left=0; } } if(flags.has('dør:d2')) seq=3; }
+function amb(){ if(L.m) return L.areas[Math.max(0,cur)][6]; const a=AREA[Math.max(0,cur)][6]; return flags.has('strøm')?a:a.map((v,i)=>v*[.58,.6,.68][i]); }
 /* ---------- fjenderne ---------- */
 const dead=e=>{ e.hp=0; if(e.si!==undefined) deadE.add(e.si); };
 function gravity(e,dt){ const oy=e.y; e.vy=Math.min(e.vy+850*dt,460); e.y+=e.vy*dt; const c=Math.floor(e.x/T), r=Math.floor(e.y/T), f=at(c,r); if(e.vy<0&&isSolid(at(c,Math.floor((e.y-e.h)/T)))) e.vy=0; if(e.vy>=0&&(isSolid(f)||(f===2||f===10)&&oy<=r*T+1)){ e.y=r*T; e.vy=0; return true; } if(f===3){ puff(e.x,e.y,20,C.green,150,{up:60}); dead(e); } return false; }
@@ -180,12 +184,13 @@ const drawF={
   puf(e,im){ const k=e.st==='wind'?1.15+.12*Math.sin(time*40):1; draw(im(E.puf[(time*4+e.seed|0)%2]),e.x,e.y,20,36,e.dir,k,k); light(e.x,e.y-16,48,e.st==='wind'?'#ff8a3d':'#ffe8a0',.9,.2); }
 };
 /* ---------- det, der står i rummene ---------- */
+function bench([bx,by]){ const x=bx*T, y=by*T; if(vis(x,y,80)){ rr(ctx,'#1a2038',x-24,y-28,48,28,3); rr(ctx,'#59678c',x-26,y-32,52,6,2); R(ctx,'#ffffffaa',x-26,y-32,52,1); put(ctx,I.gun[0],x-20,y-52,33,22); put(ctx,I.part,x+8,y-47,15,15); rr(ctx,'#ffc33a',x-14,y-21,28,12,2); text('VÆRKSTED',x,y-12,7,'#fff','center'); light(x,y-40,70,'#ffc33a',1,.25); if(M.near&&P.ground&&Math.abs(P.x-x)<40&&Math.abs(P.y-y)<9) text(`${pad.on||touch?'Pind op':'W'}: opgrader våben`,x,y-62,12,'#ffd86a','center'); } }
 const PAINT=[[82.4,50.5,'STUEN'],[88,65.5,'KÆLDER 1'],[88,84,'KÆLDER 2'],[109,84,'KÆLDER 2'],[109,51.4,'STUEN'],[109,66,'KÆLDER 1'],[88,30.5,'1. SAL'],[110,31,'1. SAL'],[88.4,13,'2. SAL']];
 function scene(){
+  L.work.forEach(bench); if(L.m) return L.m.scene();
   ctx.globalAlpha=.3; for(const [c,r,t] of PAINT) if(vis(c*T,r*T,160)) text(t,c*T,r*T,24,'#8fb0e0','center',700);
   for(const [r,n] of [[20,'2'],[38,'1'],[56,'0'],[74,'-1'],[92,'-2']]) if(vis(100*T,(r-4)*T,160)) text(n,100*T,(r-3)*T,46,'#8fb0e0','center',700); ctx.globalAlpha=1;
   { const x=64.2*T, y=69*T; if(vis(x,y,120)){ rr(ctx,'#10162e',x-6,y-30,104,44,4); rr(ctx,'#e8edf5',x-4,y-28,100,40,3); text('OPSKRIFT',x+46,y-17,10,'#cfe0ff','center'); ORDER3.forEach((n,i)=>{ const X=x+12+i*32; dot(ctx,INK,X,y+2,7.5); dot(ctx,CUL[n],X,y+2,6); dot(ctx,'#ffffffaa',X-2,y,1.6); text(i+1,X,y+5.5,9,'#fff','center'); if(i<2) shape(ctx,'#59678c',[[X+13,y],[X+20,y+3],[X+13,y+6]]); }); light(x+46,y-8,80,'#ffffff',.8,.05); } }
-  { const x=WORK[0]*T, y=WORK[1]*T; if(vis(x,y,80)){ rr(ctx,'#1a2038',x-24,y-28,48,28,3); rr(ctx,'#59678c',x-26,y-32,52,6,2); R(ctx,'#ffffffaa',x-26,y-32,52,1); put(ctx,I.gun[0],x-20,y-52,33,22); put(ctx,I.part,x+8,y-47,15,15); rr(ctx,'#ffc33a',x-14,y-21,28,12,2); text('VÆRKSTED',x,y-12,7,'#fff','center'); light(x,y-40,70,'#ffc33a',1,.25); if(M.near&&P.ground) text(`${pad.on||touch?'Pind op':'W'}: opgrader våben`,x,y-62,12,'#ffd86a','center'); } }
   // ledninger fra generatorerne lyser, når de kører
   for(const w of switches) if(w.grp==='gen'&&vis(w.x,w.y,200)){ ctx.strokeStyle=w.on?'#ffe95a':'#2c3655'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(w.x,w.y-16); ctx.lineTo(w.x,78*T); ctx.stroke(); }
   for(const w of switches) if(w.grp==='top'&&vis(66*T,14*T,300)){ const i=['l1','l2','l3'].indexOf(w.id); dot(ctx,'#10162e',(66.1)*T,(16.8+i)*T,5); dot(ctx,w.on?'#7dffb0':'#6a2030',66.1*T,(16.8+i)*T,3.8); }
@@ -199,7 +204,7 @@ function gunArt(rc){                 // våbnet i hånden skifter form, og hver 
 }
 /* ---------- HUD og kort ---------- */
 function hud(){
-  const g=step(), y=touch&&!pad.on?78:22; if(bossState!=='fight') text(g[1],VW/2,y,12,'#e9f1ff','center'); let x=VW-26; for(const k of ['key3','key2','key1']) if(flags.has(k)){ put(ctx,I[k],x-6,56,24,17.6); x-=28; }
+  const g=step(), y=touch&&!pad.on?78:22; if(bossState!=='fight') text(g[1],VW/2,y,12,'#e9f1ff','center'); let x=VW-26; for(const k of Object.keys(L.keys).reverse()) if(flags.has(k)){ const q=22/Math.max(I[k].lw,I[k].lh); put(ctx,I[k],x-6,54,I[k].lw*q,I[k].lh*q); x-=28; }
 }
 function toggle(){ M.open=!M.open; if(M.open){ mapIm=picture2(); for(const k in input) input[k]=0; held.clear(); tone(600,.06,'sine',.05,800); } }
 function picture2(all){              // kortet tegnes ud fra banens rigtige felter
@@ -209,11 +214,12 @@ function picture2(all){              // kortet tegnes ud fra banens rigtige felt
 }
 function overlay(){
   if(!M.open) return; const k=Math.min((VW-40)/COLS,(VH-86)/ROWS), w=COLS*k, h=ROWS*k, x0=(VW-w)/2, y0=44; ctx.globalAlpha=.93; R(ctx,'#070a18',0,0,VW,VH); ctx.globalAlpha=1;
-  text('LABORATORIET',VW/2,24,18,'#ffd86a','center',700); ctx.drawImage(mapIm,x0,y0,w,h); const to=(c,r)=>[x0+c*k,y0+r*k];
-  AREA.forEach((a,i)=>{ if(!flags.has('sted'+i)) return; const [x,y]=to((a[2]+a[4])/2,i===1?7:a[3]+(i===0||i===5?2.6:2.6)); text(a[0],x,y,i===1?8:10,i===cur?'#ffd86a':'#cfe0ff','center'); });
+  text(L.name.toUpperCase(),VW/2,24,18,'#ffd86a','center',700); ctx.drawImage(mapIm,x0,y0,w,h); const to=(c,r)=>[x0+c*k,y0+r*k];
+  L.areas.forEach((a,i)=>{ if(!flags.has('sted'+i)) return; const lift=own()&&i===1, [x,y]=to((a[2]+a[4])/2,lift?7:a[3]+2.6); text(a[0],x,y,lift?8:10,i===cur?'#ffd86a':'#cfe0ff','center'); });
   for(const c of checks) if(c.on){ const [x,y]=to(c.x/T,c.y/T-1); dot(ctx,'#7dffb0',x,y,1.8); }
-  const g=step(), [tx,ty]=to(...POINT[g[0]]), q=5+2*Math.sin(performance.now()/180); ctx.strokeStyle='#ffd23a'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(tx,ty,q,0,6.284); ctx.stroke(); dot(ctx,'#ffd23a',tx,ty,2);
+  const g=step(), [tx,ty]=to(...L.points[g[0]]), q=5+2*Math.sin(performance.now()/180); ctx.strokeStyle='#ffd23a'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(tx,ty,q,0,6.284); ctx.stroke(); dot(ctx,'#ffd23a',tx,ty,2);
   const [px,py]=to(P.x/T,P.y/T-1); dot(ctx,'#0a0c1c',px,py,4.4); dot(ctx,'#ff5f97',px,py,3.2); text(g[1],VW/2,VH-24,13,'#fff','center'); text(`lyserød: dig   gul ring: dit mål   ${touch&&!pad.on?'kort-knappen':label('map')} lukker`,VW/2,VH-9,10,'#9fb0d8','center');
 }
+Object.assign(M,{gone:{},gulp:()=>false,choke(){},spring(){},near2:ahead2,gravity,stars});
 return Object.assign(M,{build,reset,update,take,amb,foe,fall,burst,draw:drawF,scene,hud,overlay,toggle,gunArt,sync,picture:picture2,areaAt,step});
 })();

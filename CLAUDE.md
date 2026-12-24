@@ -16,7 +16,8 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Evner er adskilt fra våben (`gear`): knoglebro (`doBro`), nervepuls (`doPuls`), jetpipette og dash.
 - Hovedbanerne (`MAIN`) ses fra siden. De andre er korte afbræk. Hovedbaner skal være lange, sammenhængende, have én stil og højst 3-4 slags monstre med hver sin adfærd.
 - `game/laboratoriet.js` er hovedbane 1: bane, monstre, opgaver, kort (`LAB`). Døre, kontakter og flags ligger i index.html (`door`, `sw`, `flags`, `EFFECT`). Et hop når 3 felter op, men byg højst 2 på den vej, man skal. Kortsiden ligger i `kort/`.
-- Spillet gemmer midt i en hovedbane ved hvert gemmepunkt (`saveRun`, `openRun`). Kloakken, Biokuplen og Rumstationen er endnu ikke bygget om; de har kun fået færre monstre (`map` i `LEVELS`).
+- `game/tarmen.js` er hovedbane 2 (`GUT`): bane, monstre, dronningeormen, syrens tidevand, bølger og gas (`winds`) og vævets udseende. Den bruger `LAB` til kort, mål og værksted gennem `LEVELS[1].areas/goals/points/keys/work` og krogene `m`, `paint`, `tile` og `raft`. En ny stor bane laves på samme måde. Sæt `GUT.calm=true` i tests, hvor robotten ikke kender bølgerne. `v` i `LEVELS` tælles op, når en bane bygges om, så gamle gem af den bane kasseres. Kortsiden ligger i `kort-tarmen/`.
+- Spillet gemmer midt i en hovedbane ved hvert gemmepunkt (`saveRun`, `openRun`). Biokuplen og Rumstationen er endnu ikke bygget om; de har kun fået færre monstre (`map` i `LEVELS`).
 - Hop-tasten: tryk er hop, nyt tryk i luften er dobbelthop (når det er låst op), hold inde er flyvning.
 - Ingen autosigte: skud går lige ud eller derhen, spilleren sigter. Det gælder alle våben.
 - Blodbanens væg tegnes af en shader (`Vein` i index.html). Kurven dér skal svare til `tube.cv` og `tube.pro` i baner.js. `tube.wall` er reserven uden grafikkort.
