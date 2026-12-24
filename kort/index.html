@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kort over Laboratoriet</title>
+<meta name="claude:search" content="Kort over banen Laboratoriet i spillet Revenge of the Scientist. Et billede af hele huset med ruten tegnet ind, og en forklaring til hvert af de elleve områder: hvad der sker, og hvorfor det er bygget sådan. Mørk side i spillets egne farver.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1026;--p:#161f45;--ink:#eef3ff;--dim:#b3c1e6;--hot:#ff6b9d;--sun:#ffd23a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Pixelify Sans',Figtree,monospace;line-height:1.08;margin:0}h1{font-size:clamp(32px,5vw,52px);color:var(--hot)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}h3{font-size:25px}
+p{margin:0;max-width:68ch}.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header p{color:var(--dim);margin-top:10px}
+.scroll{overflow-x:auto;background:#050816}.map{position:relative;min-width:1080px;max-width:2000px;margin:auto}.map img{display:block;width:100%;height:auto}.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map a{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--sun);color:#1b1300;font:700 18px/30px 'Pixelify Sans',monospace;text-align:center;text-decoration:none;border:2px solid #1b1300}
+.map a:focus-visible{outline:3px solid #fff}.note{color:var(--dim);font-size:15px;margin-top:10px}
+.why{background:var(--hot);color:#240715}.why h2{color:#240715}.why .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px 40px}.why b{display:block;font-size:19px}
+article{padding:30px 0;scroll-margin-top:12px}article+article{border-top:1px solid #2c3866}
+.crop{height:clamp(120px,17vw,215px);border-radius:6px;background:url(hus.webp) no-repeat;margin:14px 0 16px}
+.t{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.t i{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#1b1300;font:700 20px/38px 'Pixelify Sans',monospace;text-align:center}.t span{color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px 44px}.two b{color:var(--sun);display:block}.two div:last-child b{color:var(--hot)}
+.gem{margin-top:12px;color:var(--dim)}
+.foe{background:var(--p)}.foe .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 36px}.foe img{height:104px;image-rendering:auto;display:block;margin-bottom:10px}
+</style></head><body>
+<header class="band"><div class="in"><h1>Laboratoriet</h1><p>Ét hus på fem etager om en elevatorskakt. Følg den gule linje fra 1 til 11: først ned i mørket efter strømmen, så op gennem huset til Kuplen. Kortet er tegnet af den rigtige bane i spillet.</p></div></header>
+<div class="scroll" tabindex="0" aria-label="Kort, kan rulles sidelæns"><div class="map" id="map"><img src="hus.webp" alt="Tværsnit af hele Laboratoriet med alle rum" width="3000" height="1440"><svg viewBox="0 0 200 96" preserveAspectRatio="none" id="rute"></svg></div></div>
+<div class="band" style="padding-block:14px 34px"><p class="in note">Tryk på et tal for at springe til området. På en telefon kan du rulle kortet sidelæns.</p></div>
+<section class="band why"><div class="in"><h2>Tankerne bag</h2><div class="g">
+<p><b>Du ser målet, før du kan nå det</b>Skakten viser dig alle etager fra starten. Nye evner og nøglekort åbner steder, du allerede er gået forbi, så du mærker, at du kommer frem.</p>
+<p><b>Lær, øv, bliv prøvet</b>Hver evne får først en tryg prøve og bruges derefter under pres. Toplaboratoriet kræver til sidst det hele på én gang.</p>
+<p><b>Én stil, fire monstre</b>Alle rum hører til det samme hus. Monstrene kommer ét ad gangen og bliver først blandet, når du kender dem.</p>
+<p><b>Skiftende tempo</b>Kamp, opgave, klatring og ro veksler. Efter hvert hårdt stykke kommer du tilbage til skakten med et gemmepunkt og et værksted.</p></div></div></section>
+<main class="band"><div class="in" id="omr"><h2>De elleve områder</h2></div></main>
+<section class="band foe"><div class="in"><h2>De fire monstre</h2><div class="g" id="foe"></div></div></section>
+<script>{
+const A=[
+['Laboratorium 1','Stuen',2,41,78,58,40,50,'Du lærer at løbe, hoppe, skyde og klatre. Til sidst skal du ramme en knap oppe under loftet for at åbne døren.','Det første rum er trygt og næsten uden tekst. Knappen lærer dig, at skud også løser opgaver, ikke kun dræber monstre.','En guldpipette over de øverste platforme.'],
+['Elevatorskakten','Husets midte',79,40,121,58,100,49,'Elevatoren er død, så du må klatre ned. Her er værksted, gemmepunkter og døre til alle fløje.','Et fast midtpunkt gør et stort hus let at finde rundt i. Du kommer igen flere gange, og hver gang er noget nyt åbent.',''],
+['Dyrkningshallen','Kælder 1',2,59,92,76,60,68,'Hattesvampe spytter sporer. Tre kulturer skal skydes i den rækkefølge, som plakaten viser. Bag døren finder du Spredepipetten og bliver låst inde med to bølger monstre.','Opgaven kræver, at du ser dig omkring i rummet. Du får det nye våben lige før en tæt kamp, hvor det er bedst.','En guldpipette højt oppe, som du kan hente, når du kan flyve eller bygge.'],
+['Syrekælderen','Kælder 2',2,77,92,98,40,85,'Loftsfager lader sig falde ned over dig. Du finder Knoglebroen, bygger dig over to syrebade og op til en ventil, som tømmer det sidste.','Det første bad har platforme, de næste har ingen. Så forstår du selv, hvad broen er til. Ventilen viser, at den også kan bygge opad.','En våbendel bag den revnede væg. Du ser den nu, men skal bruge Kolbekasteren fra område 6.'],
+['Generatorrummet','Kælder 2',107,77,187,94,146,85,'Du får Nervepulsen og skal starte tre generatorer på 12 sekunder. Så kommer lyset og elevatoren tilbage, og du møder den første vagtrobot.','Banens vendepunkt. Du har været på vej ned i mørke, og nu lyser hele huset op. Pulsen virker på både strøm og robotter, så opgaven øver dig til kampen.','En guldpipette på en platform, man kun når med broer.'],
+['Sikkerhedsfløjen','Stuen',107,40,198,58,152,49,'Lasere, vagtrobotter og en tidslås, hvor du har 8 sekunder. Du finder Kolbekasteren, sprænger dig gennem en væg og vinder det gule kort.','Her handler det om timing, efter at kælderen handlede om at bygge. Den revnede væg står lige ved siden af våbnet, så du prøver det med det samme.','En våbendel på platformen over rullebåndet.'],
+['Kølearkivet','Kælder 1',107,59,198,78,150,68,'Glasset brister under dig over syren. Du kæmper dig mod vest og sprænger en genvej tilbage til skakten.','Alle fire monstre er blandet for første gang. Genvejen sparer dig for at gå den lange vej tilbage.','Et ekstra liv oppe i drænfeltet, hvor kun knoglebroen virker.'],
+['Karantænen','1. sal',2,23,92,42,48,33,'Banens største kamp: fire bølger med alle fire monstre. Belønningen er jetpipetten, og så flyver du op gennem den høje skakt.','Kampen er prøven, før du får den stærkeste evne. Skakten bagefter er ren frihed: du flyver, så snart du kan.',''],
+['Toplaboratoriet','2. sal',2,4,92,23,40,13,'Tre låse: én skal sprænges fri, én nås ved at flyve og én ved at bygge i et drænfelt. Terminalen for enden låser Arkivet op.','Her bruger du alt, du har lært. Den eneste nye udfordring er at vælge det rigtige værktøj.','En våbendel på en høj platform og en guldpipette oppe til venstre.'],
+['Arkivet','1. sal',107,23,194,42,150,32,'Du kæmper dig ind efter det røde kort. Når du tager det, vælter en bølge af slim ind, og du skal løbe hele vejen tilbage.','Samme gang to gange: først langsomt, så i fuld fart. Du kender vejen, så flugten er spændende og ikke uretfærdig.','En guldpipette på platformen over syren.'],
+['Kuplen','2. sal',107,3,160,23,135,13,'Moderkolonien hopper, spytter og kalder på bakterier. Når den er slået, åbner udgangen, og hun skrumper sig.','Døren til Kuplen har stået øverst i skakten hele tiden. Rummet er åbent og enkelt, så kampen kun handler om dig og bossen.','']];
+const R=[[4,55],[34,55],[62,52],[94,55],[94,73],[60,73],[6,73],[6,91],[24,89],[56,90],[74,83],[84,93],[112,91],[157,83],[181,91],[100,91],[100,55],[145,55],[196,55],[196,73],[150,73],[103,73],[100,37],[50,37],[21,34],[8,31],[8,19],[40,19],[64,14],[86,19],[100,19],[100,37],[186,37],[104,36],[104,19],[152,19]];
+const $=i=>document.getElementById(i);
+$('rute').innerHTML=['#1b1300','#ffd23a'].map((c,i)=>`<polyline fill="none" stroke="${c}" stroke-width="${i?3:6}" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${i?'stroke-dasharray="10 5"':''} points="${R.map(([x,y])=>x+','+(y-2)).join(' ')}"/>`).join('');
+$('map').insertAdjacentHTML('beforeend',A.map((a,i)=>`<a href="#o${i+1}" aria-label="${i+1}: ${a[0]}" style="left:${a[6]/2}%;top:${(a[7]-2)/.96}%">${i+1}</a>`).join(''));
+$('omr').insertAdjacentHTML('beforeend',A.map((a,i)=>`<article id="o${i+1}"><div class="t"><i>${i+1}</i><h3>${a[0]}</h3><span>${a[1]}</span></div><div class="crop" data-i="${i}" role="img" aria-label="Udsnit af kortet: ${a[0]}"></div><div class="two"><div><b>Det sker her</b>${a[8]}</div><div><b>Derfor er det sådan</b>${a[9]}</div></div>${a[10]?`<p class="gem">Gemt her: ${a[10]}</p>`:''}</article>`).join(''));
+const F=[['bact','Bakterien','Svag, men deler sig, hvis den lever for længe. Den tvinger dig til at vælge, hvem du skyder først.'],['shroom','Hattesvampen','Lukker hatten, når du er tæt på. Hold afstand, og skyd, når den åbner, eller spræng den.'],['crab','Loftsfagen','Hænger i loftet og falder ned over dig. Den får dig til at kigge op.'],['guard','Vagtrobotten','Skjoldet stopper skud forfra. Kom om bag den, lam den med en puls, eller brug kolber.']];
+$('foe').innerHTML=F.map(f=>`<div><img src="${f[0]}.webp" alt=""><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const fit=()=>{for(const e of document.querySelectorAll('.crop')){const a=A[e.dataset.i],w=e.clientWidth,h=e.clientHeight,k=Math.max(w/(a[4]-a[2]),h/(a[5]-a[3])),cx=(a[2]+a[4])/2,cy=(a[3]+a[5])/2-2;e.style.backgroundSize=k*200+'px '+k*96+'px';e.style.backgroundPosition=`${Math.min(0,w/2-cx*k)}px ${Math.min(0,h/2-cy*k)}px`;}};
+fit();const ro=new ResizeObserver(fit);ro.observe($('omr'));
+}</script></body></html>

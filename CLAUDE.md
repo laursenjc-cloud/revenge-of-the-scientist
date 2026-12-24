@@ -11,9 +11,13 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Kameraet følger kun figuren, aldrig sigtekornet.
 - Grafikken skal være skarp, ikke grynet, og passe til 3440 x 1440.
 - Sværhedsgraden stiger gennem banerne, og hvert våben har sit formål.
-- Stamceller har uendelige skud. De andre våben løber tør og lader selv op.
+- Våben (`CELLS`, vist i rækkefølgen `SLOT`): Pipetten (uendelig), Spredepipetten, Kolbekasteren og Elektroden. De findes i banerne og opgraderes i tre trin for skåle og våbendele (`UPS` med `w`). Numrene er faste, for afbræksbanerne bruger dem: 1 er strøm, 2 er sprængning.
+- Evner er adskilt fra våben (`gear`): knoglebro (`doBro`), nervepuls (`doPuls`), jetpipette og dash.
+- Hovedbanerne (`MAIN`) ses fra siden. De andre er korte afbræk. Hovedbaner skal være lange, sammenhængende, have én stil og højst 3-4 slags monstre med hver sin adfærd.
+- `game/laboratoriet.js` er hovedbane 1: bane, monstre, opgaver, kort (`LAB`). Døre, kontakter og flags ligger i index.html (`door`, `sw`, `flags`, `EFFECT`). Et hop når 3 felter op, men byg højst 2 på den vej, man skal. Kortsiden ligger i `kort/`.
+- Spillet gemmer midt i en hovedbane ved hvert gemmepunkt (`saveRun`, `openRun`). Kloakken, Biokuplen og Rumstationen er endnu ikke bygget om; de har kun fået færre monstre (`map` i `LEVELS`).
 - Hop-tasten: tryk er hop, nyt tryk i luften er dobbelthop (når det er låst op), hold inde er flyvning.
-- Ingen autosigte: skud går lige ud eller derhen, spilleren sigter. Kun T-celler søger selv, for det er deres evne.
+- Ingen autosigte: skud går lige ud eller derhen, spilleren sigter. Det gælder alle våben.
 - Blodbanens væg tegnes af en shader (`Vein` i index.html). Kurven dér skal svare til `tube.cv` og `tube.pro` i baner.js. `tube.wall` er reserven uden grafikkort.
 - Sigtekornet har fast afstand på controller og touch (`AIML`). Kun i Blodbanen flyttes det frit.
 - Knoglebroen lægges i sigteretningen, aldrig længere væk end et hop (`boneSpot`).

@@ -32,21 +32,19 @@ function aim(x,y,c,def){             // vinkel og afstand til det, der sigtes p�
   const a=c.drag??def, l=AIML;
   if(pad.on){ mouse.x=x+Math.cos(a)*l-cam.x; mouse.y=y+Math.sin(a)*l-cam.y; mouse.on=true; } else mouse.on=false; return {a,l};
 }
-function fire(x,y,q,vx=0){ if(!spend()) return; const w=CELLS[sel], k=sel; for(const d of P.multi?[-1,0,1]:k===3&&up('s3')?[-.7,.7]:[0]){ const a=q.a+d*.15; shots.push({x,y,vx:Math.cos(a)*w.v*1.15+vx,vy:Math.sin(a)*w.v*1.15,t:k===3?1.7:1.4,k,through:k===0?up('s0'):0,d:mode.bone&&k===2&&d===0?clamp(q.l,2,32):0}); } puff(x,y,3,w.c,70,{a:q.a,g:0}); shotSound(k); }
-function strike(e,s,m=1){ M.from=e; hit(e,CELLS[s.k].dmg*m*(s.k===4?1:1+.1*(e.ab?.length||0)),s.k,s.x,s.y); e.alert=true; if(s.k===1) zap(e); if(s.k===4&&e.hp>0) bindAb(e,s); }
+function fire(x,y,q,vx=0){ if(!spend()) return; const w=CELLS[sel], k=sel; for(const d of fan(k)){ const a=q.a+d*.8; shots.push({x,y,vx:Math.cos(a)*w.v*1.15+vx,vy:Math.sin(a)*w.v*1.15,t:k===3?.5:1.4,k,through:pierce(k),d:0}); } puff(x,y,3,w.c,70,{a:q.a,g:0}); shotSound(k); }
+function strike(e,s,m=1){ M.from=e; hit(e,wdmg(s.k)*m,s.k,s.x,s.y); e.alert=true; if(s.k===1) zap(e); if(s.k===2){ const R1=70*(up('w2')>0?1.35:1); rings.push({x:s.x,y:s.y,t:.35,r:R1,c:'#7dff8c'}); puff(s.x,s.y,24,CELLS[2].c,200,{g:0}); noise(.25,.16,900); shake=Math.max(shake,5); for(const q of [...enemies]) if(q!==e&&q.hp>0&&Math.hypot(q.x-s.x,cy(q)-s.y)<R1+q.w) damage(q,wdmg(2)*.6,q.x,cy(q)); } }
 const ram=(e,n)=>{ M.from=e; damage(e,n,e.x,cy(e)); };
 function stepShots(dt,block){
   for(const s of shots){ s.t-=dt;
-    if(s.k===3){ let b=null, bd=300; for(const e of enemies){ const d=Math.hypot(e.x-s.x,cy(e)-s.y); if(e.hp>0&&d<bd&&sees(s.x,s.y,e.x,cy(e))){ bd=d; b=e; } } if(b){ const c=Math.atan2(s.vy,s.vx), q=c+clamp(norm(Math.atan2(cy(b)-s.y,b.x-s.x)-c),-7*dt,7*dt), v=Math.hypot(s.vx,s.vy); s.vx=Math.cos(q)*v; s.vy=Math.sin(q)*v; } }
-    if(s.d>0&&(s.d-=Math.hypot(s.vx,s.vy)*dt)<=0){ s.t=0; mode.bone(s); continue; }
     for(let k=0;k<2&&s.t>0;k++){ s.x+=s.vx*dt/2; s.y+=s.vy*dt/2; if(block(s)){ s.t=0; puff(s.x,s.y,5,CELLS[s.k].c,90,{g:0}); noise(.04,.02,2400); break; }
       for(const e of enemies) if(e.hp>0&&!e.off&&e!==s.last&&Math.hypot(e.x-s.x,cy(e)-s.y)<e.r+5){ if(s.through){ s.through--; s.last=e; } else s.t=0; strike(e,s,mode.mul?.(e)??1); break; }
-      if(s.t>0) for(const o of spores) if(o.t>0&&Math.hypot(o.x-s.x,o.y-s.y)<(s.k===4?20:12)){ o.t=0; if(s.k!==4) s.t=0; puff(o.x,o.y,8,['#ff7a3a','#ffe0a0'],110,{g:0}); break; } } }
+      if(s.t>0) for(const o of spores) if(o.t>0&&Math.hypot(o.x-s.x,o.y-s.y)<12){ o.t=0; if(!(s.k===3&&up('w3')>2)) s.t=0; puff(o.x,o.y,8,['#ff7a3a','#ffe0a0'],110,{g:0}); break; } } }
   shots=shots.filter(s=>s.t>0); enemies=enemies.filter(e=>e.hp>0&&!e.gone); for(const e of enemies) if(!e.r) adopt(e);
 }
 function adopt(e){ e.r=RAD[e.k]||14; e.w=e.r; e.h=e.r*2; const f=M.from; mode.adopt?.(e,f); }
-const slow=e=>e===boss?1:1-.1*(e.ab?.length||0);
-function clocks(e,dt){ e.flash-=dt; if(e.ab?.length){ for(const a of e.ab) a.t-=dt; e.ab=e.ab.filter(a=>a.t>0); } if(e.stun>0) e.stun-=dt; }
+const slow=()=>1;
+function clocks(e,dt){ e.flash-=dt; if(e.stun>0) e.stun-=dt; }
 const orbAt=(x,y,a,v,o={})=>spores.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:6,r:5,...o});
 function stepSpores(dt,block,q){ for(const o of spores){ o.x+=o.vx*dt; o.y+=o.vy*dt; o.t-=dt; if(o.t>0&&block(o)) o.t=0; else if(o.t>0&&Math.hypot(o.x-P.x,o.y-P.y)<o.r+q&&!(P.dashT>0)){ o.t=0; ouch(); } } spores=spores.filter(o=>o.t>0); }
 function stepItems(dt,q=24){ for(const i of items){ const dx=P.x-i.x, dy=P.y-i.y, d=Math.hypot(dx,dy)||1, pull=i.k==='dish'&&(i.extra?900:perk(1)?130:56); if(d<pull){ const v=Math.min(d,(i.extra?430:380)*dt); i.x+=dx/d*v; i.y+=dy/d*v; } if(d<q&&!(i.k==='coffee'&&P.hp>=maxHp())) take(i); } items=items.filter(i=>!i.got); }
@@ -81,7 +79,7 @@ const ship={L:22400,V:150,cps:[5500,11100,16700,22000],
   view(k){ const y=VH>=SH?(SH-VH)/2:clamp(P.y-VH/2,0,SH-VH); cam.y=lerp(cam.y,y,k); },
   adopt(e,f){ e.a=30; e.y0=f?cy(f)+(e.dir||1)*22:cy(e); setY(e,e.y0); e.k='virus'; e.minion=true; },
   actOn(){ tone(900,.4,'sine',.08,220); },
-  hitKalk(s){ for(const k of M.kalk) if(k.hp>0&&Math.abs(k.x-s.x)<24&&Math.abs(k.y-s.y)<24){ k.hp-=(s.k===2?9:1)*CELLS[s.k].dmg; k.f=.08; if(k.hp<=0) this.crack(k); return true; } return false; },
+  hitKalk(s){ for(const k of M.kalk) if(k.hp>0&&Math.abs(k.x-s.x)<24&&Math.abs(k.y-s.y)<24){ k.hp-=(s.k===2?9:1)*wdmg(s.k); k.f=.08; if(k.hp<=0) this.crack(k); return true; } return false; },
   crack(k){ k.hp=0; puff(k.x,k.y,20,['#e8dcb8','#fff8e4','#a08e66'],150); noise(.12,.1,1200); tone(150,.12,'square',.07,60); },
   step(dt,c,dead){
     const act=ability(dt,c.act&&!dead,34), w=dt*(act?.4:1); M.w=w; M.v=lerp(M.v,dead?0:bossState==='fight'?95:this.V,1-Math.exp(-2*dt)); const adv=M.v*w; cam.x+=adv; this.view(1-Math.exp(-5*dt)); const X=cam.x;
@@ -161,7 +159,7 @@ const topM={
     const box=(c,r,cells)=>({...mid(c,r),cells}); this.boxes=[box(30.9,8,[[33,6],[33,7]]),box(36,2.1,[[51,7]])];
     this.cps=[[9,7],[23.5,14],[7.5,24.5],[41.5,14.5],[23.5,28],[48.6,32.5]].map(([c,r])=>mid(c,r)); this.gate=mid(51,33); this.exit=mid(62,17.6);
     this.lasers=[{a:[32,24],b:[32,25],s:0},{a:[34,24],b:[34,25],s:.5},{a:[15,32],b:[15,33],s:.2},{a:[41,28],b:[42,28],s:.4,h:1}];
-    this.labels=[[6.5,2.8,'FORSØGSFLØJEN','lukket om natten'],[24,2.7,'KONTORET','to vagter'],[8,12.7,'LAGERET',''],[24.5,16.4,'SYRELABORATORIET','byg bro med knogleceller'],[42,2.7,'SERVERRUMMET',''],[42,16.7,'VÆKSTKAMMERET',''],[8,26.7,'BOKSEN',''],[31,30.5,'STORE GANG',''],[62,36.4,'KONTROLRUMMET','']];
+    this.labels=[[6.5,2.8,'FORSØGSFLØJEN','lukket om natten'],[24,2.7,'KONTORET','to vagter'],[8,12.7,'LAGERET',''],[24.5,16.4,'SYRELABORATORIET','byg broer over syren'],[42,2.7,'SERVERRUMMET',''],[42,16.7,'VÆKSTKAMMERET',''],[8,26.7,'BOKSEN',''],[31,30.5,'STORE GANG',''],[62,36.4,'KONTROLRUMMET','']];
     const E1=this.foes=[], g=(k,c,r,o={})=>E1.push({k,...mid(c,r),...o}), guard=(...p)=>g('drone',...p[0],{path:p.map(q=>mid(...q))});
     guard([18,3],[25,3],[25,6],[18,6]); guard([30,12],[23,12],[23,8],[30,8]); g('turret',31,2.2,{a0:2.3}); g('blob',9,18); g('blob',11,17); g('blob',3,19); g('virus',7,20); g('virus',10,20); g('split',8,15);
     guard([18,17],[30,17]); guard([30,26],[18,26]); g('virus',24,22); g('virus',25,20); guard([36,3],[41,3],[41,11],[36,11]); guard([48,11],[44,11],[44,3],[48,3]); g('turret',35.2,12,{a0:-.8}); g('turret',49,2.2,{a0:2.4}); g('turret',42,12.7,{a0:-1.57});
@@ -175,16 +173,17 @@ const topM={
   sees(x,y,a,b){ const n=Math.ceil(Math.hypot(a-x,b-y)/12); for(let i=1;i<n;i++) if(solidAt(lerp(x,a,i/n),lerp(y,b,i/n))) return false; return true; },
   free(x,y,q,wet){ for(const [a,b] of [[-q,-q],[q,-q],[-q,q],[q,q]]){ const v=cAt(x+a,y+b); if(hard(v)||wet&&v===2) return false; } return true; },
   slide(e,dx,dy,q,wet){ const y=e===P?e.y:cy(e); let Y=y, m=0; if(this.free(e.x+dx,y,q,wet)){ e.x+=dx; m=1; } if(this.free(e.x,y+dy,q,wet)){ Y=y+dy; m|=2; } if(e===P) e.y=Y; else setY(e,Y); return m; },
-  bone(s){ while(M.bones.length>(up('s2')>1?3:1)) M.bones.shift(); M.bones.push({x:s.x,y:s.y,a:Math.atan2(s.vy,s.vx),t:up('s2')?12:7}); puff(s.x,s.y,16,['#f0e2b8','#fff'],110,{g:0}); tone(260,.12,'triangle',.12,520); },
+  bone(s){ while(M.bones.length>(up('bro')>1?3:1)) M.bones.shift(); M.bones.push({x:s.x,y:s.y,a:Math.atan2(s.vy,s.vx),t:up('bro')?12:7}); puff(s.x,s.y,16,['#f0e2b8','#fff'],110,{g:0}); tone(260,.12,'triangle',.12,520); },
   onBone(x,y){ return M.bones.some(b=>{ const c=Math.cos(b.a), s=Math.sin(b.a), u=(x-b.x)*c+(y-b.y)*s, v=(y-b.y)*c-(x-b.x)*s; return Math.abs(u)<56&&Math.abs(v)<22; }); },
   actOn(){ tone(700,.35,'sine',.08,1400); },
   mul(e){ return e!==boss&&!e.alert&&!(M.alarm>0)?(popup(e.x,cy(e)-e.r-14,'Snigangreb!','#ffc33a'),3):1; },
   adopt(e,f){ this.home(e,e.x,f?cy(f):cy(e)); setY(e,e.hy); e.minion=true; e.alert=true; },
   open(cells,v=0){ for(const [c,r] of cells){ G[r*GW+c]=v; const p=mid(c,r); puff(p.x,p.y,20,['#ffc33a','#8fe8ff','#fff'],150,{g:0}); } tone(440,.15,'square',.08,880); shake=4; M.fT=0; },
-  block(s){ const c=Math.floor(s.x/Z), r=Math.floor(s.y/Z), v=cell(c,r); for(const [i,b] of this.boxes.entries()) if(!M.lit[i]&&s.k!==undefined&&Math.hypot(b.x-s.x,b.y-s.y)<20){ if(s.k===1){ M.lit[i]=true; this.open(b.cells); popup(b.x,b.y-24,'Strømmen er til: døren er åben','#8fe8ff'); } else if(!(M.note>time)){ M.note=time+1.2; popup(b.x,b.y-24,'Skyd med nerveceller for at give strøm',CELLS[1].c[1]); } return true; }
+  puls(q){ for(const [i,b] of this.boxes.entries()) if(!M.lit[i]&&Math.hypot(b.x-P.x,b.y-P.y)<q){ M.lit[i]=true; this.open(b.cells); popup(b.x,b.y-24,'Strømmen er til: døren er åben','#8fe8ff'); } },
+  block(s){ const c=Math.floor(s.x/Z), r=Math.floor(s.y/Z), v=cell(c,r); for(const [i,b] of this.boxes.entries()) if(!M.lit[i]&&s.k!==undefined&&Math.hypot(b.x-s.x,b.y-s.y)<20){ if(s.k===1){ M.lit[i]=true; this.open(b.cells); popup(b.x,b.y-24,'Strømmen er til: døren er åben','#8fe8ff'); } else if(!(M.note>time)){ M.note=time+1.2; popup(b.x,b.y-24,'Giv strøm med en nervepuls eller Elektroden',CELLS[1].c[1]); } return true; }
     if(!hard(v)) return false; if(s.k===undefined) return true; const i=r*GW+c, p=mid(c,r);
-    if(v===5){ const n=(M.crate.get(i)??3)-CELLS[s.k].dmg; M.crate.set(i,n); if(n<=0){ G[i]=0; M.fT=0; puff(p.x,p.y,20,['#c98a3a','#8a5a20','#ffd08a'],150,{g:0}); noise(.12,.1,900); items.push({k:Math.random()<.12?'coffee':'dish',x:p.x,y:p.y,got:false,extra:true}); } }
-    if(v===6){ if(s.k===2){ G[i]=0; puff(p.x,p.y,26,['#e8dcb8','#fff8e4'],160,{g:0}); noise(.2,.12,900); popup(p.x,p.y-24,'Hemmeligt rum!','#ffc33a'); } else if(!(M.note>time)){ M.note=time+1.2; popup(p.x-30,p.y-24,'Kun knogle kan knuse kalken',CELLS[2].c[1]); } } return true; },
+    if(v===5){ const n=(M.crate.get(i)??3)-wdmg(s.k); M.crate.set(i,n); if(n<=0){ G[i]=0; M.fT=0; puff(p.x,p.y,20,['#c98a3a','#8a5a20','#ffd08a'],150,{g:0}); noise(.12,.1,900); items.push({k:Math.random()<.12?'coffee':'dish',x:p.x,y:p.y,got:false,extra:true}); } }
+    if(v===6){ if(s.k===2){ G[i]=0; puff(p.x,p.y,26,['#e8dcb8','#fff8e4'],160,{g:0}); noise(.2,.12,900); popup(p.x,p.y-24,'Hemmeligt rum!','#ffc33a'); } else if(!(M.note>time)){ M.note=time+1.2; popup(p.x-30,p.y-24,'Kun kolber kan sprænge kalken',CELLS[2].c[1]); } } return true; },
   laser(l){ const k=((time*.4+l.s)%1+1)%1; return k<.5?2:k>.85?1:0; },
   step(dt,c,dead){
     const cloak=ability(dt,c.act&&!dead,26,20); M.cloak=cloak;
@@ -230,7 +229,7 @@ const topM={
     for(const [c,r,a,b] of this.labels){ const p={x:c*Z+22,y:r*Z}; if(!vis(p.x,p.y,160)) continue; ctx.globalAlpha=.75; text(a,p.x,p.y,13,'#c8d6ff','center',700); if(b) text(b,p.x,p.y+14,10,'#9fb0d8','center'); ctx.globalAlpha=1; }
     this.cps.forEach((q,i)=>{ if(!vis(q.x,q.y)) return; const on=M.did?.has(i); rr(ctx,'#0d1228',q.x-17,q.y-17,34,34,7); circle(on?'#7dffb0':'#ff6f7f',q.x,q.y,12,2.6); disc(on?'#7dffb0':'#ff6f7f',q.x,q.y,5+Math.sin(time*4)); light(q.x,q.y,60,on?'#5fffa0':'#ff4f5f',.9,.2); });
     { const e=this.exit, on=bossState==='dead'; rr(ctx,on?'#1f7a4a':'#3a2030',e.x-22,e.y-22,44,44,6); circle(on?'#7dffb0':'#8a4a5a',e.x,e.y,14+(on?Math.sin(time*5)*2:0),3); light(e.x,e.y,on?130:50,on?'#5fffa0':'#ff5f6f',1,on?.4:.1); }
-    if(playing&&sel===2&&!P.dry[2]&&respawnT<=0){ const l=aided()?70:clamp(Math.hypot(mouse.x+cam.x-P.x,mouse.y+cam.y-P.y),40,70); ctx.save(); ctx.globalAlpha=.32+.1*Math.sin(time*6); ctx.translate(P.x+Math.cos(M.a)*l,P.y+Math.sin(M.a)*l); ctx.rotate(M.a); for(const u of [-50,50]) for(const v of [-11,11]) dot(ctx,'#f0e2b8',u,v,11); rr(ctx,'#f0e2b8',-50,-15,100,30,6); ctx.restore(); }
+    if(playing&&input.bro&&respawnT<=0){ const l=66; ctx.save(); ctx.globalAlpha=.32+.1*Math.sin(time*6); ctx.translate(P.x+Math.cos(M.a)*l,P.y+Math.sin(M.a)*l); ctx.rotate(M.a); for(const u of [-50,50]) for(const v of [-11,11]) dot(ctx,'#f0e2b8',u,v,11); rr(ctx,'#f0e2b8',-50,-15,100,30,6); ctx.restore(); }
     for(const b of M.bones){ if(b.t<1.5&&time*10%2<1) continue; ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.a); for(const [o,k] of [['#6e5c3a',0],['#f0e2b8',2]]){ for(const u of [-50,50]) for(const v of [-11,11]) dot(ctx,o,u,v,13-k); rr(ctx,o,-52+k,-17+k,104-k*2,34-k*2,7); } rr(ctx,'#ffffff',-42,-12,84,4,2); rr(ctx,'#c4b080',-42,9,84,3,1.5); ctx.restore(); }
     for(const l of this.lasers){ const a=mid(...l.a), b=mid(...l.b), on=this.laser(l), p=l.h?[a.x-22,a.y,b.x+22,a.y]:[a.x,a.y-22,a.x,b.y+22]; if(!vis(a.x,a.y,120)) continue; const w=(t,c)=>l.h?R(ctx,c,p[0],p[1]-t/2,p[2]-p[0],t):R(ctx,c,p[0]-t/2,p[1],t,p[3]-p[1]); if(on===2){ w(7,'#ff2f5a'); w(2.4,'#ffe0e8'); light((p[0]+p[2])/2,(p[1]+p[3])/2,80,'#ff3f6a',1,.4); } else if(on===1&&time*20%2<1) w(1.4,'#ff8a9a'); }
     for(const i of items) if(vis(i.x,i.y)){ disc('#000',i.x+2,i.y+10,9,.28); if(i.k==='tube'){ at0(art.tube,i.x,i.y+Math.sin(time*3+i.x)*2,.3,1.25); light(i.x,i.y,90,'#5fffe0',1,.35); } else drawItem(i,Math.sin(time*3+i.x*.05)*2); }
@@ -306,12 +305,12 @@ const tube={L:66000,
     if(aided()){ const f=finger('aim'), [sx,sy]=pad.on?pad.r:f&&c.drag!==null?[(f.x-f.x0)/38,(f.y-f.y0)/38]:[0,0], q=this.pro(M.u,M.v,700), n=Math.max(1,Math.hypot(sx,sy)); mx=q[0]+sx/n*VH*.45; my=q[1]+sy/n*VH*.45; mouse.x=mx; mouse.y=my; mouse.on=true; }
     for(const e of enemies){ if(e.z<70||e.z>1500||e.hp<=0) continue; const q=Math.max(0,Math.hypot(e.x-mx,cy(e)-my)-e.r*.7); if(q<bd){ bd=q; t=e; } } M.lock=t; M.aim=[mx,my];
     P.cool-=1/120; if(!c.fire||P.cool>0||!spend()) return; const k=sel, w=CELLS[k]; let u1,v1,z; if(t){ u1=t.u; v1=t.v; z=t.z; } else { z=700; const q=this.pro(0,0,z), r=VH*.6*q[2]; u1=(mx-q[0])/r; v1=(my-q[1])/r; const l=Math.hypot(u1,v1); if(l>.95){ u1*=.95/l; v1*=.95/l; } }
-    for(const s of P.multi?[-1,0,1]:k===3&&up('s3')?[-.7,.7]:[0]) shots.push({k,D:M.D+20,d0:M.D+20,dz:z,u0:M.u,v0:M.v,u1:u1+s*.2,v1,t:1.5,through:k===0?up('s0'):0,e:k===3?t:null,x:px,y:py,vx:Math.cos(Math.atan2(my-py,mx-px)),vy:Math.sin(Math.atan2(my-py,mx-px)),d:0}); shotSound(k); },
-  stepShots(dt){ for(const s of shots){ const a=s.D; s.t-=dt; s.D+=(s.k===3?1150:1500)*dt+M.sp*dt; s.d0+=M.sp*dt*0; const f=(s.D-s.d0)/s.dz; let u=lerp(s.u0,s.u1,f), v=lerp(s.v0,s.v1,f);
-      if(s.k===3){ if(!s.e||s.e.hp<=0) s.e=enemies.filter(e=>e.hp>0&&e.d>s.D&&e.d<s.D+900).sort((x,y)=>x.d-y.d)[0]||null; if(s.e){ const g=Math.min(1,dt*9); s.u=lerp(s.u??u,s.e.u,g); s.v=lerp(s.v??v,s.e.v,g); u=s.u; v=s.v; } else { u=s.u??u; v=s.v??v; } } s.u=u; s.v=v; const z=s.D-M.D, q=this.pro(u,v,Math.max(0,z)); s.x=q[0]; s.y=q[1]; s.k9=q[2]; if(z>FAR||Math.hypot(u,v)>1.05){ s.t=0; continue; }
+    for(const s of fan(k)) shots.push({k,D:M.D+20,d0:M.D+20,dz:z,u0:M.u,v0:M.v,u1:u1+s*.9,v1:v1+(k===3?rnd(-.16,.16):0),t:1.5,through:pierce(k),e:null,x:px,y:py,vx:Math.cos(Math.atan2(my-py,mx-px)),vy:Math.sin(Math.atan2(my-py,mx-px)),d:0}); shotSound(k); },
+  stepShots(dt){ for(const s of shots){ const a=s.D; s.t-=dt; s.D+=1500*dt+M.sp*dt; s.d0+=M.sp*dt*0; const f=(s.D-s.d0)/s.dz; let u=lerp(s.u0,s.u1,f), v=lerp(s.v0,s.v1,f);
+      if(s.k===3&&f>.75){ s.t=0; }
       for(const e of enemies) if(e.hp>0&&e!==s.last&&e.d>a-40&&e.d<s.D+50&&Math.hypot(e.u-u,e.v-v)<e.R/(VH*.6)*.8+.07){ if(s.through){ s.through--; s.last=e; } else s.t=0; strike(e,s); break; }
-      if(s.t>0) for(const o of spores) if(Math.abs(o.d-s.D)<90&&Math.hypot(o.u-u,o.v-v)<(s.k===4?.24:.13)){ o.t=0; if(s.k!==4) s.t=0; puff(o.x,o.y,8,['#ff7a3a','#ffe0a0'],80,{g:0}); break; }
-      if(s.t>0) for(let i=M.obs.length-1;i>=0;i--){ const o=M.obs[i]; if(o.d>s.D) break; if(o.k==='plak'&&!o.gone&&o.d>=a&&this.inPlak(o,u,v)){ s.t=0; o.hp=(o.hp??6)-(s.k===2?9:.5)*CELLS[s.k].dmg; puff(s.x,s.y,6,['#ffd86a','#fff0b0'],50+90*s.k9,{g:0}); if(o.hp<=0) this.smash(o); else if(!taught.has('plak')){ taught.add('plak'); popup(P.x,P.y-70,'Knogleceller knuser forkalkningen',CELLS[2].c[1]); } break; } } } shots=shots.filter(s=>s.t>0); },
+      if(s.t>0) for(const o of spores) if(Math.abs(o.d-s.D)<90&&Math.hypot(o.u-u,o.v-v)<.13){ o.t=0; s.t=0; puff(o.x,o.y,8,['#ff7a3a','#ffe0a0'],80,{g:0}); break; }
+      if(s.t>0) for(let i=M.obs.length-1;i>=0;i--){ const o=M.obs[i]; if(o.d>s.D) break; if(o.k==='plak'&&!o.gone&&o.d>=a&&this.inPlak(o,u,v)){ s.t=0; o.hp=(o.hp??6)-(s.k===2?9:.5)*wdmg(s.k); puff(s.x,s.y,6,['#ffd86a','#fff0b0'],50+90*s.k9,{g:0}); if(o.hp<=0) this.smash(o); else if(!taught.has('plak')){ taught.add('plak'); popup(P.x,P.y-70,'Kolber sprænger forkalkningen',CELLS[2].c[1]); } break; } } } shots=shots.filter(s=>s.t>0); },
   spit(e,u1=M.u,v1=M.v,v=300){ const z=Math.max(60,e.d-M.D); spores.push({d:e.d-20,z0:z,vd:M.sp-v,u0:e.u,v0:e.v,u1,v1,u:e.u,v:e.v,t:8,r:5,x:e.x,y:cy(e),k9:.3}); },
   think(e,d,dt){ const z=e.d-M.D, to=(u,v,s)=>{ const x=u-e.u, y=v-e.v, l=Math.hypot(x,y); if(l>.01){ const q=Math.min(l,s*d); e.u+=x/l*q; e.v+=y/l*q; } };
     if(e.k==='virus'){ e.u=e.u0+Math.sin(e.t*2.4)*.13; e.v=e.v0+Math.cos(e.t*1.9)*.1; }
@@ -365,7 +364,10 @@ const shineAt=(x,y,r,c,a)=>{ ctx.globalAlpha=a; ctx.drawImage(glow(c),x-r,y-r,r*
   front(){ bar(M.p||0,this.cps.map(x=>x/this.L)); } };
 /* ---------- ramme ---------- */
 const modes={ship,top:topM,tube};
-return {art,
+// evnerne: knoglebroen findes kun oppefra, nervepulsen virker alle steder
+function bro(ask){ if(!mode?.bone) return false; if(ask) return true; const a=M.a||0; mode.bone({x:P.x+Math.cos(a)*66,y:P.y+Math.sin(a)*66,vx:Math.cos(a),vy:Math.sin(a)}); return true; }
+function puls(q){ for(const o of spores) if(o.t>0&&Math.hypot(o.x-P.x,o.y-P.y)<q) o.t=0; mode.puls?.(q); }
+return {bro,puls,art,
   build(k){ mode=modes[k]; mode.build(); },
   init(){ mode=modes[L.sp]; M={t:0,out:0}; items=itemSpawns.map(i=>({...i,got:false})); mode.init(); },
   respawn(){ P=newP(P.x,P.y); P.inv=2; shots=[]; spores=[]; items=items.filter(i=>!i.extra); if(bossState!=='dead'){ bossState='wait'; boss=null; } if(L.sp!=='top') enemies=[]; mode.respawn(); },

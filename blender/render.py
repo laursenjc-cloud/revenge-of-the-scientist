@@ -15,6 +15,7 @@ for i in range(4): a = i/4*2*pi; F[f'duck{i}'] = dict(t1=1.15, b1=2.25, t2=.1, b
 F['hurt0'] = dict(t1=.8, b1=.4, t2=.2, b2=.9, lean=-.4, arm=1.9, elbow=.5, sway=-3, tail=[-3, 8], mouth=1.3, blink=.55, yaw=.75, hyaw=-.12)
 F['land0'] = dict(t1=.8, b1=1.4, t2=.15, b2=1.15, lean=.28, arm=.9, elbow=.6, sway=2, tail=[2, 9], yaw=.6, hyaw=-.12)
 for i, y in enumerate((1., 1.4)): F[f'turn{i}'] = dict(S0, yaw=y, hyaw=-.3, tail=[1, 1])
+for i in range(4): a = i/4*2*pi; F[f'climb{i}'] = dict(t1=.75+.55*sin(a), b1=1.15+.55*sin(a), t2=.75-.55*sin(a), b2=1.15-.55*sin(a), lean=.02, arm=2.2+.45*sin(a), elbow=.8, sway=sin(a), tail=[.8*sin(a), 0], wave=a, nod=-.2, yaw=-1.15, hyaw=-.1)
 if sys.argv[2] != 'pak':
     from fox import *
     names = sorted(F)+['gun0', 'gun1']
@@ -35,6 +36,6 @@ else:
         pos[n] = (x, y); x += im.width; h = max(h, im.height)
     at = Image.new('RGBA', (W, y+h))
     for n, im, ax, ay in ims: at.paste(im, pos[n]); s = json.load(open(f'{OUT}/{n}.json')); meta[n] = [*pos[n], *im.size, round(ax, 2), round(ay, 2), round(s[0], 2), round(s[1], 2)]
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); at.save(f'{root}/hero.webp', quality=92, method=6)
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'game'); at.save(f'{root}/hero.webp', quality=92, method=6)
     open(f'{root}/hero.js', 'w').write('// Lavet af blender/render.py: x, y, bredde, hoejde i hero.webp, fodpunkt (ax, ay) og skulder (sx, sy) i spillets enheder\nwindow.HERO='+json.dumps(dict(px=PX, f=meta)).replace('], ', '],\n')+';\n'); print(at.size, os.path.getsize(f'{root}/hero.webp')//1024, 'kB')
     import base64; open(f'{root}/hero.js', 'a').write("HERO.src='data:image/webp;base64,"+base64.b64encode(open(f'{root}/hero.webp','rb').read()).decode()+"';\n")   # billedet ligger i filen, så WebGL altid må bruge det
