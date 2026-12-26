@@ -1,5 +1,5 @@
 {
- "udgave": 19,
+ "udgave": 20,
  "shell": 1,
  "files": {
   "baner.js": "93b105e262e724e756e1e606a05d2504b34d58ca67cb69b7de42e5ea0a2fec0f",
@@ -9,7 +9,7 @@
   "hero2.js": "6e9de7295317fe6c59c8d4d2fce7ad1821f04148a19abf47db41be912559d48d",
   "hero3.js": "2a7bd1277759f4adf0978feb3d4145f089db3de57b70d89723d658d7ec3a5d88",
   "hjernen.js": "2480390dfcee83889638ceb2e392264900c5e204fdf5415ceff2c2e5d43dae3d",
-  "index.html": "8c6df1eb6cd98c58056342fe1c996ee2dedf77995dfe1cb7a543c0b79e3377cd",
+  "index.html": "47e8876817162f66070f495beb6851bbf6d3caa22dc7383ddf350ae942b4b442",
   "koncepter.js": "7ae429fa9b12f97562db2b128161e511f2e81d1f532badf95cff97c51315a5e5",
   "laboratoriet.js": "cc4ed8e15a55693f5d50af349ec58d45d7ec648409f7eb260a7a5c02389f65ee",
   "menu-fox.webp": "aecb44958672c237ad07dee62a42518c3f6ce331717f16744c2e0ca544822883",

@@ -689,7 +689,8 @@ const ORDER=[0,4,1,5,6,2,8,7,3], ord=n=>ORDER.indexOf(n);
 // Hovedbanerne er dem, der ses fra siden. Resten er korte afbræk med deres egen spilletype
 const MAIN=[0,1,2,3], titleOf=i=>MAIN.includes(i)?'Hovedbane '+(MAIN.indexOf(i)+1):'Afbræk';
 // Banerne låses op i rækkefølge. En klaret bane kan altid spilles igen. toGo er den første, der mangler
-const toGo=()=>ORDER.find(i=>!(done[i]>0)), mayPlay=i=>finished||done[i]>0||i===(toGo()??ORDER[0]), nextLv=()=>finished?ORDER[(ord(lv)+1)%ORDER.length]:toGo()??ORDER[0];
+const FRIT=true;                      // alle baner er åbne, mens spillet testes. Sæt til false for at låse dem op i rækkefølge
+const toGo=()=>ORDER.find(i=>!(done[i]>0)), mayPlay=i=>FRIT||finished||done[i]>0||i===(toGo()??ORDER[0]), nextLv=()=>finished||FRIT&&won?ORDER[(ord(lv)+1)%ORDER.length]:toGo()??ORDER[0];
 // Sværhedsgrad: hjerter, fjendernes liv, fart og skudtakt, bossens tempo og hvor meget skåle er værd
 const MODES=[{k:'let',n:'Let',h:2,hp:.7,spd:.88,rate:.75,boss:.85,dish:1,d:'to hjerter mere, og fjenderne er svagere og langsommere'},
   {k:'normal',n:'Normal',h:0,hp:1,spd:1,rate:1,boss:1,dish:1,d:'spillet, som du kender det'},
@@ -1736,10 +1737,10 @@ let finished=false; try{ finished=localStorage.getItem('foxenfield-faerdig')==='
 function showLevels(){
   $('levels').replaceChildren(...ORDER.map(i=>{ const q=LEVELS[i], b=document.createElement('button'), put=(t,x)=>{ const e=document.createElement(t); e.textContent=x; b.append(e); return e; }, free=mayPlay(i), f=FOES.find(v=>v[2]===q.name);
     try{ b.append(picture(foePic(f[0]))); }catch{ b.append(canvas(96,96)); } put('b',titleOf(i)); put('span',q.name); if(MAIN.includes(i)) b.classList.add('main');
-    if(free){ const {p,rows}=progress(i), bar=put('i',''), m=put('small',''), e=document.createElement('em'); bar.className='bar'; bar.style.setProperty('--p',p+'%'); e.textContent=p+' %'; m.append(e,`  Guld ${rows[0][1]}/${rows[0][2]}  Hemmeligt ${rows[1][1]}/${rows[1][2]}`); if(!(done[i]>0)){ const k=put('i',running(i)?'I gang':'Næste bane'); k.className='ny'; } else if(nm[i]){ const k=put('i','Klaret på Mareridt'); k.className='nm'; } } else put('i','Låst').className='nej';
+    if(free){ const {p,rows}=progress(i), bar=put('i',''), m=put('small',''), e=document.createElement('em'); bar.className='bar'; bar.style.setProperty('--p',p+'%'); e.textContent=p+' %'; m.append(e,`  Guld ${rows[0][1]}/${rows[0][2]}  Hemmeligt ${rows[1][1]}/${rows[1][2]}`); if(!(done[i]>0)){ const k=put('i',running(i)?'I gang':i===toGo()?'Næste bane':'Ikke klaret'); k.className='ny'; } else if(nm[i]){ const k=put('i','Klaret på Mareridt'); k.className='nm'; } } else put('i','Låst').className='nej';
     if(i===lv) b.setAttribute('aria-current','true'); b.disabled=!free; b.classList.toggle('last',!free);
     b.onclick=()=>{ pick=i; kind('brief',q.name,`${titleOf(i)}. ${q.intro}`+(started&&!won&&L.sp&&i!==lv?`\n\nDu er midt i ${L.name}. Afbræk gemmes ikke undervejs, så den starter forfra næste gang.`:''),running(i)?'Fortsæt':done[i]>0?'Spil igen':'Start'); }; return b; }));
-  const sum=Math.floor(ORDER.reduce((a,i)=>a+progress(i).p,0)/ORDER.length); $('lnote').textContent=`Hele spillet: ${sum} %. Vælg en bane for at spille den igen og se, hvad du mangler.`+(finished?'':' De låste åbner én ad gangen.');
+  const sum=Math.floor(ORDER.reduce((a,i)=>a+progress(i).p,0)/ORDER.length); $('lnote').textContent=`Hele spillet: ${sum} %. Vælg en bane for at spille den igen og se, hvad du mangler.`+(finished||FRIT?'':' De låste åbner én ad gangen.');
 }
 /* laboratoriet som menu */
 let labTab='krop';
@@ -1909,7 +1910,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=19;                      // sættes af windows/udgiv.mjs
+const UDGAVE=20;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
