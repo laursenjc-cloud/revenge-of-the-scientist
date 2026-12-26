@@ -21,14 +21,14 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Spillet gemmer midt i en hovedbane ved hvert gemmepunkt (`saveRun`, `openRun`). Biokuplen og Rumstationen er endnu ikke bygget om; de har kun fået færre monstre (`map` i `LEVELS`).
 - Hop-tasten: tryk er hop, nyt tryk i luften er dobbelthop (når det er låst op), hold inde er flyvning.
 - Ingen autosigte: skud går lige ud eller derhen, spilleren sigter. Det gælder alle våben.
-- Blodbanens væg tegnes af en shader (`Vein` i index.html). Kurven dér skal svare til `tube.cv` og `tube.pro` i baner.js. `tube.wall` er reserven uden grafikkort.
-- Sigtekornet har fast afstand på controller og touch (`AIML`). Kun i Blodbanen flyttes det frit.
+- Blodbanen (`surf` i baner.js) ses fra siden. `srf(x)` er blodets overflade, `cl(x)` årens midte, `wall(x,top)` væggen. Forhindringer med `up` hænger fra loftet (dyk), ellers står de på bunden (spring). `mode.hop` gør, at hop-knappen ikke også er TURBO.
+- Sigtekornet har fast afstand på controller og touch (`AIML`).
 - Knoglebroen lægges i sigteretningen, aldrig længere væk end et hop (`boneSpot`).
 - Sværhedsgrader ligger i `MODES`. De gælder fra banens start.
 - Mus og tastatur, controller og touch skal alle virke. Taster (`binds`) og controllerknapper (`padBinds`) kan ændres hver for sig.
 - Historien: Dr. Neidermann (Reviewer 2) afviser Dr. Foxenfields artikel. Hun bygger en skrumpemaskine, og et uheld får kulturerne i Laboratoriet til at vokse. Bagefter lander hun i hans kaffe og nedkæmper hans onde organer ét for ét, til sidst parasitten i hjernen. Slutning: artiklen bliver godkendt. Rumstationen og Nattevagten er endnu ikke bygget om til organer.
 - Næste opdatering: al tekst på engelsk med mulighed for at skifte til dansk. Læg ikke tekst ind i billederne.
-- Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper. `FOER` siger, hvilken side der vises før hvilken bane. Side 4-9 er turen gennem kroppen: 4 før Tarmen, 5 før Blodbanen, 6 Leveren, 7 Hjertet, 8 efter Hjertet, 9 før lungerne (Biokuplen). Leveren og Hjertet har ingen baner endnu, så side 6-8 ses kun under Historie i menuen, indtil banerne er bygget og sat ind i `FOER`. Brugeren tænker over, hvad der sker efter lungerne.
+- Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper. `FOER` siger, hvilken side der vises før hvilken bane. Side 4-9 er turen gennem kroppen: 4 før Tarmen, 5 før Blodbanen, 6 Leveren, 7 Hjertet, 8 efter Hjertet, 9 før lungerne (Biokuplen). Hjertet har ingen bane endnu, så side 7-9 vises samlet før Biokuplen, indtil Hjertet er bygget. Brugeren tænker over, hvad der sker efter lungerne.
 - `FRIT=true` i index.html holder alle baner åbne, mens brugeren tester. Sæt den til false, før spillet er færdigt. Uden den låses banerne op i rækkefølge (`toGo`, `mayPlay`), og en klaret bane kan altid spilles igen. Hver hovedbane har sit eget gemte punkt (`saves`, `enter`).
 - Hvad der er fundet, ligger i `rec`, `lab.gold` og `lab.parts`. `progress(i)` giver procent og tal til menuen. `TOT` er antallet i hver bane og skal svare til `tally()`, når en bane ændres.
 - Der må ikke være synlige rullebjælker. Menuen skal kunne være på 1280 x 720.

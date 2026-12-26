@@ -1,15 +1,15 @@
 {
- "udgave": 25,
+ "udgave": 26,
  "shell": 1,
  "files": {
-  "baner.js": "75945cfee83e294ae5d0d79e7f59b4d962b9fbefd75fc06f91b063a94c610b40",
+  "baner.js": "b4b65d6a71cd54ea4da4195fc6d0e8b0b6f3e4ce331cb9de03c4a0682aa36795",
   "font-licens.txt": "8ed5cd9e189e30dfdb0df2d5c2771556b50e9d502d899221328c3245caf8423c",
   "hero.js": "94641119ba4ffd80ca6af4422ae5b4b2e1e46cad934bcaadfbffe056e9381af8",
   "hero.webp": "775ab307fdf7f2def90a7308a66d8711ee86391ed2779d1f9cba3514e8b4686e",
   "hero2.js": "6e9de7295317fe6c59c8d4d2fce7ad1821f04148a19abf47db41be912559d48d",
   "hero3.js": "2a7bd1277759f4adf0978feb3d4145f089db3de57b70d89723d658d7ec3a5d88",
   "hjernen.js": "2480390dfcee83889638ceb2e392264900c5e204fdf5415ceff2c2e5d43dae3d",
-  "index.html": "b4be6fec6232c6b6a97e0557faeb21414521da9702292e987465f3f0ba459f37",
+  "index.html": "ecf7d90265820343823b061c75a6ba2fce29299e0a16b1c83a151ee1d708b42e",
   "koncepter.js": "7ae429fa9b12f97562db2b128161e511f2e81d1f532badf95cff97c51315a5e5",
   "laboratoriet.js": "8e9674d1563d7d136bc8f8ff94eaf5acf9502c94cda12097e5a317fdf2fd2ac3",
   "leveren.js": "c7666b63a18143155a2b3b507d5f08401c17c496eabbfc59a2de9ec1a38e7d30",
