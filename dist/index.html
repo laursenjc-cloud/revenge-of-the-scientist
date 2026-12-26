@@ -1910,7 +1910,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=20;                      // sættes af windows/udgiv.mjs
+const UDGAVE=21;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
