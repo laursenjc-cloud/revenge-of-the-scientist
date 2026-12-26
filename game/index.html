@@ -664,7 +664,7 @@ function level4(){
 const Z=(x0,x1,amb,a,b,c,glow,top,mid,low,o={})=>({x0,x1,amb,a,b,c,glow,top,mid,low,...o});
 // d: sværhedsgrad. hp = fjendernes liv, spd = fart, rate = hvor tit de angriber
 const LEVELS=[
-  {name:'Laboratoriet',cols:200,rows:100,bx:-50,by:2,zones:[],build:()=>LAB.build(),d:{hp:1,spd:1,rate:1},boss:{k:'boss',name:'MODERKOLONIEN',out:'MODERKOLONIEN ER UDRYDDET',row:11},intro:'Skrumpemaskinen slog strømmen fra, og strålen fik dine kulturer til at vokse. Kæmp dig op til Kuplen, og få maskinen i gang igen.'},
+  {name:'Laboratoriet',cols:200,rows:100,bx:-50,by:2,zones:[],build:()=>LAB.build(),d:{hp:1,spd:1,rate:1},boss:{k:'boss',name:'MODERKOLONIEN',out:'MODERKOLONIEN ER UDRYDDET',row:11},intro:'Skrumpemaskinen står øverst i huset, men strømmen er gået, og dine kulturer er groet fast om den. Skaf strøm, kæmp dig op til den, og tænd den igen.'},
   {name:'Tarmen',v:2,cols:200,rows:118,bx:-27,by:33,zones:[],build:()=>GUT.build(),d:{hp:1.4,spd:1.1,rate:1.15},boss:{k:'dron',name:'DRONNINGEORMEN',out:'DRONNINGEORMEN ER UDRYDDET',row:51},intro:'Dr. Neidermann slugte dig med morgenkaffen. Følg maden hele vejen: gennem mavesækken, tyndtarmen og blindtarmen, og find dronningen i tyktarmen.'},
   {name:'Biokuplen',cols:270,bx:62,build:level3,map:{virus:'split',drone:'puf',phage:'puf',turret:0},d:{hp:1.9,spd:1.25,rate:1.4},boss:{k:'beast',name:'URDYRET',out:'URDYRET ER BESEJRET',row:9},intro:'Der er vokset en hel jungle i Neidermanns lunger, og planterne er begyndt at bide fra sig.',zones:[
     Z(0,60,[128,146,104],'#0c2214','#15361e','#23542c','#b8ff7a','#b0a468','#665a34','#33301c',{bg:'jungle',bio:1}),
@@ -1172,7 +1172,7 @@ function bossDead(){
   bossState='dead'; const b=boss; enemies=enemies.filter(e=>!e.minion&&e!==b); boss=null; spores=[];
   for(let i=0;i<6;i++) puff(b.x+rnd(-45,45),b.y-rnd(10,90),28,[...C.mag,...C.green,...C.med],280,{s:6,life:2});
   freeze=.25; shake=16; flash=.5; noise(.5,.25,2500); tone(120,1,'sawtooth',.16,25); stat.kill++;
-  fill(198+BX,13+BY,198+BX,17+BY,0); fill(172+BX,13+BY,172+BX,17+BY,0); popup(b.x,b.y-110,L.boss.out,'#ffc33a');
+  if(lv) fill(198+BX,13+BY,198+BX,17+BY,0); fill(172+BX,13+BY,172+BX,17+BY,0); popup(b.x,b.y-110,L.boss.out,'#ffc33a');
   for(let i=0;i<10;i++) items.push({k:'dish',x:b.x-110+i*24,y:(16.6+BY)*T-Math.sin(i/9*3.14)*50,got:false,extra:true});
 }
 function updBoss(e,dt){
@@ -1362,7 +1362,7 @@ function update(dt){
     for(const l of lasers) if(laserOn(l)===2&&Math.abs(P.x-l.x)<W0+3&&P.y>l.y0&&P.y-P.h<l.y1) hurt(P.x<l.x?-1:1);
     for(const a of arenas) if(a.st==='wait'&&P.x>(a.x0+2.5)*T&&P.x<(a.x1-1)*T&&P.y>(a.r0-1)*T&&P.y<(a.r1+2)*T){ a.st='on'; a.wave=-1; for(const c of [a.x0,a.x1]) fill(c,a.r0,c,a.r1,6); popup(P.x,P.y-70,'KARANTÆNE!','#ff8a98'); tone(500,.5,'square',.08,250); shake=5; }
     const inB=Math.abs(P.y-(14+BY)*T)<8*T; if(bossState==='wait'&&inB&&P.x>(175.5+BX)*T&&P.x<(197+BX)*T) startBoss();
-    if(bossState==='dead'&&inB&&P.x>(202+BX)*T&&P.x<(204+BX)*T&&P.ground&&!won) win();
+    if(lv&&bossState==='dead'&&inB&&P.x>(202+BX)*T&&P.x<(204+BX)*T&&P.ground&&!won) win();
   }
   padAnim-=dt;
   for(const a of arenas) if(a.st==='on'&&!enemies.some(e=>e.arena===a&&e.hp>0)){
@@ -1586,12 +1586,13 @@ function render(){
   // Dr. Foxenfield
   if(respawnT<=0&&!(P.inv>0&&P.hurtT<=0&&time*16%2<1)){
     const f=heroFrame(), gp=gunPose();
+    const lille=L.areas?LAB.size():1; if(lille<1){ ctx.save(); ctx.translate(P.x,P.y); ctx.scale(lille,lille); ctx.translate(-P.x,-P.y); }
     const sq=P.land>0?1-P.land*.35:1; draw(f,P.x,P.y,f.ax,f.ay,P.face,2-sq,sq);
     const rc=P.recoil>0?P.recoil*30:0;
     ctx.save(); ctx.translate(Math.round(gp.x*S)/S,Math.round((P.y+f.sy*sq)*S)/S); ctx.scale(P.face,1); ctx.rotate(gp.a);
     const gi=dress(A.gun[+P.multi]); if(!P.lad||input.s||P.recoil>0) { put(ctx,gi,-gi.ax-rc,-gi.ay); LAB.gunArt(rc); } ctx.restore(); const tip=gunPoint(gp,32);
     light(P.x+P.face*14,P.y-28,95,'#cfe0ff',.7); if(P.recoil>.04) light(tip[0],tip[1],46,CELLS[sel].c[1],1,.45);
-    if(sel) dot(ctx,CELLS[sel].c[1],tip[0],tip[1],1.8);
+    if(sel) dot(ctx,CELLS[sel].c[1],tip[0],tip[1],1.8); if(lille<1) ctx.restore();
     if(P.shield){ ctx.strokeStyle='#9fe0ff'; ctx.lineWidth=1.4; ctx.globalAlpha=.75+.2*Math.sin(time*5); ctx.beginPath(); ctx.ellipse(P.x,P.y-P.h/2-4,27,35,0,0,7); ctx.stroke(); ctx.globalAlpha=.12; ctx.fillStyle='#6fc0ff'; ctx.fill(); ctx.globalAlpha=1; for(let i=0;i<6;i++){ const a=time*2+i*1.05; dot(ctx,i%2?'#9ff0ff':'#ff9ac0',P.x+Math.cos(a)*27,P.y-P.h/2-4+Math.sin(a)*35,1.7); } light(P.x,P.y-26,60,'#6fc0ff',.8,.15); }
     if(P.adr>0&&Math.random()<.35) puff(P.x+rnd(-8,8),P.y-rnd(4,40),1,['#ff5f6f','#ffc24a'],20,{g:-60});
     if(P.atp>0&&Math.random()<.35) puff(P.x+rnd(-8,8),P.y-rnd(4,40),1,['#8fe89a','#ffe95a'],20,{g:-60});
@@ -1910,7 +1911,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=22;                      // sættes af windows/udgiv.mjs
+const UDGAVE=23;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();

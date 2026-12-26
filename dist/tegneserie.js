@@ -20,13 +20,13 @@ const SIDER={
   +rude(3,lag(6,im('t1-1b','','Laboratoriet er mørkt')+im('t1-1br','roed'))+lag(16,aand(im('t1-1f','','Foxenfield sidder på gulvet og tager sig til hovedet')+im('t1-1fr','roed')))+'<canvas data-k="stoev"></canvas>'),
  trin:[{rude:1},{kasse:'Skrumpemaskinen',x:3,y:3.8},{hvem:'fox',t:'Jeg skrumper mig selv og nedkæmper hans onde organer. Ét for ét.',x:24,y:6.5,w:18,p:'v'},
   {rude:2},{hvem:'pip',t:'De fleste skriver bare en klage.',x:77,y:4,w:13,p:'h'},{hvem:'fox',t:'Tænd, PIP.',x:72.5,y:39,w:11,p:'v',efter:500},{lyd:'KABUM!',x:56,y:40,v:'-6deg',snd:'brag',vent:1},
-  {rude:3},{kasse:'Kl. 04.17',x:3,y:49.6},{lyd:'BIIIP!',x:63,y:72,v:'-6deg',snd:'alarm'},{hvem:'fox',t:'Av. Virkede den?',x:36,y:60,w:15,p:'v'},{hvem:'pip',t:'Baglæns. Dine kulturer er vokset, og strømmen er gået.',x:3,y:77,w:21,p:'h'},{hvem:'fox',t:'Så går vi op til Kuplen og får den i gang igen.',x:36,y:84,w:22,p:'v'}]},
-3:{navn:'Morgenkaffen',html:rude(1,lag(5,bil(`${im('t2-7b','','Et mikroskop på et bord')}<svg class="streg" viewBox="0 0 1500 740" aria-hidden="true">${['M1005 215 L820 330 L828 372 L1005 318','M1115 190 L1345 92 L1358 134 L1118 262','M1000 60 Q1055 -40 1118 60','M925 700 q14 40 34 4 q16 50 40 4 q18 44 40 0 q18 46 42 0 q18 40 40 0','M870 470 L770 470 M880 520 L740 520 M870 570 L780 570'].map((d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`).join('')}</svg>`))+lag(12,bil(aand(im('t2-7f','','Foxenfield peger på mikroskopet med PIP')))))
-  +rude(2,lag(5,im('t1-bb','','Skrumpemaskinen lyser'))+`<div class="krymper">${im('t1-bf','','Foxenfield skrumper på maskinens plade')}</div><canvas data-k="gnist"></canvas>`)
+  {rude:3},{kasse:'Kl. 04.17',x:3,y:49.6},{lyd:'BIIIP!',x:63,y:72,v:'-6deg',snd:'alarm'},{hvem:'fox',t:'Av. Virkede den?',x:36,y:60,w:15,p:'v'},{hvem:'pip',t:'Baglæns. Dine kulturer er vokset, og strømmen er gået.',x:3,y:77,w:21,p:'h'},{hvem:'fox',t:'Så går vi op til maskinen og prøver igen.',x:36,y:84,w:22,p:'v'}]},
+3:{navn:'Morgenkaffen',html:rude(1,lag(5,bil(`${im('t2-7b','','Et mikroskop på et bord')}<svg class="streg" viewBox="0 0 1500 740" aria-hidden="true">${['M1005 215 L820 330 L828 372 L1005 318','M1115 190 L1345 92 L1358 134 L1118 262','M1000 60 Q1055 -40 1118 60','M925 700 q14 40 34 4 q16 50 40 4 q18 44 40 0 q18 46 42 0 q18 40 40 0','M870 470 L770 470 M880 520 L740 520 M870 570 L780 570'].map((d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`).join('')}</svg>`))+lag(12,bil(`<div class="lille">${aand(im('t2-7f','','Den lille Foxenfield står på bordet ved siden af mikroskopet'))}</div>`)))
+  +rude(2,lag(5,im('t1-bb','','Skrumpemaskinen lyser'))+`<div class="krymper">${im('t2-s','','Mikroskopet er blevet til et skib og skrumper på maskinens plade')}</div><canvas data-k="gnist"></canvas>`)
   +rude(3,lag(3,'','kantine')+lag(8,im('t2-c','','Dr. Neidermann løfter en stor kop kaffe'))+`<div class="dyk">${im('t2-s','','Det lille skib dykker ned i kaffen')}</div>`)
   +rude(4,lag(5,im('t2-d','','En vidt åben mund med tænder, tunge og drøbel'))+`<div class="ind-i">${im('t2-s','','Skibet flyver ind i munden')}</div>`),
- trin:[{rude:1},{kasse:'Kuplen er generobret',x:36.5,y:3.6},{hvem:'fox',t:'PIP, kan det flyve?',x:3.5,y:5,w:12,p:'nedh'},{hvem:'pip',t:'Nej.',x:25,y:14,w:7,p:'nedv'},{hvem:'fox',t:'Det kan det om fem minutter.',x:6,y:40.5,w:25,p:'op',gaar:300},
-  {rude:2},{lyd:'SVUUUP!',x:61,y:39,v:'-5deg',snd:'svup'},
+ trin:[{rude:1},{kasse:'Seks centimeter høj',x:3,y:3.8},{hvem:'fox',t:'PIP, kan det flyve?',x:10.5,y:13,w:12.5,p:'nedh'},{hvem:'pip',t:'Nej.',x:28.5,y:19,w:7,p:'nedv'},{hvem:'fox',t:'Det kan det om fem minutter.',x:3,y:33,w:15,p:'h',gaar:300},
+  {rude:2},{kasse:'Og så en tur til',x:62,y:3.6},{lyd:'SVUUUP!',x:61,y:39,v:'-5deg',snd:'svup'},
   {rude:3},{kasse:'Næste morgen',x:2.4,y:52.6},{hvem:'neid',t:'Endnu en dejlig dag at sige nej.',x:23,y:56.5,w:13.5,p:'v',efter:500},{lyd:'PLASK!',x:24,y:73,v:'-6deg',snd:'dryp',vent:1},
   {rude:4},{hvem:'fox',t:'Nu er det min tur til at være kritisk.',x:42.5,y:53.5,w:19,p:'nedv',gaar:200},{hvem:'pip',t:'Det her får vi aldrig godkendt.',x:78,y:77,w:18,p:'op'}]}};
 const box=document.createElement('div'); box.id='ts'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Tegneserie'); box.innerHTML='<div class="tip"></div>'; $('wrap').append(box); const tip=box.firstChild;
@@ -77,7 +77,7 @@ requestAnimationFrame(liv);
 function show(k,f){ if(on) return; on=true; laast=performance.now()+200; ko=[...k]; bagefter=f; for(const q in input) input[q]=0; held.clear(); audioOn(); box.classList.add('on'); document.activeElement?.blur?.(); naeste(); }
 const klaret=()=>done[0]||set[3]; $('hist').addEventListener('click',()=>{ show(klaret()?[1,2,3]:[1,2],null); });
 setTimeout(()=>{ if(!set[1]){ hent(1); hent(2); } },1500);
-return {get on(){ return on; }, forget(){ set={}; }, show, pad:padf, SIDER, frem,
-  // side 1 og 2 vises før den første bane, side 3 når den er klaret. true betyder, at tegneserien overtager
+return {get on(){ return on; }, seen:k=>!!set[k], forget(){ set={}; }, show, pad:padf, SIDER, frem,
+  // side 1 og 2 vises før den første bane, side 3 når hun har tændt skrumpemaskinen (se laboratoriet.js). true betyder, at tegneserien overtager
   before(ready){ if(window.KON?.on||$('lab').style.display==='flex'||$('kon').style.display==='flex'||lv!==0) return false; if(won&&!ready&&!set[3]){ show([3],()=>play()); return true; } if(!won&&!started&&!set[1]){ show([1,2],()=>play()); return true; } return false; }};
 })();

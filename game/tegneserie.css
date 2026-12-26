@@ -52,9 +52,10 @@
 #ts .brev.nej em{color:#d0142e;font-size:3cqw}
 #ts .brev:nth-of-type(2){left:4%;top:15%;transform:rotate(-7deg)} #ts .brev:nth-of-type(3){left:49%;top:14%;transform:rotate(5deg)} #ts .brev:nth-of-type(4){left:22%;top:47%;transform:rotate(-2deg);height:49%;width:50%}
 #ts .brev.ja em{bottom:38%;font-size:2.1cqw}
-#ts .krymper{position:absolute;inset:0;transform:translate(46%,5%);transform-origin:21% 87%} #ts .krymper img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ts .krymper{position:absolute;inset:0;transform:translate(15%,22%) scale(.6)}
+#ts .lille{position:absolute;inset:0;transform:translate(11%,-8%) scale(.36);transform-origin:30% 100%} #ts .krymper img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #ts .gaar .krymper{animation:tskrymp 2.4s cubic-bezier(.5,0,.5,1) .3s forwards}
-@keyframes tskrymp{30%{transform:translate(46%,-9%) scale(.8,.9)}60%{transform:translate(46%,-5%) scale(.42) rotate(6deg)}100%{transform:translate(46%,6%) scale(.13)}}
+@keyframes tskrymp{30%{transform:translate(16%,10%) scale(.5)}60%{transform:translate(17%,22%) scale(.3) rotate(6deg)}100%{transform:translate(17%,33%) scale(.13)}}
 #ts .dyk,#ts .ind-i{position:absolute;inset:0} #ts .dyk img,#ts .ind-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #ts .dyk{transform:translate(26%,-34%) scale(.3) rotate(38deg);transition:transform .7s ease-in,opacity .15s .6s} #ts .gaar .dyk{transform:translate(-1%,33%) scale(.12) rotate(60deg);opacity:0}
 #ts .ind-i{transform:translate(-24%,16%) scale(.62) rotate(-6deg);transition:transform 4.5s ease-out} #ts .gaar .ind-i{transform:translate(-1%,4%) scale(.24) rotate(-2deg)}

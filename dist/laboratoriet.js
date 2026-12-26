@@ -16,12 +16,12 @@ const AREA=[                         // [navn, etage, x0, y0, x1, y1, lys, tekst
   ['Karantænen','1. sal',2,23,92,41,[134,120,150],'Alle kulturer på én gang'],
   ['Toplaboratoriet','2. sal',2,4,92,23,[130,138,178],'Her blev de skabt'],
   ['Arkivet','1. sal',107,23,198,41,[116,120,168],'Det røde kort er her'],
-  ['Kuplen','2. sal',107,4,160,23,[134,104,146],'Moderkolonien']];
+  ['Maskinrummet','2. sal',107,4,160,23,[134,104,146],'Moderkolonien']];
 Object.assign(LEVELS[0],{areas:AREA,work:[[103.4,56]],keys:{
   key1:{c:'#5d97ff',h:'BLÅT KORT',s:'Åbner Sikkerhedsfløjen i stuen'},
   key2:{c:'#ffd23a',h:'GULT KORT',s:'Åbner Karantænen på 1. sal'},
   key3:{c:'#ff4f5f',h:'RØDT KORT',s:'Alarm! Slimet kommer. LØB!'}}});
-const GOAL=[['nåede skakten','Find vejen til elevatorskakten'],['w3','Elevatoren er død. Klatr ned i Dyrkningshallen'],['bro','Klatr videre ned, og find vej gennem Syrekælderen'],['tømt','Byg dig op til ventilen, og tøm syren'],['puls','Gå ind i Generatorrummet'],['strøm','Start alle tre generatorer med nervepulsen'],['key1','Find det blå nøglekort'],['w2','Tag elevatoren op til Sikkerhedsfløjen'],['key2','Spræng den revnede væg, og find det gule kort'],['jet','Tag det gule kort til Karantænen på 1. sal'],['arkiv','Flyv op i Toplaboratoriet, og lås Arkivet op'],['key3','Find det røde kort i Arkivet på 1. sal'],['flugt','LØB tilbage til elevatoren!'],['',"Åbn Kuplen på 2. sal, og stop Moderkolonien"]];
+const GOAL=[['nåede skakten','Skrumpemaskinen står på 2. sal. Find elevatoren'],['w3','Elevatoren har ingen strøm. Klatr ned i Dyrkningshallen'],['bro','Klatr videre ned, og find vej gennem Syrekælderen'],['tømt','Byg dig op til ventilen, og tøm syren'],['puls','Gå ind i Generatorrummet'],['strøm','Skaf strøm til skrumpemaskinen: start alle tre generatorer med nervepulsen'],['key1','Find det blå nøglekort'],['w2','Tag elevatoren op til Sikkerhedsfløjen'],['key2','Spræng den revnede væg, og find det gule kort'],['jet','Tag det gule kort til Karantænen på 1. sal'],['arkiv','Flyv op i Toplaboratoriet, og lås Arkivet op'],['key3','Find det røde kort i Arkivet på 1. sal'],['flugt','LØB tilbage til elevatoren!'],['',"Skrumpemaskinen er groet til. Gå ind til den på 2. sal, og stop Moderkolonien"]];
 const POINT={'nåede skakten':[93,55],w3:[39,73],bro:[44,91],'tømt':[73,83],puls:[112,91],'strøm':[146,85],key1:[179,91],w2:[163,55],key2:[195,55],jet:[34,37],arkiv:[84,17],key3:[186,37],flugt:[104,37],'':[111,19]};
 
 Object.assign(LEVELS[0],{goals:GOAL,points:POINT});
@@ -45,17 +45,17 @@ I.part=spr(26,26,s=>{ for(let i=0;i<8;i++){ const a=i*.785; s.cap(13,13,13+Math.
 [['key1','#2f66d8','#a9ccff'],['key2','#d89a10','#ffe88a'],['key3','#c81c34','#ffa0a8']].forEach(([k,a,b])=>{ I[k]=spr(30,22,s=>{ s.rect(2,3,26,16,a).rect(2,3,26,2,b).rect(2,8,26,3,'#10182c').rect(5,13,7,4,'#ffc33a').rect(15,14,10,1.4,'#fff').rect(15,16.4,7,1.2,b); }); });
 
 window.LAB=(()=>{
-const M={open:false,back:false,seen:new Set()}, KC={key1:'#5d97ff',key2:'#ffd23a',key3:'#ff4f5f'}, own=()=>lv===0;
+const MX=135.5*T, MY=20*T, M={zap:0,free:0,pad:false,open:false,back:false,seen:new Set()}, KC={key1:'#5d97ff',key2:'#ffd23a',key3:'#ff4f5f'}, own=()=>lv===0;
 let cur=-1, seq=0, wUp=false, mapIm=null;
 const ORDER3=['blå','rosa','gul'], CUL={blå:'#4f8cff',rosa:'#ff5f97',gul:'#ffd23a'};
 const crab=(c,top)=>spawns.push({k:'crab',x:c*T+12,y:top*T+42});
 /* ---------- løsninger ---------- */
 Object.assign(EFFECT,{
-  strøm(q){ fill(97,74,102,74,0); const m=movers.find(m=>m.lift); if(m) m.on=true; const i=signs.findIndex(s=>s.includes?.('STRØMSVIGT')||Object.values(s).includes('STRØMSVIGT')); if(i>=0) signs.splice(i,1); openDoor('d4',q); if(!q){ banner={t:5,h:'STRØMMEN ER TILBAGE',s:'Elevatoren kører igen. Stå på den, og tryk op eller ned',c:'#ffe95a'}; flash=.3; shake=10; tone(60,1.4,'sawtooth',.14,240); [0,7,12,16].forEach((n,k)=>tone(220*2**(n/12),.4,'square',.07,220*2**(n/12),.3+k*.12)); } },
+  strøm(q){ fill(97,74,102,74,0); const m=movers.find(m=>m.lift); if(m) m.on=true; const i=signs.findIndex(s=>s.includes?.('STRØMSVIGT')||Object.values(s).includes('STRØMSVIGT')); if(i>=0) signs.splice(i,1); openDoor('d4',q); if(!q){ banner={t:5,h:'STRØMMEN ER TILBAGE',s:'Skrumpemaskinen har strøm, og elevatoren kører. Stå på den, og tryk op eller ned',c:'#ffe95a'}; flash=.3; shake=10; tone(60,1.4,'sawtooth',.14,240); [0,7,12,16].forEach((n,k)=>tone(220*2**(n/12),.4,'square',.07,220*2**(n/12),.3+k*.12)); } },
   tømt(q){ for(let c=75;c<=87;c++) for(let r=92;r<=95;r++) if(at(c,r)===3) setT(c,r,0); if(!q){ noise(.5,.2,600); tone(300,1.2,'sine',.12,60); shake=6; popup(P.x,P.y-70,'Syren løber ud','#95e858'); } },
   igennem(){ fill(156,52,156,55,0); },
   arkiv(q){ openDoor('d8',q); openDoor('d9',q); if(!q) banner={t:4.5,h:'ARKIVET ER LÅST OP',s:'1. sal, til højre for elevatoren',c:'#8fe8ff'}; },
-  flugt(q){ fill(107,34,107,37,6); for(const f of floods) if(f.flag==='key3'){ f.on=false; f.pos=f.from; } if(!q){ banner={t:4,h:'DU SLAP VÆK',s:'Tag elevatoren op til Kuplen',c:'#7dffb0'}; tone(90,.4,'square',.15,40); shake=9; } }
+  flugt(q){ fill(107,34,107,37,6); for(const f of floods) if(f.flag==='key3'){ f.on=false; f.pos=f.from; } if(!q){ banner={t:4,h:'DU SLAP VÆK',s:'Tag elevatoren op til skrumpemaskinen',c:'#7dffb0'}; tone(90,.4,'square',.15,40); shake=9; } }
 });
 const all=id=>switches.filter(w=>w.grp===id).every(w=>w.on);
 function build(){
@@ -112,15 +112,15 @@ function build(){
   /* 9. ARKIVET: ind efter kortet, og løb ud igen */
   door('d8',107,34,37,{text:'Låses op i Toplaboratoriet på 2. sal',col:'#ff8a98'}); carve(108,26,190,37); prop('server',110,38); prop('server',112,38); fill(118,36,121,37,1); laser(128,26,38,0,2.6); enemy('bact',124,38); fill(136,36,139,37,1); enemy('shroom',137,36); fill(146,38,153,40,3); one(148,36,151); crab(149,26); arc(146,33,8,1); enemy('guard',162,38); fill(168,36,170,37,1); for(const c of [114,130,132,156,158,172,174]) prop('server',c,38);
   check(178,38); item('key3',186,36); sign(181.4,31.2,'RØDT KORT','alarmen går, når du tager det'); one(140,30,144); item('gold',142,28); flood('left',26,38,191,108.4,118,120,190,38); Object.assign(floods[floods.length-1],{flag:'key3',off:'flugt'});
-  /* 10. KUPLEN */
-  door('krød',107,16,19,{key:'key3',col:KC.key3,text:'Kræver det røde kort'}); carve(108,12,121,19); check(111,20); item('atp',116,18); item('coffee',118.5,18); sign(113.6,14.6,'KUPLEN','moderkolonien'); prop('tank',119,20);
-  carve(122,15,122,19); carve(123,7,147,19); one(126,17,129); one(141,17,144); one(133,15,137); item('coffee',135,13); item('shield',127,15); item('adr',143,15); prop('tank',124,20); prop('tank',145,20); prop('pipes',134,11); carve(148,15,155,19); fill(148,15,148,19,6); prop('exit',152,20);
+  /* 10. MASKINRUMMET: Moderkolonien er groet fast om skrumpemaskinen */
+  door('krød',107,16,19,{key:'key3',col:KC.key3,text:'Kræver det røde kort'}); carve(108,12,121,19); check(111,20); item('atp',116,18); item('coffee',118.5,18); sign(113.6,14.6,'SKRUMPEMASKINEN','moderkolonien'); prop('tank',119,20);
+  carve(122,15,122,19); carve(123,7,147,19); one(126,17,129); one(141,17,144); one(133,15,137); item('coffee',135,13); item('shield',127,15); item('adr',143,15); prop('tank',124,20); prop('tank',145,20);
   // lamper i alle lofter
   for(let c=5;c<COLS-3;c+=7) if(c<92||c>106) for(let r=6;r<ROWS-5;r++) if(at(c,r)===0&&at(c,r-1)===1&&!at(c,r+1)&&!at(c,r+2)&&!at(c,r+3)&&!at(c,r+4)) lamps.push({x:c*T+12,y:r*T});
 }
 /* ---------- fremdrift ---------- */
-function reset(){ cur=-1; seq=0; M.seen=new Set(); mapIm=null; M.open=false; L.m?.reset(); }
-const step=()=>L.goals.find(([f])=>!f||!flags.has(f));
+function reset(){ M.zap=M.free=0; M.pad=false; cur=-1; seq=0; M.seen=new Set(); mapIm=null; M.open=false; L.m?.reset(); }
+const step=()=>own()&&bossState==='dead'?['','Stil dig på skrumpemaskinen, og tænd den']:L.goals.find(([f])=>!f||!flags.has(f));
 function take(i){
   const key=L.keys[i.k]; if(key){ setFlag(i.k); banner={t:4,h:key.h,s:key.s,c:key.c}; puff(i.x,i.y,26,[key.c,'#fff'],160); [0,7,12].forEach((n,k)=>tone(523*2**(n/12),.16,'square',.07,523*2**(n/12),k*.08)); return true; }
   if(i.k in gear){ gear[i.k]=true; flags.add(i.k); banner={t:6,...{bro:{h:'NY EVNE: KNOGLEBRO',s:`Hold ${label('bro')}, sigt, og slip. Lader op, når du står på jorden`},puls:{h:'NY EVNE: NERVEPULS',s:`${label('puls')}: giver strøm og lammer alt omkring dig`},jet:{h:'NY EVNE: JETPIPETTE',s:`Hold ${label('u')} inde i luften for at flyve`}}[i.k],c:{bro:'#f0e2b8',puls:'#4fd8ff',jet:'#ff8ab4'}[i.k]}; if(touch&&!pad.on) banner.s={bro:'Hold bro-knappen, sigt, og slip',puls:'Puls-knappen giver strøm og lammer',jet:'Hold pinden eller hop-knappen inde for at flyve'}[i.k]; puff(i.x,i.y,40,['#fff',banner.c],200); [0,4,7,12,16].forEach((n,k)=>tone(330*2**(n/12),.22,'triangle',.12,330*2**(n/12),k*.1)); return true; }
@@ -128,12 +128,15 @@ function take(i){
   return false;
 }
 const areaAt=(x,y)=>L.areas.findIndex(a=>x>=a[2]*T&&x<a[4]*T&&y>=a[3]*T&&y<a[5]*T);
-function update(){
+function update(dt){
   if(respawnT>0) return; const a=areaAt(P.x,P.y-20), c=P.x/T|0, r=P.y/T|0;
   if(a>=0&&a!==cur){ cur=a; const fresh=!flags.has('sted'+a); flags.add('sted'+a); if(!banner||!fresh){ if(fresh) banner={t:3.2,h:L.areas[a][0].toUpperCase(),s:`${L.areas[a][1]}. ${L.areas[a][7]}`,c:'#ffd86a'}; } if(own()&&a===1) flags.add('nåede skakten'); }
   for(let u=-9;u<=9;u+=3) for(let v=-9;v<=3;v+=3) M.seen.add(Math.max(0,(c+u)/4|0)+Math.max(0,(r+v)/4|0)*60);
   L.m?.update(); if(own()&&c>156&&c<176&&r>44&&r<58) setFlag('igennem');
   if(flags.has('key3')&&!flags.has('flugt')&&c<106&&r>24&&r<42) setFlag('flugt');
+  if(own()&&bossState==='dead'){      // hun tænder selv maskinen, skrumper, og historien fortsætter i tegneserien
+    if(M.zap){ M.zap+=dt; for(const k in input) input[k]=0; P.vx=0; P.x+=(MX-P.x)*Math.min(1,dt*9); if(Math.random()<dt*50) puff(MX+rnd(-40,40),MY-rnd(0,190),2,['#ff9af0','#ffe0fb','#fff'],50,{up:60}); if(M.zap>1&&M.zap-dt<=1){ tone(1400,1.1,'sawtooth',.07,120); shake=5; } if(M.zap>2.8&&!won){ playing=false; TS.seen(3)?win():TS.show([3],win); } return; }
+    M.free=Math.min(1,M.free+dt*.8); M.pad=P.ground&&Math.abs(P.x-MX)<44&&Math.abs(P.y-MY)<4; if(M.pad&&input.w){ M.zap=dt; tone(70,2.4,'sawtooth',.12,260); [0,4,7,12].forEach((n,k)=>tone(262*2**(n/12),.3,'square',.06,262*2**(n/12),k*.14)); return; } }
   const near=L.work.some(([x,y])=>Math.abs(P.x-x*T)<30&&P.y===y*T); M.near=near; if(near&&input.w&&!wUp){ wUp=true; M.back=true; saveRun(); pause('Pause'); labTab='våben'; openLab(false); return; } wUp=!!input.w;
 }
 function sync(){ if(L.m) return L.m.sync(); for(const w of switches){ if(w.opens&&flags.has('dør:'+w.opens)) w.on=true; if(w.grp==='kultur'&&flags.has('dør:d2')||w.grp==='gen'&&flags.has('strøm')||w.grp==='top'&&(flags.has('lås-'+w.id)||flags.has('dør:d7'))||w.id==='ventil'&&flags.has('tømt')||w.id==='term'&&flags.has('arkiv')){ w.on=true; w.left=0; } } if(flags.has('dør:d2')) seq=3; }
@@ -185,12 +188,30 @@ const drawF={
 };
 /* ---------- det, der står i rummene ---------- */
 function bench([bx,by]){ const x=bx*T, y=by*T; if(vis(x,y,80)){ rr(ctx,'#1a2038',x-24,y-28,48,28,3); rr(ctx,'#59678c',x-26,y-32,52,6,2); R(ctx,'#ffffffaa',x-26,y-32,52,1); put(ctx,I.gun[0],x-20,y-52,33,22); put(ctx,I.part,x+8,y-47,15,15); rr(ctx,'#ffc33a',x-14,y-21,28,12,2); text('VÆRKSTED',x,y-12,7,'#fff','center'); light(x,y-40,70,'#ffc33a',1,.25); if(M.near&&P.ground&&Math.abs(P.x-x)<40&&Math.abs(P.y-y)<9) text(`${pad.on||touch?'Pind op':'W'}: opgrader våben`,x,y-62,12,'#ffd86a','center'); } }
+// skrumpemaskinen. x er midten, y er gulvet, slim går fra 0 til 1, og on er, om der er strøm
+function machine(x,y,slim,on,zap){
+  const p=.5+.5*Math.sin(time*3), rose='#ff5ae0';
+  for(const d of [-1,1]){ rr(ctx,INK,x+d*64-7,y-312,14,312,2); grad(ctx,x+d*64-5,y-312,10,312,'#dbe5f1','#7486b0'); for(let i=0;i<5;i++) R(ctx,on&&((time*4+i)|0)%5<2?rose:'#3e4a66',x+d*64-2,y-280+i*56,4,14); }
+  rr(ctx,INK,x-46,y-313,92,40,6); grad(ctx,x-44,y-312,88,37,'#f4f8ff','#8796b8'); R(ctx,'#ffc33a',x-44,y-284,88,4); text('SKRUMP',x,y-292,13,'#d62d6e','center',700);
+  for(const [q,w] of [[-271,60],[-261,54],[-251,48]]){ rr(ctx,INK,x-w/2-1,y+q-1,w+2,9,4); rr(ctx,'#ffc33a',x-w/2,y+q,w,7,3); R(ctx,'#ffe9a0',x-w/2+4,y+q+1,w-8,1.4); }
+  shape(ctx,INK,[[x-17,y-242],[x+17,y-242],[x+25,y-216],[x-25,y-216]]); shape(ctx,'#b6c4de',[[x-15,y-241],[x+15,y-241],[x+22,y-218],[x-22,y-218]]); rr(ctx,on?rose:'#4a3a5e',x-19,y-219,38,5,2);
+  rr(ctx,INK,x-60,y-11,120,11,4); grad(ctx,x-58,y-10,116,10,'#b6c4de','#59678c'); rr(ctx,on?rose:'#4a3a5e',x-46,y-9,92,3,1.5);
+  rr(ctx,INK,x+78,y-46,30,46,3); rr(ctx,'#dbe5f1',x+80,y-44,26,44,2); rr(ctx,'#10182c',x+83,y-40,20,13,2); for(let i=0;i<3;i++) dot(ctx,on?['#7dffb0',rose,'#4fd8ff'][i]:'#59678c',x+87+i*6,y-33.5,2);
+  if(on){ light(x,y-214,70,rose,.8,.2+.15*p); light(x,y-8,80,rose,.8,.14+.1*p); }
+  if(zap>0){ const a=Math.min(1,zap)*.75; ctx.globalAlpha=a; grad(ctx,x-22,y-214,44,205,'#ffffff','#ff5ae0'); ctx.globalAlpha=a*.4; grad(ctx,x-44,y-214,88,205,'#ff9af0','#ff5ae0'); ctx.globalAlpha=1; light(x,y-90,240,rose,1,.5); }
+  if(slim>0){ const n=seeded(77); for(let i=0;i<46;i++){ const s=n(), side=i%3-1, X=x+(i<34?side*(side?62:18)+(n()-.5)*30:(n()-.5)*130), Y=side||i>=34?y-n()*(i<34?300:16):y-300+n()*84, r=(7+n()*10)*slim*(1+.07*Math.sin(time*2.4+i)); dot(ctx,'#200a18',X,Y,r+1.4); dot(ctx,i%4?'#a02a68':'#3f8f3a',X,Y,r); dot(ctx,i%4?'#e0569a':'#8fe05a',X-r*.2,Y-r*.25,r*.6); dot(ctx,'#ffffff66',X-r*.35,Y-r*.42,r*.16); } }
+}
+// skærmen i det første rum viser målet, før man går i gang
+function monitor(x,y){ if(!vis(x,y,120)) return; rr(ctx,INK,x-66,y-2,132,92,5); rr(ctx,'#3e4a66',x-64,y,128,88,4); rr(ctx,'#0c1a30',x-60,y+4,120,66,2); ctx.save(); ctx.translate(x-22,y+68); ctx.scale(.2,.2); machine(0,0,1,false,0); ctx.restore();
+  text('2. SAL',x+30,y+21,10,'#8fe8ff','center'); text('STRØM: 0 %',x+30,y+37,8,'#ff8a98','center'); shape(ctx,'#ffd23a',[[x+30,y+45],[x+38,y+55],[x+22,y+55]]); R(ctx,'#ffd23a',x+27,y+55,6,8); for(let i=0;i<11;i++) R(ctx,'#ffffff0a',x-60,y+4+i*6,120,2); if(time*2%2<1) dot(ctx,'#ff4f5f',x-53,y+11,2.4); text('SKRUMPEMASKINEN',x,y+82,10,'#ffd86a','center'); light(x,y+36,110,'#4fa8ff',.9,.12); }
 const PAINT=[[82.4,50.5,'STUEN'],[88,65.5,'KÆLDER 1'],[88,84,'KÆLDER 2'],[109,84,'KÆLDER 2'],[109,51.4,'STUEN'],[109,66,'KÆLDER 1'],[88,30.5,'1. SAL'],[110,31,'1. SAL'],[88.4,13,'2. SAL']];
 function scene(){
   L.work.forEach(bench); if(L.m) return L.m.scene();
   ctx.globalAlpha=.3; for(const [c,r,t] of PAINT) if(vis(c*T,r*T,160)) text(t,c*T,r*T,24,'#8fb0e0','center',700);
   for(const [r,n] of [[20,'2'],[38,'1'],[56,'0'],[74,'-1'],[92,'-2']]) if(vis(100*T,(r-4)*T,160)) text(n,100*T,(r-3)*T,46,'#8fb0e0','center',700); ctx.globalAlpha=1;
   { const x=64.2*T, y=69*T; if(vis(x,y,120)){ rr(ctx,'#10162e',x-6,y-30,104,44,4); rr(ctx,'#e8edf5',x-4,y-28,100,40,3); text('OPSKRIFT',x+46,y-17,10,'#cfe0ff','center'); ORDER3.forEach((n,i)=>{ const X=x+12+i*32; dot(ctx,INK,X,y+2,7.5); dot(ctx,CUL[n],X,y+2,6); dot(ctx,'#ffffffaa',X-2,y,1.6); text(i+1,X,y+5.5,9,'#fff','center'); if(i<2) shape(ctx,'#59678c',[[X+13,y],[X+20,y+3],[X+13,y+6]]); }); light(x+46,y-8,80,'#ffffff',.8,.05); } }
+  monitor(13.4*T,45.6*T);
+  if(vis(MX,14*T,280)){ machine(MX,MY,1-M.free,flags.has('strøm'),M.zap); if(M.pad&&!M.zap) text(`${pad.on||touch?'Pind op':'W'}: tænd skrumpemaskinen`,MX,MY-72,13,'#ffd86a','center'); }
   // ledninger fra generatorerne lyser, når de kører
   for(const w of switches) if(w.grp==='gen'&&vis(w.x,w.y,200)){ ctx.strokeStyle=w.on?'#ffe95a':'#2c3655'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(w.x,w.y-16); ctx.lineTo(w.x,78*T); ctx.stroke(); }
   for(const w of switches) if(w.grp==='top'&&vis(66*T,14*T,300)){ const i=['l1','l2','l3'].indexOf(w.id); dot(ctx,'#10162e',(66.1)*T,(16.8+i)*T,5); dot(ctx,w.on?'#7dffb0':'#6a2030',66.1*T,(16.8+i)*T,3.8); }
@@ -220,6 +241,6 @@ function overlay(){
   const g=step(), [tx,ty]=to(...L.points[g[0]]), q=5+2*Math.sin(performance.now()/180); ctx.strokeStyle='#ffd23a'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(tx,ty,q,0,6.284); ctx.stroke(); dot(ctx,'#ffd23a',tx,ty,2);
   const [px,py]=to(P.x/T,P.y/T-1); dot(ctx,'#0a0c1c',px,py,4.4); dot(ctx,'#ff5f97',px,py,3.2); text(g[1],VW/2,VH-24,13,'#fff','center'); text(`lyserød: dig   gul ring: dit mål   ${touch&&!pad.on?'kort-knappen':label('map')} lukker`,VW/2,VH-9,10,'#9fb0d8','center');
 }
-Object.assign(M,{gone:{},gulp:()=>false,choke(){},spring(){},near2:ahead2,gravity,stars});
+Object.assign(M,{size:()=>M.zap>1?Math.max(.06,1-(M.zap-1)/1.5):1,gone:{},gulp:()=>false,choke(){},spring(){},near2:ahead2,gravity,stars});
 return Object.assign(M,{build,reset,update,take,amb,foe,fall,burst,draw:drawF,scene,hud,overlay,toggle,gunArt,sync,picture:picture2,areaAt,step});
 })();
