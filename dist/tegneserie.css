@@ -25,10 +25,25 @@
 #ts .s2 .r3{left:1.2%;top:48.4%;width:97.6%;height:50%;--clip:polygon(0 0,100% 0,100% 100%,0 100%);--fy:3cqh} #ts .s2 .r3 img{object-position:50% 78%}
 #ts .s2 .pip{left:-4%;right:4%}
 /* side 3 */
-#ts .s3 .r1{left:1.2%;top:1.6%;width:57.5%;height:48%;--clip:polygon(0 0,100% 0,93% 100%,0 100%);--fx:-3cqw}
-#ts .s3 .r2{left:55.7%;top:1.6%;width:43.1%;height:48%;--clip:polygon(9.5% 0,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg} #ts .s3 .r2 .lag img{object-position:70% 50%}
-#ts .s3 .r3{left:1.2%;top:51.2%;width:41%;height:47.2%;--clip:polygon(0 0,91% 0,100% 100%,0 100%);--fx:-3cqw;--fr:-1deg} #ts .s3 .r3 img{object-position:35% 50%}
-#ts .s3 .r4{left:39.5%;top:51.2%;width:59.3%;height:47.2%;--clip:polygon(0 0,100% 0,100% 100%,6.2% 100%);--fx:3cqw}
+#ts .s3 .r1,#ts .fire .r1{left:1.2%;top:1.6%;width:57.5%;height:48%;--clip:polygon(0 0,100% 0,93% 100%,0 100%);--fx:-3cqw}
+#ts .s3 .r2,#ts .fire .r2{left:55.7%;top:1.6%;width:43.1%;height:48%;--clip:polygon(9.5% 0,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg} #ts .s3 .r2 .lag img{object-position:70% 50%}
+#ts .s3 .r3,#ts .fire .r3{left:1.2%;top:51.2%;width:41%;height:47.2%;--clip:polygon(0 0,91% 0,100% 100%,0 100%);--fx:-3cqw;--fr:-1deg} #ts .s3 .r3 img{object-position:35% 50%}
+#ts .s3 .r4,#ts .fire .r4{left:39.5%;top:51.2%;width:59.3%;height:47.2%;--clip:polygon(0 0,100% 0,100% 100%,6.2% 100%);--fx:3cqw}
+/* side 4-9: turen gennem kroppen */
+#ts .fire .r2 img{object-position:52% 0%} #ts .s5 .r2 img,#ts .s9 .r2 img{object-position:50% 0%} #ts .s5 .r2 img{translate:-10% 9%} #ts .s9 .r2 img{translate:0 8%} #ts .s9 .r3 img{object-position:50% 50%} #ts .s7 .r2 img{object-position:36% 50%} #ts .spejl{scale:-1 1}
+#ts .hel{position:absolute;inset:3% 0;} #ts .hel img{object-fit:contain!important;object-position:50% 50%!important} #ts .s6 .r4 .hel{inset:4% 0 0} #ts .s6 .r4 .hel img{object-position:35% 100%!important}
+#ts .tumler,#ts .vrag{position:absolute;inset:0} #ts .tumler img,#ts .vrag img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ts .tumler{animation:tstumler 5s ease-in-out infinite} @keyframes tstumler{0%,100%{transform:translate(2%,2%) scale(.62) rotate(24deg)}50%{transform:translate(-3%,-3%) scale(.52) rotate(52deg)}}
+#ts .vrag{animation:tsvrag 4s ease-in-out infinite;-webkit-mask:linear-gradient(#000 74%,#0000 80%);mask:linear-gradient(#000 74%,#0000 80%)} #ts .vrag img{transform:translate(-4%,22%) scale(.95) rotate(-24deg)} @keyframes tsvrag{50%{transform:translateY(2.5%)}}
+#ts .taet img{scale:1.5;transform-origin:62% 62%}
+#ts .naer{transform-origin:50% 100%} #ts .naer img{object-fit:contain!important;object-position:50% 100%!important;translate:-22% 0;scale:1.12;transform-origin:85% 100%}
+#ts .surf{position:absolute;inset:0;animation:tssurf 2.6s ease-in-out infinite} @keyframes tssurf{50%{transform:translate(.6%,-2%) rotate(-1.6deg)}}
+#ts .slag{position:absolute;inset:0;animation:tsslag 1s ease-out infinite} @keyframes tsslag{0%,45%,100%{transform:scale(1)}10%{transform:scale(1.05)}22%{transform:scale(1)}30%{transform:scale(1.035)}}
+#ts .taet2 img{scale:2.1;transform-origin:52% 46%;object-position:50% 50%!important} #ts .bitte img{object-fit:contain;scale:.62;translate:24% 6%}
+#ts .galdebag{background:radial-gradient(ellipse 60% 70% at 50% 45%,#c8d848,#0000),linear-gradient(160deg,#4a5a14,#6a3c1c)} #ts .rosabag{background:radial-gradient(ellipse 60% 75% at 50% 50%,#ffd0a8,#0000),linear-gradient(150deg,#e0607a,#8a3a7a)}
+#ts .isbag{background:radial-gradient(ellipse 55% 70% at 62% 45%,#c8f0ff,#0000),linear-gradient(170deg,#4a8ad0,#162a6a)} #ts .blodbag{background:radial-gradient(ellipse 60% 80% at 60% 50%,#ff8a6a,#0000),linear-gradient(140deg,#a81830,#4a0a28)}
+#ts .fart{background:repeating-linear-gradient(100deg,#0000 0 5%,#ffffff2e 5% 5.6%,#0000 5.6% 9%,#ffffff1c 9% 10.5%),linear-gradient(170deg,#e8b060,#b05a5a)} #ts .scene{background:radial-gradient(ellipse 42% 85% at 42% 42%,#ffe9b8cc,#0000),repeating-linear-gradient(90deg,#6a1428 0 4%,#8a1c36 4% 6.5%,#530e20 6.5% 9%)}
+#ts .vind{background:repeating-linear-gradient(172deg,#0000 0 4%,#ffffff40 4% 4.5%,#0000 4.5% 8%,#ffffff24 8% 9.2%,#0000 9.2% 12%),linear-gradient(120deg,#5ab8c8,#2a5a90)}
 /* lys og liv */
 #ts .roed{animation:tsalarm 2.4s ease-in-out infinite}
 @keyframes tsalarm{0%,100%{opacity:.05}45%,60%{opacity:1}}
@@ -71,6 +86,9 @@
 #ts .boble svg{position:absolute;width:3cqw;height:3cqw;overflow:visible;fill:#fff;stroke:#10122a;stroke-width:.22cqw;stroke-linejoin:round}
 #ts .boble.pipb{background:#d9fbff;border-color:#0a5f86;border-radius:.7cqw} #ts .pipb svg{fill:#d9fbff;stroke:#0a5f86}
 #ts .boble.neid{background:#fff0cf;border-color:#7a1f2c} #ts .neid svg{fill:#fff0cf;stroke:#7a1f2c}
+#ts .boble.lever{background:#eef2a8;border-color:#4a5a14} #ts .lever svg{fill:#eef2a8;stroke:#4a5a14}
+#ts .boble.hjerte{background:#e2f6ff;border-color:#2a5ab0} #ts .hjerte svg{fill:#e2f6ff;stroke:#2a5ab0} #ts .s8 .hjerte{background:#ffe2e4;border-color:#b01c38} #ts .s8 .hjerte svg{fill:#ffe2e4;stroke:#b01c38}
+#ts .boble.parasit{background:#1a0826;color:#ff7a9c;border-color:#b04aff;border-radius:.4cqw;font-size:calc(2.6cqw*var(--k))} #ts .parasit svg{fill:#1a0826;stroke:#b04aff}
 #ts .kasse{background:#ffd84a;border:.22cqw solid #10122a;padding:.45cqw 1.1cqw .55cqw}
 #ts .boble i{font-style:normal;visibility:hidden}
 #ts .lyd{position:absolute;z-index:4;font:400 5cqw/1 Bangers,Impact,sans-serif;color:#ff3b52;-webkit-text-stroke:.5cqw #10122a;paint-order:stroke fill;opacity:0;pointer-events:none}
@@ -78,4 +96,4 @@
 @keyframes tslyd{from{opacity:0;transform:rotate(var(--v)) scale(2)}to{opacity:1;transform:rotate(var(--v))}}
 #ts .tip{position:absolute;right:1.4cqw;bottom:1.2cqw;z-index:9;background:#080a16d8;color:#dfe6ff;border:1px solid #5866b0;border-radius:6px;padding:4px 10px;font-size:clamp(11px,1.9cqh,24px);overflow:hidden;pointer-events:none}
 #ts .tip::before{content:'';position:absolute;inset:0;background:#ff5a9c88;transform-origin:0 0;transform:scaleX(var(--h,0));z-index:-1}
-@media(prefers-reduced-motion:reduce){#ts .roed,#ts .aand,#ts .pip,#ts .straaler,#ts .ryster{animation:none}#ts .roed{opacity:.6}}
+@media(prefers-reduced-motion:reduce){#ts .roed,#ts .aand,#ts .pip,#ts .straaler,#ts :is(.ryster,.tumler,.vrag,.surf,.slag){animation:none}#ts .roed{opacity:.6}}

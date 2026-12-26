@@ -4,7 +4,7 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Ret kun i `game/`. Kør derefter `npm run udgiv` i `windows/`, og commit både `game/` og `dist/`. Et push til `main` er en udgivelse: installerede programmer henter `dist/` ved næste start.
 - `index.html`: motor (egen WebGL2-tegning, `GLCanvas`), sideværts baner, menu, laboratorium, input. `baner.js`: Mikroskopskibet, Nattevagten og Blodbanen (`SP`). `hjernen.js`: Hjernen. `nerven.js`: Nervebanen (deler skud, fjender og tegning med Hjernen). `koncepter.js`: prøvebaner. `hero*.js` og `hero.webp`: figurbilleder fra Blender.
 - `LEVELS` har faste indeks, fordi fremskridt gemmes efter dem. Rækkefølgen styres af `ORDER`. Nye baner tilføjes sidst i `LEVELS`.
-- Menuen (`#menu`): `data-k` er situationen (`home`, `pause`, `won`, `brief`) og bestemmer, hvilke knapper der vises. `data-p` er siden (`home`, `baner`, `ind`, `styr`, `spg`). Brug `kind()`, `page()`, `menuBack()` og `ask()`. Piletaster og controller deler `navigate()`. `menu-fox*.webp` er tegneseriens lag `2f` og `2fb`, spejlvendt.
+- Menuen (`#menu`): `data-k` er situationen (`home`, `pause`, `won`, `brief`) og bestemmer, hvilke knapper der vises. `data-p` er siden (`home`, `baner`, `ind`, `hist`, `styr`, `spg`). Brug `kind()`, `page()`, `menuBack()` og `ask()`. Piletaster og controller deler `navigate()`. `menu-fox*.webp` er tegneseriens lag `2f` og `2fb`, spejlvendt.
 - Hæv `SHELL` i både `udgiv.mjs` og `main.js`, hvis spillet kræver et nyere program.
 - Sæt `window.TEST_GL=1` før indlæsning for at teste WebGL uden rigtigt grafikkort.
 
@@ -27,7 +27,7 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Mus og tastatur, controller og touch skal alle virke. Taster (`binds`) og controllerknapper (`padBinds`) kan ændres hver for sig.
 - Historien: Dr. Neidermann (Reviewer 2) afviser Dr. Foxenfields artikel. Hun bygger en skrumpemaskine, og et uheld får kulturerne i Laboratoriet til at vokse. Bagefter lander hun i hans kaffe og nedkæmper hans onde organer ét for ét, til sidst parasitten i hjernen. Slutning: artiklen bliver godkendt. Rumstationen og Nattevagten er endnu ikke bygget om til organer.
 - Næste opdatering: al tekst på engelsk med mulighed for at skifte til dansk. Læg ikke tekst ind i billederne.
-- Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper.
+- Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper. `FOER` siger, hvilken side der vises før hvilken bane. Side 4-9 er turen gennem kroppen: 4 før Tarmen, 5 før Blodbanen, 6 Leveren, 7 Hjertet, 8 efter Hjertet, 9 før lungerne (Biokuplen). Leveren og Hjertet har ingen baner endnu, så side 6-8 ses kun under Historie i menuen, indtil banerne er bygget og sat ind i `FOER`. Brugeren tænker over, hvad der sker efter lungerne.
 - `FRIT=true` i index.html holder alle baner åbne, mens brugeren tester. Sæt den til false, før spillet er færdigt. Uden den låses banerne op i rækkefølge (`toGo`, `mayPlay`), og en klaret bane kan altid spilles igen. Hver hovedbane har sit eget gemte punkt (`saves`, `enter`).
 - Hvad der er fundet, ligger i `rec`, `lab.gold` og `lab.parts`. `progress(i)` giver procent og tal til menuen. `TOT` er antallet i hver bane og skal svare til `tally()`, når en bane ændres.
 - Der må ikke være synlige rullebjælker. Menuen skal kunne være på 1280 x 720.

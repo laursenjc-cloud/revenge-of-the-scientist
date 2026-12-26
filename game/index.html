@@ -25,7 +25,7 @@
   #intro h1{margin:0;line-height:1.05;font-size:clamp(34px,11vmin,170px);color:#ff6b9d;text-shadow:0 .06em 0 #6b1440,0 0 .5em #ff2f7a88} #intro h1 span{display:block;font-size:.5em;color:#8fe8ff;text-shadow:0 .06em 0 #123a5c}
   #intro p{margin:0;font-size:clamp(17px,4vmin,54px);color:#ffe9b0;animation:puls 1.5s ease-in-out infinite} @keyframes puls{50%{opacity:.35}} @media (prefers-reduced-motion:reduce){#intro p{animation:none}}
   .mp{position:relative;display:none;box-sizing:border-box;min-height:100%;flex-direction:column;justify-content:safe center;gap:1em;padding:2.9em clamp(16px,6vmin,110px) 1.4em}
-  #menu[data-p=home] #p-home,#menu[data-p=baner] #p-baner,#menu[data-p=ind] #p-ind,#menu[data-p=styr] #p-styr,#menu[data-p=spg] #p-spg{display:flex}
+  #menu[data-p=home] #p-home,#menu[data-p=baner] #p-baner,#menu[data-p=ind] #p-ind,#menu[data-p=styr] #p-styr,#menu[data-p=hist] #p-hist,#menu[data-p=spg] #p-spg{display:flex}
   #p-home>:not(.art){position:relative} #menu:not([data-k=home]) .art{display:none}
   .mp:not(#p-home){background:linear-gradient(#0a0e22d4,#0a0e22d4),url(t1-1b.webp) 62% 100%/cover} #menu:not([data-k=home]) .mp:not(#p-home){background:#0a0e22f2}
   #menu h1{margin:0;font-size:clamp(30px,8.2vmin,122px);line-height:.98;color:#ff6b9d;text-shadow:0 .06em 0 #6b1440;text-align:left} #menu h1 span{display:block}
@@ -101,6 +101,7 @@
     <section class="mp" id="p-baner"><div class="mh"><button class="ret">Tilbage</button><h2>Baner</h2></div><div id="levels" aria-label="Baner"></div><p id="lnote"></p></section>
     <section class="mp" id="p-ind"><div class="mh"><button class="ret">Tilbage</button><h2>Indstillinger</h2></div>
       <div class="list"><button id="svaer"></button><button id="gfx"></button><button id="vol"></button><button id="fps"></button><button id="mus"></button><button id="full">Fuld skærm</button></div><p id="inote" aria-live="polite"></p></section>
+    <section class="mp" id="p-hist"><div class="mh"><button class="ret">Tilbage</button><h2>Historie</h2></div><div class="list" id="sider"></div></section>
     <section class="mp" id="p-styr"><div class="mh"><button class="ret">Tilbage</button><h2>Styring</h2></div><div id="keys"></div><div class="list"><button id="set">Skift taster</button></div></section>
     <section class="mp" id="p-spg"><h2 id="spgh"></h2><p id="spgt"></p><div class="list"><button id="nej">Nej, gå tilbage</button><button id="ja"></button></div></section>
   </div>
@@ -666,7 +667,7 @@ const Z=(x0,x1,amb,a,b,c,glow,top,mid,low,o={})=>({x0,x1,amb,a,b,c,glow,top,mid,
 const LEVELS=[
   {name:'Laboratoriet',cols:200,rows:100,bx:-50,by:2,zones:[],build:()=>LAB.build(),d:{hp:1,spd:1,rate:1},boss:{k:'boss',name:'MODERKOLONIEN',out:'MODERKOLONIEN ER UDRYDDET',row:11},intro:'Skrumpemaskinen står øverst i huset, men strømmen er gået, og dine kulturer er groet fast om den. Skaf strøm, kæmp dig op til den, og tænd den igen.'},
   {name:'Tarmen',v:2,cols:200,rows:118,bx:-27,by:33,zones:[],build:()=>GUT.build(),d:{hp:1.4,spd:1.1,rate:1.15},boss:{k:'dron',name:'DRONNINGEORMEN',out:'DRONNINGEORMEN ER UDRYDDET',row:51},intro:'Dr. Neidermann slugte dig med morgenkaffen. Følg maden hele vejen: gennem mavesækken, tyndtarmen og blindtarmen, og find dronningen i tyktarmen.'},
-  {name:'Biokuplen',cols:270,bx:62,build:level3,map:{virus:'split',drone:'puf',phage:'puf',turret:0},d:{hp:1.9,spd:1.25,rate:1.4},boss:{k:'beast',name:'URDYRET',out:'URDYRET ER BESEJRET',row:9},intro:'Der er vokset en hel jungle i Neidermanns lunger, og planterne er begyndt at bide fra sig.',zones:[
+  {name:'Biokuplen',cols:270,bx:62,build:level3,map:{virus:'split',drone:'puf',phage:'puf',turret:0},d:{hp:1.9,spd:1.25,rate:1.4},boss:{k:'beast',name:'URDYRET',out:'URDYRET ER BESEJRET',row:9},intro:'Hjertet har pumpet dig ud i Neidermanns lunger. Her er vokset en hel jungle, og planterne er begyndt at bide fra sig.',zones:[
     Z(0,60,[128,146,104],'#0c2214','#15361e','#23542c','#b8ff7a','#b0a468','#665a34','#33301c',{bg:'jungle',bio:1}),
     Z(60,110,[146,122,88],'#241a0c','#3a2b14','#5a4522','#ffd05a','#e0c890','#86703f','#443820',{bg:'ruin'}),
     Z(110,160,[58,62,88],'#07090f','#0d1220','#161e34','#8f6fff','#7a86a8','#38405c','#1a1f30',{bg:'cave'}),
@@ -682,10 +683,10 @@ const LEVELS=[
   // banerne med egen spiltype (sp) ligger i baner.js. Nye baner lægges til sidst, så gemte fremskridt og guldpipetter passer; ORDER er den rækkefølge, man spiller dem i
   {name:'Mikroskopskibet',sp:'ship',abil:'SKARPHED',cols:1,bx:0,zones:[],d:{hp:1.25,spd:1.05,rate:1.1},boss:{k:'moeba',name:'KÆMPEAMØBEN',out:'KÆMPEAMØBEN ER OPLØST'},intro:'Du er skrumpet, og dit mikroskop er bygget om til et skib. Flyv gennem kaffen og ind i Dr. Neidermann.'},
   {name:'Nattevagten',sp:'top',abil:'USYNLIG',cols:1,bx:0,zones:[],d:{hp:1.7,spd:1.15,rate:1.3},boss:{k:'chief',name:'OVERVAGTEN',out:'OVERVAGTEN ER SLUKKET'},intro:'Neidermanns immunforsvar har låst fire af dine prøver inde bag vagter og kameraer. Snig dig ind, og tag dem tilbage.'},
-  {name:'Blodbanen',sp:'tube',abil:'TURBO',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.3,rate:1.5},boss:{k:'clot',name:'BLODPROPPEN',out:'BLODPROPPEN ER OPLØST'},intro:'Videre med blodet. Surf på et blodlegeme hele vejen til Neidermanns onde hjerte.'},
+  {name:'Blodbanen',sp:'tube',abil:'TURBO',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.3,rate:1.5},boss:{k:'clot',name:'BLODPROPPEN',out:'BLODPROPPEN ER OPLØST'},intro:'Videre med blodet. Surf på et blodlegeme gennem portåren, hele vejen til leveren.'},
   {name:'Hjernen',sp:'brain',abil:'HOP',cols:1,bx:0,zones:[],d:{hp:2.2,spd:1.3,rate:1.55},boss:{k:'migren',name:'MIGRÆNEN',out:'MIGRÆNEN ER VÆK'},intro:'Du er nået op i Neidermanns stædige hjerne. Husk de ruter, den tænker på, og hop den samme vej på nerveknuderne.'},
   {name:'Nervebanen',sp:'nerve',abil:'HOP',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.25,rate:1.5},boss:{k:'kort',name:'KORTSLUTNINGEN',out:'STRØMMEN ER TILBAGE'},intro:'Vejen til Neidermanns hjerne går gennem rygmarven. Kør på nervetrådene, og hop fra knude til knude for at lade op.'}];
-const ORDER=[0,4,1,5,6,2,8,7,3], ord=n=>ORDER.indexOf(n);
+const ORDER=[0,4,1,6,2,5,8,7,3], ord=n=>ORDER.indexOf(n);
 // Hovedbanerne er dem, der ses fra siden. Resten er korte afbræk med deres egen spilletype
 const MAIN=[0,1,2,3], titleOf=i=>MAIN.includes(i)?'Hovedbane '+(MAIN.indexOf(i)+1):'Afbræk';
 // Banerne låses op i rækkefølge. En klaret bane kan altid spilles igen. toGo er den første, der mangler
@@ -1911,7 +1912,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=23;                      // sættes af windows/udgiv.mjs
+const UDGAVE=24;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();

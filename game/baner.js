@@ -256,7 +256,7 @@ const ROOM0=[0,0,0,0,'#39456c','#333e62','#cfe0ff'];
 topM.bone=topM.bone.bind(topM); topM.dbg=field; topM.dbgc=cAt;
 /* ================= BLODBANEN =================
    Alt har en dybde d langs åren og en plads (u,v) på tværs, hvor 1 er væggen. Hvert skridt projiceres fjenderne til skærmen, så lyn, antistoffer og svage punkter virker som i resten af spillet. */
-const FZ=260, FAR=1900, TZ=[{d:0,w:[196,40,62],n:'Venen',c:'#ff8aa0'},{d:17000,w:[206,128,66],n:'Åreforkalkningen',c:'#ffd86a'},{d:34000,w:[150,52,120],n:'Betændelsen',c:'#e08aff'},{d:50000,w:[226,48,40],n:'Hjertekammeret',c:'#ff7a5a'}];
+const FZ=260, FAR=1900, TZ=[{d:0,w:[196,40,62],n:'Venen',c:'#ff8aa0'},{d:17000,w:[206,128,66],n:'Åreforkalkningen',c:'#ffd86a'},{d:34000,w:[150,52,120],n:'Betændelsen',c:'#e08aff'},{d:50000,w:[226,48,40],n:'Leverporten',c:'#ff7a5a'}];
 const tube={L:66000,
   keys:()=>pad.on?`Venstre pind styrer, højre pind sigter, ${label('s')} skyder|${label('f')} er turbo, der pløjer gennem fjender. ${label('dash')} er dash`:touch?'Venstre finger styrer, højre finger skyder|TURBO pløjer gennem fjender, lynet er dash':`${label('l')}/${label('r')}/W/${label('d')} styrer, musen sigter, ${label('s')} skyder|Hold ${label('f')} for turbo, der pløjer gennem fjender. ${label('dash')} er dash`,
   cps:[16800,33800,49800,65400],

@@ -1,8 +1,8 @@
-"""Tegneseriens billeder. Rude 1-7 er fra den første historie (1, 2 og 7 bruges stadig), 8-9 og a-d er den nye, s er skibet. python tegneserie.py <mappe> <lag> [skala]: renderer farver, normaler og dybde for ét lag. python tegneserie.py <mappe> tusch: laver tegning af dem alle."""
+"""Tegneseriens billeder. Rude 1-7 er fra den første historie (1, 2 og 7 bruges stadig), 8-9 og a-d er den nye, s er skibet. e-u er turen gennem organerne. python tegneserie.py <mappe> <lag> [skala]: renderer farver, normaler og dybde for ét lag. python tegneserie.py <mappe> tusch: laver tegning af dem alle."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 OUT, JOB = sys.argv[1], sys.argv[2]; Q = float(sys.argv[3]) if len(sys.argv) > 3 else 1.
-SIZE = {'1': (2000, 680), '2': (1100, 720), '3': (1300, 700), '4': (1500, 740), '5': (1000, 740), '6': (1100, 740), '7': (1500, 740), '8': (2000, 680), '9': (1000, 740), 'a': (1500, 740), 'b': (1500, 740), 'c': (1300, 740), 'd': (1300, 740), 's': (1000, 740)}
+SIZE = {'1': (2000, 680), '2': (1100, 720), '3': (1300, 700), '4': (1500, 740), '5': (1000, 740), '6': (1100, 740), '7': (1500, 740), '8': (2000, 680), '9': (1000, 740), 'a': (1500, 740), 'b': (1500, 740), 'c': (1300, 740), 'd': (1300, 740), 's': (1000, 740), **{k: (1500, 740) for k in 'eghijmo'}, **{k: (1000, 740) for k in 'klnqru'}}
 if JOB != 'tusch':
     from fox import *
     import random; random.seed(4)
@@ -307,6 +307,131 @@ if JOB != 'tusch':
         mesh('skaegd', sk, (-54, -20, 18), (54, 0, 42), .6, M['hair2'])
     if JOB[0] == 's':                                    # skibet for sig selv
         look((0, -70, 14), (0, 0, 2.5), 40); world('#5a6aae', .6); area((-26, -44, 44), (0, 0, 2), 36000, 12, '#fff0dc'); area((30, 24, 34), (0, 0, 2), 34000, 12, '#6fe4ff'); area((20, -40, -20), (0, 0, 0), 9000, 12, '#ff6aa8'); skib(Matrix.Rotation(-.55, 4, 'Z') @ Matrix.Rotation(-.10, 4, 'Y') @ Matrix.Scale(1.05, 4))
+    # ---------- organerne ----------
+    def kod(n, c, r=.3): return mat(n, c, r, Coat_Weight=.5)
+    def roer(c1, c2, R, amp, y0=-50, y1=150, bug=10.):   # indersiden af et rør, der snor sig
+        cx = lambda y: bug*np.sin(np.clip(y, 0, 999)*.022); cz = lambda y: bug*.5*np.sin(np.clip(y, 0, 999)*.03)
+        def f(P): y = P[..., 1]; x, z = P[..., 0]-cx(y), P[..., 2]-cz(y); a = np.arctan2(z, x); return np.abs(np.hypot(x, z)-R*(1-.0016*np.clip(y, 0, 150))+amp*np.sin(y*.42+.7*np.sin(a*3))+.5*np.sin(a*9+y*.1))-1.
+        q = R+bug+4; mesh('roer', f, (-q, y0, -q), (q, y1, q), 1., [c1, c2], lambda c: (np.sin(c[:, 1]*.42) > .55).astype(int)); return cx, cz
+    CELLE = []
+    def rbc(c, r, rot, m=None):                          # rødt blodlegeme
+        if not CELLE:
+            def f(P): q = np.hypot(P[..., 0], P[..., 1]); return smax(np.abs(P[..., 2])-(.13+.17*np.clip(q*1.35, 0, 1)**2), q-.94, .22)
+            CELLE.append(mesh('celle', f, (-1.2, -1.2, -.6), (1.2, 1.2, .6), .045, m or kod('blodlegeme', '#e0263a', .25))); CELLE[0].hide_render = True
+        o = CELLE[0].copy(); s.collection.objects.link(o); o.hide_render = False; o.location = c; o.scale = (r,)*3; o.rotation_euler = rot; return o
+    def fjaes(x, y, z, k, m, vred=1., mund=-1., lid=.35, iris='#d8c020', tand=True):   # organernes ansigt, set forfra
+        hv, sort, bryn = mat('oje', '#fffbe8', .15, Coat_Weight=1.), mat('sort', '#120810', .3), mat('organbryn', '#24101a', .6); ir = mat('organiris', iris, .15, Coat_Weight=1.)
+        for sg in (-1, 1):
+            c = Vector((x+sg*5.2*k, y, z)); g = Vector((-sg*.16, -1, -.1)).normalized(); bpy.ops.mesh.primitive_uv_sphere_add(segments=120, ring_count=80, radius=4.4*k, location=c); e = bpy.context.object
+            for q in (hv, ir, sort): e.data.materials.append(q)
+            for f in e.data.polygons: a = f.center.normalized().angle(g); f.material_index = 2 if a < .24 else 1 if a < .52 else 0
+            bpy.ops.object.shade_smooth(); ball('glimt', c+Vector((1.4*k, -4.1*k, 1.5*k)), .6*k, M['glint'], 12)
+            mesh('organlaag', lambda P, c=c, sg=sg: smax(np.linalg.norm(P-A(c), axis=-1)-4.75*k, -(P[..., 2]-c.z-4.6*k*(1-2*lid)+.35*vred*(P[..., 0]-c.x)*-sg), .2), tuple(c-Vector((5.5*k,)*3)), tuple(c+Vector((5.5*k,)*3)), .3*k, m)
+            tube('organbryn', [(c.x-sg*4.6*k, y-4.2*k, z+(5.4-2.6*vred)*k), (c.x, y-5*k, z+6.2*k), (c.x+sg*4.8*k, y-3.4*k, z+(5.6+1.4*vred)*k)], 1.1*k, bryn)
+        mz = z-9.2*k; my = y-3.2*k; pts = [(x+t*7*k, my+abs(t)**2*2.4*k, mz+(t*t-.5)*3.4*k*mund) for t in np.linspace(-1, 1, 9)]; tube('organmund', pts, 2.3*k, sort, rs=[.35, .8, 1, 1.05, 1.1, 1.05, 1, .8, .35])
+        if tand:
+            for i in range(1, 8): q = pts[i]; cube((q[0], q[1]-1.7*k, q[2]+.85*k), (.78*k, .5*k, .75*k), hv, bev=.25*k)
+    def bord(ting=True):                                 # Neidermanns skrivebord foran ham
+        eg = mat('eg', '#6a3c22', .35, Coat_Weight=.3); cube((0, -8, 17.6), (66, 13, 1.4), eg, bev=.6); cube((0, -7, 8), (60, 11, 8.4), eg); [cube((x, -18.6, 9), (12, .5, 5.8), mat('fyld', '#7d4a2c', .4)) for x in (-42, -14, 14, 42)]
+        if ting: stak(33, -6, 19, 9, 4); stak(46, -5, 19, 13, 9); kop((23, -12, 19), 3.1); cube((-22, -17.2, 20.8), (10, .8, 1.8), M['gold'], (-.3, 0, 0), .3)
+    def kontorlys(): look((0, -96, 38), (0, 0, 29.5), 38); world('#4a3a5e', .4); area((-34, -46, 66), (0, 0, 36), 62000, 13, '#ffe0b8'); area((46, -20, 40), (0, 0, 34), 26000, 12, '#8fb0ff'); area((10, 44, 60), (0, 0, 40), 40000, 14, '#ffb070')
+    J = JOB[0]
+    if J == 'e':                                         # ned gennem spiserøret
+        look((0, -58, 6), (0, 40, -2), 25); world('#7a3a4c', .4); point((-6, -30, 14), 30000, '#ffe0d0', 6); point((6, 60, 4), 60000, '#ff6a7a', 8); s.render.film_transparent = False
+        roer(kod('hals1', '#f08a94'), kod('hals2', '#c8485c'), 27, 2.4); kf = mat('kaffe', '#4a2210', .06, Coat_Weight=1.); mesh('kaffestroem', lambda P: np.hypot((P[..., 2]+25)*1., (P[..., 0]-10*np.sin(np.clip(P[..., 1], 0, 999)*.022))*.55)-9-1.1*np.sin(P[..., 1]*.3+P[..., 0]*.4), (-26, -50, -40), (36, 130, -8), .9, kf)
+        for i in range(26): ball('draabe', (random.uniform(-17, 17), random.uniform(-26, 60), random.uniform(-15, 16)), random.uniform(.4, 1.5), kf, 16)
+    if J == 'g':                                         # blodåren
+        look((0, -58, 4), (0, 40, 0), 25)
+        if 'f' in JOB:
+            world('#8a4a5c', .55); area((-34, -50, 44), (0, 0, 0), 46000, 14, '#ffe6d8'); area((30, 30, 30), (0, 0, 0), 40000, 14, '#ff8a7a'); K = .43
+            root, w = build(dict(t1=.62, b1=.75, t2=-.62, b2=.55, lean=.16, arm=1.7, elbow=.25, yaw=.72, hyaw=-.12, nod=-.05, mouth=.8, smil=2.1, vred=.6, tail=[9, 12], sway=9, wave=1.)); w = place(root, w, Matrix.Translation((-9, -8, -11.4)) @ Matrix.Rotation(-.1, 4, 'Y') @ Matrix.Scale(K, 4)); pip(w, .5, -.12, K); rbc((-9, -8, -14.6), 14, (.12, -.1, .2))
+        else:
+            world('#7a1c2c', .45); point((-8, -34, 14), 34000, '#ffd8cc', 6); point((8, 70, 4), 90000, '#ff4a3a', 8); s.render.film_transparent = False; roer(kod('aare1', '#c23044'), kod('aare2', '#8e1a30'), 28, 1.2, bug=14)
+            for i in range(54): y = random.uniform(-16, 120); a = random.random()*6.3; q = random.uniform(9, 23)*(1-.0016*y); rbc((cos(a)*q+14*sin(max(0, y)*.022), y, sin(a)*q), random.uniform(2.6, 4.6), (random.random()*6, random.random()*6, 0))
+            hvid = kod('hvidt', '#f4ead8'); [ball('hvidt', (x, y, z), q, hvid, 32) for x, y, z, q in ((17, 26, 11, 5), (-14, 60, 9, 4.6))]
+    if J == 'h':                                         # mavesækken
+        look((0, -70, 20), (0, 20, 13), 28)
+        if 'f' in JOB:
+            world('#5a7a4a', .55); area((-34, -56, 50), (0, 0, 12), 46000, 14, '#fff0d8'); area((20, 0, -4), (-12, 0, 12), 9000, 12, '#9dff5a'); area((20, 40, 40), (0, 0, 12), 40000, 14, '#ff9a8a'); K = .43
+            root, w = build(dict(STAND, yaw=.7, hyaw=-.1, mouth=.4, smil=.2, vred=.8, arm=1.5, elbow=.2, tail=[2, 1])); w = place(root, w, Matrix.Translation((-20, -8, 6.2)) @ Matrix.Scale(K, 4)); pip(w, .5, .1, K)
+        else:
+            world('#7a3a34', .45); area((-30, -50, 60), (0, 20, 8), 70000, 18, '#ffd8c0'); point((10, 10, 6), 26000, '#a8ff4a', 9); point((34, 46, 24), 24000, '#ff7a6a', 6); s.render.film_transparent = False
+            v1, v2 = kod('mave1', '#d8606a'), kod('mave2', '#a83a4c'); fold = lambda P: 3.1*np.sin(P[..., 0]*.34+1.4*np.sin(P[..., 2]*.13)+P[..., 1]*.12)
+            mesh('mavevaeg', lambda P: np.abs(ell(P, (0, 10, 18), (74, 62, 46))+fold(P))-1.4, (-80, -22, -8), (80, 76, 68), 1.25, [v1, v2], lambda c: (np.sin(c[:, 0]*.34+1.4*np.sin(c[:, 2]*.13)+c[:, 1]*.12) > .5).astype(int))
+            mesh('syre', lambda P: P[..., 2]-1-.5*np.sin(P[..., 0]*.35+np.sin(P[..., 1]*.3))-.4*np.sin(P[..., 1]*.45), (-74, -66, -3), (74, 66, 3), .8, glow('syre', '#8fe02a', .55))
+            for q in (0, 1): bpy.ops.mesh.primitive_torus_add(major_radius=8.4-q*2.2, minor_radius=3-q*.6, major_segments=64, minor_segments=24, location=(37, 40-q*2.5, 19), rotation=(pi/2-.05, 0, -.5)); bpy.context.object.data.materials.append((v2, v1)[q]); bpy.ops.object.shade_smooth()
+            ball('port', (37.4, 41.5, 19), (6, 2, 6), mat('portsort', '#1c0610', .8), 32); broed = mat('broed', '#c88a48', .85); n = lambda P, k: .5*np.sin(P[..., 0]*k)*np.sin(P[..., 1]*k+1)+.4*np.sin(P[..., 2]*k*1.3)
+            mesh('broed', lambda P: box(P, (-20, -7, 1.6), (17, 10, 4.4), 2.6)+n(P, 1.1), (-40, -20, -5), (0, 6, 9), .5, broed); mesh('broed2', lambda P: box(P, (12, 16, .6), (9, 7, 3), 2)+n(P, 1.3), (0, 6, -4), (24, 26, 6), .5, broed)
+            aert, gul = kod('aert', '#58b030'), kod('gulerod', '#f08020'); [ball('aert', c, 3, aert, 24) for c in ((4, -14, 1.4), (10, -9, 1.2), (28, 6, 1.4), (-38, 14, 1.6))]; cyl((25, -10, 2), 4.6, 2.6, gul, (.3, .25, 0)); cyl((-34, 30, 2.4), 5, 2.8, gul, (-.3, .2, 0))
+            for i in range(30): x, y = random.uniform(-50, 50), random.uniform(-30, 44); bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=random.uniform(.6, 2), location=(x, y, 1.4)); bpy.context.object.data.materials.append(kod('boble', '#c8ff6a', .1)); bpy.ops.object.shade_smooth()
+    if J == 'i':                                         # Neidermann har ondt i maven
+        kontorlys(); neid(dict(STAND, yaw=.82, hyaw=.06, nod=.26, lean=.16, mouth=.9, smil=-2.2, vred=-.9, blink=.4, arm=-.05, elbow=1.75, arm2=-.1, elbow2=1.85), Matrix.Translation((-6, 3, -.6)) @ Matrix.Scale(.84, 4)); bord()
+    if J == 'm':                                         # Neidermann er venlig et øjeblik
+        kontorlys(); neid(dict(STAND, yaw=.80, hyaw=.05, nod=.18, lean=.04, mouth=.15, smil=2.6, vred=-.8, blink=.18, arm=.55, elbow=1.35, arm2=.6, elbow2=1.3), Matrix.Translation((-6, 3, -.6)) @ Matrix.Scale(.84, 4)); bord()
+        c = haand(); a = group([cube((0, 0, 0), (6, .12, 7.6), G['paper'], bev=0), cube((-1.4, -.2, 5.6), (3.6, .06, .5), G['dark'], bev=0)]+[cube((-.6 if i % 4 else -1, -.2, 3.8-i*1.35), (4.2 if i % 4 else 3.6, .06, .2), G['cab'], bev=0) for i in range(8)], Matrix.Translation(c+Vector((9.5, -1.2, .6))) @ Matrix.Rotation(.12, 4, 'Y') @ Matrix.Rotation(-.18, 4, 'X'))
+    if J == 'j':                                         # tarmvæggen med blodkar
+        look((0, -80, 24), (0, 10, 19), 28); world('#7a3a4a', .45); area((-40, -56, 66), (0, 0, 14), 70000, 18, '#ffe2cc'); area((44, 30, 50), (0, 10, 16), 50000, 16, '#ff8a9a'); point((22, 0, 14), 26000, '#ff3a3a', 5); s.render.film_transparent = False
+        t1, t2, bl = kod('tot1', '#f0909c'), kod('tot2', '#d8687c'), glow('kar', '#e8202e', .5); mesh('tarmbund', lambda P: P[..., 2]+1.2*np.sin(P[..., 0]*.2)*np.sin(P[..., 1]*.24), (-90, -40, -4), (90, 90, 4), 1.2, t2); cube((0, 92, 40), (140, 1, 60), mat('dyb', '#7c2438', .8), bev=0)
+        for j in range(6):
+            for i in range(-8, 9):
+                x = i*10.5+(j % 2)*5+random.uniform(-1, 1); y = 14+j*12
+                if j < 2 and 8 < x < 36: continue
+                h = random.uniform(20, 29)+j*2; q = random.uniform(-.08, .08); o = cyl((x, y, h/2), 4.6, h, random.choice([t1, t2]), (0, q, 0), 4); ball('tottop', (x+q*h/2, y, h), 4.05, o.data.materials[0], 32)
+                if j < 3: tube('kar', [(x-1.6, y-4.4, 1), (x-1.7, y-4.2, h*.5), (x-1.2, y-4, h-1), (x+1.2, y-4, h-1), (x+1.7, y-4.2, h*.5), (x+1.6, y-4.4, 1)], .5, bl)
+        mesh('aabning', lambda P: np.abs(np.hypot((P[..., 0]-22)/1.15, P[..., 2]-15)-12.5+.7*np.sin(np.arctan2(P[..., 2]-15, P[..., 0]-22)*9))-2.6+np.clip(np.abs(P[..., 1]-14)-5, 0, 9), (2, 4, -2), (42, 24, 34), .5, kod('aarekant', '#b0203a')); ball('aaredyb', (22, 19, 15), (13.4, 2, 11.6), glow('aaresky', '#8c0c1c', .5), 48)
+        for i in range(7): a = i*.9; rbc((22+cos(a)*6.5*(i % 3)/1.6, 13-i % 2*3, 15+sin(a)*5.5*(i % 3)/1.6), 3.1, (random.random()*3, random.random()*3, 0), kod('blodlegeme', '#e0263a', .25))
+    if J == 'k':                                         # leveren, sur eller renset
+        glad = 'g' in JOB; look((0, -92, 6), (0, 0, 0), 42); world('#6a5a3a' if not glad else '#8a5a5a', .5); area((-40, -56, 50), (0, 0, 2), 66000, 16, '#ffe8cc'); area((40, -10, -20), (4, 0, 0), 22000, 14, '#9aff3a' if not glad else '#ffb0a0'); area((10, 40, 40), (0, 0, 0), 50000, 16, '#ffa070')
+        lv = mat('lever', '#7c4428' if not glad else '#b8483c', .3, Coat_Weight=.7); gal = glow('galde', '#8fd020', .5)
+        mesh('leveren', lambda P: smin(smin(ell(P, (-11, 0, 3), (25, 13, 18)), ell(P, (17, 0, 7), (19, 10, 11.5)), 7), ell(P, (-18, 0, -5), (15, 11, 12)), 6)+.28*np.sin(P[..., 0]*.62+np.sin(P[..., 2]*.5))*np.sin(P[..., 2]*.7), (-42, -17, -24), (42, 17, 27), .55, lv)
+        fjaes(-8, -9.6, 7, 1.22, lv, *((1.25, 1.5, .42) if not glad else (-.6, 1.5, .2)), iris='#a8c020' if not glad else '#58a040')
+        mesh('galdeblaere', lambda P: smin(ell(P, (15, -7, -9), (5, 4.6, 7.6)), cap(P, (15, -6, -4), (12, -3, 3), 2., 1.6), 2), (4, -14, -20), (24, 2, 8), .4, gal); tube('galdegang', [(12, -4, 2), (20, -8, -1), (26, -7, -8), (25, -5, -20)], 1.2, gal)
+        for sg, x in ((0, -2), (1, 3)): tube('levervene', [(x+4, 4, 16), (x+3, 3, 26), (x+6, 4, 40)], 2.6, kod('vene'+str(sg), '#3a54b0' if sg else '#c02a38'))
+        if not glad:
+            for x, z, l in ((-30, -6, 9), (-24, -13, 7), (-4, -11, 6), (30, 2, 8)): tube('dryp', [(x, -8, z+3), (x, -9.4, z), (x, -9.2, z-l)], .9, gal, rs=[.5, .8, 1.2]); ball('draabe', (x, -9.2, z-l), 1.5, gal, 20)
+    if J == 'l':                                         # hjertet, koldt eller varmt
+        glad = 'g' in JOB; look((0, -92, 4), (0, 0, 2), 42); world('#4a6aa0' if not glad else '#9a4a5a', .55); area((-40, -56, 50), (0, 0, 2), 62000, 16, '#e8f4ff' if not glad else '#ffe8d8'); area((40, 20, 10), (0, 0, 0), 46000, 14, '#5ab0ff' if not glad else '#ff8a6a')
+        hj = mat('hjerte', '#66789c' if not glad else '#e02c48', .5 if not glad else .22, Coat_Weight=.3 if not glad else .8); ka = kod('kar1', '#8296b8' if not glad else '#f06070'); kb = kod('kar2', '#4c6496' if not glad else '#4a6cd0')
+        mesh('hjertet', lambda P: smin(smin(smin(ell(P, (2, 0, -2), (17, 12.5, 17)), ell(P, (7, 0, -11), (10, 9, 12)), 6), ell(P, (-10, 0, 9), (9.5, 9, 9)), 4), ell(P, (11, 1, 10), (8.5, 8, 8)), 4)+.3*np.sin(P[..., 0]*.5+P[..., 2]*.8), (-24, -16, -28), (24, 16, 24), .5, hj)
+        tube('aorta', [(-1, 1, 11), (-2, 1, 24), (6, 2, 31), (15, 3, 27), (17, 5, 16)], 4., ka); tube('lungearterie', [(3, -5, 12), (5, -5, 20), (-7, -4, 25), (-17, -2, 23)], 3.3, kb); tube('hulvene', [(-14, 2, 10), (-15, 3, 34)], 3., kb); [tube('gren', [(x, 2, 28), (x+1, 2, 40)], 1.6, ka) for x in (1, 6)]
+        fjaes(1.5, -9.4, 1.5, 1.12, hj, *((1.3, 1.2, .34) if not glad else (-.7, 1.6, .16)), iris='#7ad0ff' if not glad else '#a04a20')
+        kr = [[(-13, -7.6, 12), (-10, -9.4, 8), (-12, -9, 4), (-9, -10.4, 0)], [(14, -7.6, 8), (12, -9.6, 3), (15, -8.4, -1)], [(3, -10, -14), (6, -9.6, -18), (4, -8.6, -22)]]
+        if not glad:
+            [tube('revne', q, .34, G['dark'], rs=[.4, 1, 1, .3][:len(q)]) for q in kr]; is_ = mat('istap', '#c8f0ff', .06, Coat_Weight=1., Emission_Color=lin('#8fd8ff'), Emission_Strength=.25)
+            for x, z, l in ((-15, 1, 8), (-11, -7, 6), (-6, -13, 9), (13, -12, 8), (17, 5, 9), (9, -19, 6), (-18, 21, 7), (-12, 22, 9), (-3, 21, 5), (15, 23, 7)): cyl((x, -7, z-l/2), .1, l, is_, r2=1.35)
+        else: [tube('kranskar', q, .42, M['gold'] if 0 else kod('krans', '#a0142c'), rs=[1, 1, .8, .3][:len(q)]) for q in kr]
+    if J == 'n':                                         # noget bor bag øjet
+        look((0, -96, 0), (0, 0, 0), 50); world('#5a3a5e', .4); area((-40, -60, 40), (0, 0, 0), 60000, 16, '#ffe0c8'); area((44, -40, -30), (0, 0, 0), 26000, 14, '#b04aff'); s.render.film_transparent = False
+        hu = mat('hudn', '#e9ae8a', .45, Coat_Weight=.2); hv = mat('hvidn', '#fff6ea', .15, Coat_Weight=1.); ir = mat('irisn', '#7a9a3a', .2, Coat_Weight=1.); so = mat('pupn', '#08040c', .3); li = glow('parasitblik', '#ff2a5a', 6.); pa = glow('parasit', '#8a2ad0', .8)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=240, ring_count=160, radius=22, location=(0, 14, 0)); e = bpy.context.object; [e.data.materials.append(q) for q in (hv, ir, so)]; g = Vector((0, -1, 0))
+        for f in e.data.polygons: a = f.center.normalized().angle(g); f.material_index = 2 if a < .42 else 1 if a < .78 else 0
+        bpy.ops.object.shade_smooth(); d_ = lambda P: np.sqrt((P[..., 0]/21)**2+((P[..., 2]-1)/(13.5-.012*P[..., 0]**2))**2)
+        mesh('hudn', lambda P: smax(np.abs(P[..., 1]+3-.004*P[..., 0]**2)-3, -(d_(P)-1)*9, 2)+.35*np.exp(-((d_(P)-1.45)/.09)**2), (-50, -12, -34), (50, 16, 34), .7, hu); tube('vipn', [(x, -7.5, 1+(13.5-.012*x*x)*math.sqrt(max(0, 1-(x/21.5)**2))) for x in np.linspace(-21, 21, 25)], 1., mat('vipm', '#2a1814', .6))
+        for i in range(24): a = i/24*2*pi; tube('irisstribe', [(cos(a)*9.4, -5.9, sin(a)*9.4), (cos(a)*13.4, -3.3, sin(a)*13.4)], .32, mat('stribe', '#4a6a1c' if i % 2 else '#b8cc5a', .3), rs=[1, .4])
+        [ball('blik', (sg*2.6, -8.2, 1.2), (1.5, .5, 1.05), li, 24) for sg in (-1, 1)]; [tube('fang', [(sg*1.2, -8.4, -3), (sg*(3+q), -8, -5.4-q*.5), (sg*(2.4+q*1.5), -7.4, -7.6)], .55, pa, rs=[1, .8, .2]) for sg in (-1, 1) for q in (0, 1.8)]; [tube('foeler', [(sg*1.4, -8.2, 4), (sg*3.6, -7.8, 6.6), (sg*6, -7, 6.2)], .4, pa, rs=[1, .7, .3]) for sg in (-1, 1)]
+        tube('brynn', [(-26, -8, 21), (-10, -10, 24), (8, -10, 21), (25, -8, 14)], 3.4, mat('brynm', '#4a4c58', .8), rs=[.5, 1, 1.1, .8]); ball('refleks', (7, -6.6, 8.5), (2.4, .6, 1.8), M['glint'], 24)
+        bpy.ops.mesh.primitive_torus_add(major_radius=27.5, minor_radius=1.5, major_segments=90, location=(0, -15, 0), rotation=(pi/2, 0, 0)); bpy.context.object.data.materials.append(M['gold']); bpy.ops.object.shade_smooth()
+    if J == 'o':                                         # lungerne: luftveje og alveoler med skimmel
+        look((0, -58, 4), (0, 40, 2), 25); world('#7a5a7a', .5); point((-8, -34, 16), 34000, '#ffe8e0', 7); point((6, 84, 8), 120000, '#9adcff', 9); point((16, 10, -8), 12000, '#b8ff5a', 6); s.render.film_transparent = False
+        roer(kod('luft1', '#e8a0b0'), kod('luft2', '#c87890'), 31, 1., bug=12); al = [kod('alv'+str(i), c) for i, c in enumerate(('#f4a8b4', '#ec8c9e', '#f8c0c4'))]; sk, sk2, vi = kod('skimmel', '#4f9a3a', .7), kod('hat', '#8a4ac0'), kod('ranke', '#2f7a34', .6)
+        cx = lambda y: 12*sin(max(0, y)*.022)
+        for i in range(34):
+            y = random.uniform(-20, 105); a = random.random()*2*pi; R_ = 25*(1-.0016*y); X, Z = cx(y)+cos(a)*R_, sin(a)*R_; m = random.choice(al)
+            for k in range(6): ball('alveole', (X+random.uniform(-4, 4), y+random.uniform(-3, 3), Z+random.uniform(-4, 4)), random.uniform(2.4, 4.2), m, 24)
+        for i in range(15):
+            y = random.uniform(-14, 80); a = random.choice([random.uniform(pi*1.05, pi*1.95), random.random()*6.3]); R_ = 24; X, Z = cx(y)+cos(a)*R_, sin(a)*R_; d = Vector((-cos(a), 0, -sin(a))); [ball('skimmel', (X+random.uniform(-3, 3), y+random.uniform(-3, 3), Z+random.uniform(-2, 2)), random.uniform(1.4, 2.8), sk, 20) for k in range(4)]
+            if i % 2: t = Vector((X, y, Z))+d*9; tube('stilk', [(X, y, Z), tuple(t)], .9, al[2]); h = ball('hat', tuple(t), (3.6, 3.6, 2.2), sk2, 24); h.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+        for k in range(5): a0 = k*1.3; tube('ranke', [(cx(y)+cos(a0+y*.03)*25*(1-.0016*y), y, sin(a0+y*.03)*25*(1-.0016*y)) for y in range(-36, 110, 10)], 1.1, vi)
+    if J == 'q':                                         # Neidermann holder tale og trækker vejret dybt
+        look((2, -92, 40), (2, 0, 31), 43); world('#5a3a4e', .45); area((-34, -46, 70), (0, 0, 34), 66000, 12, '#fff0d0'); area((40, 20, 60), (0, 0, 34), 50000, 12, '#8fb0ff')
+        neid(dict(STAND, yaw=.82, hyaw=.05, nod=-.22, lean=-.10, mouth=2.2, smil=.4, vred=.3, blink=.55, arm=1.2, elbow=.9, arm2=1.0, elbow2=.8, breath=6), Matrix.Translation((-9, 4, 1)) @ Matrix.Scale(.9, 4))
+        eg = mat('egq', '#7a4426', .35, Coat_Weight=.3); cube((12, -8, 12), (11, 7, 15), eg, bev=.6); cube((12, -8, 27.6), (13, 8.4, 1.1), eg, (0, .0, 0), .4); cube((12, -15.4, 13), (6, .4, 7), M['gold']); cube((12, -15.9, 13), (5.2, .3, 6.2), mat('segl', '#7a1f2c', .4)); tube('mikrofon', [(8, -10, 28), (6, -11, 34), (3.4, -9, 38)], .45, G['steel']); ball('mik', (3, -8.6, 39), (1.5, 1.5, 2), G['dark'], 24); ark(16, -10, 28.9, .1, 6, 4.4, 4)
+    if J == 'r':                                         # Foxenfield i modvind
+        look((3, -62, 28), (2.4, 0, 26.6), 45); world('#5a7a9c', .55); area((-26, -36, 44), (0, 0, 27), 30000, 11, '#fff0e2'); area((34, -20, 20), (0, 0, 26), 24000, 9, '#8fdcff'); area((30, 30, 50), (0, 0, 26), 30000, 12, '#c8ff9a')
+        root, w = build(dict(STAND, yaw=.86, hyaw=.02, nod=.12, lean=.22, mouth=.7, smil=-.8, vred=.7, blink=.5, arm=1.0, elbow=1.45, arm2=.9, elbow2=1.6, tail=[17, 19], wave=2.4, sway=10)); place(root, w, Matrix.Translation((-7, 0, -23)))
+    if J == 'u':                                         # Neidermann må løbe
+        look((0, -120, 30), (3, 0, 22.5), 66); world('#6a5a6e', .5); area((-40, -56, 66), (0, 0, 22), 80000, 14, '#fff0d8'); area((44, 20, 50), (0, 0, 22), 56000, 14, '#8fc8ff')
+        neid(dict(t1=1.15, b1=1.1, t2=-.75, b2=.9, lean=.34, yaw=.55, hyaw=-.24, nod=-.28, mouth=1.4, smil=-1.8, vred=-1.1, blink=0, arm=1.1, elbow=1.5, arm2=-.1, elbow2=1.9, sway=9), Matrix.Translation((-4, 0, 3)) @ Matrix.Rotation(.04, 4, 'Y') @ Matrix.Scale(.86, 4))
     def save(n): s.render.filepath = f'{OUT}/{JOB}_{n}.png'; bpy.ops.render.render(write_still=True)
     save('farve')
     def over(kind):                                      # hjælpebilleder til tuschstregerne

@@ -28,14 +28,65 @@ const SIDER={
  trin:[{rude:1},{kasse:'Seks centimeter høj',x:3,y:3.8},{hvem:'fox',t:'PIP, kan det flyve?',x:10.5,y:13,w:12.5,p:'nedh'},{hvem:'pip',t:'Nej.',x:28.5,y:19,w:7,p:'nedv'},{hvem:'fox',t:'Det kan det om fem minutter.',x:3,y:33,w:15,p:'h',gaar:300},
   {rude:2},{kasse:'Og så en tur til',x:62,y:3.6},{lyd:'SVUUUP!',x:61,y:39,v:'-5deg',snd:'svup'},
   {rude:3},{kasse:'Næste morgen',x:2.4,y:52.6},{hvem:'neid',t:'Endnu en dejlig dag at sige nej.',x:23,y:56.5,w:13.5,p:'v',efter:500},{lyd:'PLASK!',x:24,y:73,v:'-6deg',snd:'dryp',vent:1},
-  {rude:4},{hvem:'fox',t:'Nu er det min tur til at være kritisk.',x:42.5,y:53.5,w:19,p:'nedv',gaar:200},{hvem:'pip',t:'Det her får vi aldrig godkendt.',x:78,y:77,w:18,p:'op'}]}};
+  {rude:4},{hvem:'fox',t:'Nu er det min tur til at være kritisk.',x:42.5,y:53.5,w:19,p:'nedv',gaar:200},{hvem:'pip',t:'Det her får vi aldrig godkendt.',x:78,y:77,w:18,p:'op'}]},
+/* turen gennem Neidermanns krop. Hver side vises før den bane, der står i FOER */
+4:{lag:'fire',navn:'Vejen ned',html:rude(1,lag(6,im('t3-e','','Spiserøret set indefra med en strøm af kaffe'))+`<div class="tumler">${im('t2-s','','Skibet tumler ned')}</div>`)
+  +rude(2,lag(5,im('t1-ab','','Neidermanns kontor'))+lag(12,im('t3-i','','Dr. Neidermann har ondt i maven')))
+  +rude(3,lag(5,im('t3-h','','Mavesyren'),'taet')+`<div class="vrag">${im('t2-s','','Skibet synker i mavesyren')}</div>`)
+  +rude(4,lag(6,im('t3-h','','Mavesækken med en lukkeport i baggrunden')+im('t3-hf','','Foxenfield står på et stykke brød og peger mod porten'))),
+ trin:[{rude:1},{kasse:'Vejen ned',x:3,y:3.8},{hvem:'fox',t:'Hold fast, PIP!',x:41,y:7,w:13,p:'nedv'},{lyd:'GLUP!',x:6,y:36,v:'-7deg',snd:'svup'},
+  {rude:2},{hvem:'neid',t:'Den kaffe smagte af mikroskop.',x:81,y:8,w:16,p:'v'},{lyd:'RUMLE',x:62,y:40,v:'-5deg',snd:'brag'},
+  {rude:3},{kasse:'Mavesækken',x:2.4,y:52.6},{hvem:'pip',t:'Skibet opløses, doktor.',x:20,y:58,w:14,p:'nedv'},
+  {rude:4},{hvem:'fox',t:'Så følger vi maden. Udgangen er derovre.',x:64,y:54,w:17,p:'v'},{hvem:'pip',t:'Hvilken udgang?',x:64,y:85,w:14,p:'v'}]},
+5:{lag:'fire',navn:'Med blodet',html:rude(1,lag(6,im('t3-j','','Tarmvæggen med en åbning ind til blodet'))+lag(13,aand(im('t1-bf','','Foxenfield peger på åbningen'))))
+  +rude(2,'<div class="lag fart"></div>'+lag(10,`<div class="ryster">${im('t3-u','','Dr. Neidermann løber')}</div>`))
+  +rude(3,lag(3,'','blodbag')+'<div class="lag straaler"></div>'+lag(12,`<div class="pip naer">${im('t1-2p','','PIP ser bekymret ud')}</div>`))
+  +rude(4,lag(6,im('t3-g','','En blodåre fuld af røde blodlegemer'))+lag(14,`<div class="surf">${im('t3-gf','','Foxenfield surfer på et blodlegeme')}</div>`)),
+ trin:[{rude:1},{kasse:'Dronningeormen er væk',x:3,y:3.8},{hvem:'fox',t:'Alt, hvad tarmen optager, ender i blodet.',x:27,y:12,w:18,p:'v'},
+  {rude:2},{kasse:'Midt i et møde',x:62,y:3.6},{hvem:'neid',t:'Undskyld mig!',x:83,y:9,w:13,p:'v'},{lyd:'BRRRUM!',x:60,y:40,v:'-6deg',snd:'brag'},
+  {rude:3},{hvem:'pip',t:'Ender vi også i blodet?',x:3,y:55,w:14,p:'h'},
+  {rude:4},{hvem:'fox',t:'Hop på! Næste stop er leveren.',x:70,y:55,w:17,p:'v'},{lyd:'SVUSJ!',x:74,y:80,v:'-8deg',snd:'svup'}]},
+6:{lag:'fire',navn:'Den bitre lever',html:rude(1,lag(3,'','galdebag')+lag(8,`<div class="aand hel">${im('t3-k','','Leveren er brun, sur og drypper af galde')}</div>`))
+  +rude(2,lag(5,im('t1-ab','','Neidermanns kontor'))+lag(12,im('t1-af','','Dr. Neidermann stempler')))
+  +rude(3,lag(3,'','baggrund')+'<div class="lag straaler"></div>'+lag(9,aand(im('t1-2f','','Foxenfield')+im('t1-2fb','blink')))+lag(20,`<div class="pip">${im('t1-2p','','PIP')}</div>`))
+  +rude(4,lag(3,'','galdebag')+'<div class="lag straaler"></div>'+lag(12,`<div class="hel">${im('t1-9f','','Foxenfield er klar til kamp')}</div>`)),
+ trin:[{rude:1},{kasse:'Leveren',x:3,y:3.8},{hvem:'lever',t:'Hvert eneste nej ender hos mig!',x:3,y:37,w:17,p:'op'},
+  {rude:2},{kasse:'Samtidig',x:62,y:3.6},{hvem:'neid',t:'Nej. Nej tak. Og nej.',x:81,y:12,w:14,p:'v'},{lyd:'BUM!',x:67,y:38,v:'-7deg',snd:'stempel'},
+  {rude:3},{hvem:'pip',t:'Den er bitter.',x:18,y:53,w:12,p:'h'},{hvem:'fox',t:'Det er galden.',x:18.5,y:88,w:13,p:'v'},
+  {rude:4},{hvem:'fox',t:'Tredive års nej. Det kræver en ordentlig udrensning.',x:76,y:60,w:19,p:'v'}]},
+7:{lag:'fire',navn:'Det kolde hjerte',html:rude(1,lag(3,'','rosabag')+lag(8,`<div class="aand hel">${im('t3-kg','','Leveren er ren og smiler')}</div>`))
+  +rude(2,lag(6,im('t3-g','','En blodåre'))+lag(14,`<div class="surf">${im('t3-gf','','Foxenfield surfer videre')}</div>`))
+  +rude(3,lag(3,'','isbag')+lag(8,`<div class="slag taet2">${im('t3-l','','Hjertets iskolde øjne')}</div>`))
+  +rude(4,lag(3,'','isbag')+'<div class="lag straaler"></div>'+lag(8,`<div class="slag bitte">${im('t3-l','','Hjertet er lille, blåt og fuldt af istapper')}</div>`)+lag(13,bil(aand(im('t2-7f','','Foxenfield peger på hjertet med PIP'))))),
+ trin:[{rude:1},{kasse:'Leveren er renset',x:3,y:3.8},{hvem:'lever',t:'Åh! Så let har jeg ikke haft det siden 1994.',x:3,y:36,w:19,p:'op'},
+  {rude:2},{kasse:'Op gennem hulvenen',x:62,y:3.6},{hvem:'pip',t:'Hvad er det for en lyd?',x:80,y:13,w:15,p:'v'},{lyd:'DUNK!',x:81,y:36,v:'-6deg',snd:'dunk'},
+  {rude:3},{hvem:'hjerte',t:'Ingen kommer ind her.',x:3,y:54,w:15,p:'ned'},
+  {rude:4},{hvem:'fox',t:'Det er jo bittelille.',x:61,y:54,w:14,p:'v'},{hvem:'pip',t:'Og meget hårdt.',x:61,y:86,w:14,p:'op'}]},
+8:{lag:'fire',navn:'Et varmt øjeblik',html:rude(1,lag(3,'','rosabag')+'<div class="lag straaler"></div>'+lag(8,`<div class="slag hel">${im('t3-lg','','Hjertet er rødt, varmt og smiler')}</div>`))
+  +rude(2,lag(5,im('t1-ab','','Neidermanns kontor'))+lag(12,im('t3-m','','Dr. Neidermann smiler og læser artiklen igen')))
+  +rude(3,lag(4,im('t3-n','','I Neidermanns pupil lyser to øjne, der ikke er hans')))
+  +rude(4,lag(3,'','baggrund')+'<div class="lag straaler"></div>'+lag(9,aand(im('t1-2f','','Foxenfield ser op')+im('t1-2fb','blink')))+lag(20,`<div class="pip">${im('t1-2p','','PIP')}</div>`)),
+ trin:[{rude:1},{kasse:'Hjertet er tøet op',x:3,y:3.8},{hvem:'hjerte',t:'Hov. Jeg kan mærke noget.',x:4,y:18,w:14,p:'h'},{lyd:'DUNK DUNK',x:38,y:40,v:'-6deg',snd:'dunk'},
+  {rude:2},{hvem:'neid',t:'Den artikel er jo god. Måske skulle jeg …',x:80,y:4,w:17,p:'v'},
+  {rude:3},{hvem:'parasit',t:'NEJ.',x:4,y:55,w:9,p:'nedh'},
+  {rude:4},{hvem:'fox',t:'Det var ikke hans stemme.',x:65,y:54,w:14,p:'v'},{hvem:'pip',t:'Nej. Den kom oppefra.',x:64.5,y:86,w:15,p:'h'}]},
+9:{lag:'fire',navn:'Varm luft',html:rude(1,lag(6,im('t3-g','spejl','En blodåre'))+lag(14,`<div class="surf">${im('t3-gf','','Foxenfield surfer ud mod lungerne')}</div>`))
+  +rude(2,'<div class="lag scene"></div>'+lag(8,im('t3-q','','Dr. Neidermann trækker vejret dybt på en talerstol')))
+  +rude(3,'<div class="lag vind"></div>'+lag(10,`<div class="ryster">${im('t3-r','','Foxenfield holder fast i modvinden')}</div>`))
+  +rude(4,lag(6,im('t3-o','','Lungerne er fulde af skimmel og svampe'))+lag(13,aand(im('t1-bf','','Foxenfield ser ind i lungerne')))),
+ trin:[{rude:1},{kasse:'Videre mod lungerne',x:3,y:3.8},{hvem:'fox',t:'Et varmt hjerte har da godt tryk på!',x:32,y:9,w:17,p:'v'},
+  {rude:2},{kasse:'I foredragssalen',x:62,y:3.6},{hvem:'neid',t:'Kære kolleger … HHHHH',x:80,y:11,w:15,p:'v'},
+  {rude:3},{lyd:'HIIIV!',x:4,y:55,v:'-8deg',snd:'vind'},{hvem:'fox',t:'Han trækker vejret!',x:3,y:87,w:16,p:'op'},
+  {rude:4},{kasse:'Lungerne',x:85,y:53},{hvem:'fox',t:'Skimmel overalt.',x:62,y:56,w:13,p:'v'},{hvem:'pip',t:'Det forklarer hans foredrag.',x:64,y:85,w:16,p:'v'}]}};
+/* før bane: sider. Side 6-8 hører til Leveren og Hjertet, som ikke har baner endnu. De kan ses under Historie */
+const FOER={0:[1,2],1:[4],6:[5],2:[9]};
 const box=document.createElement('div'); box.id='ts'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Tegneserie'); box.innerHTML='<div class="tip"></div>'; $('wrap').append(box); const tip=box.firstChild;
 let on=false, ko=[], bagefter=null, S=null, n=0, skriv=null, nede=0, tid=[], laast=0, set={}; try{ set=JSON.parse(localStorage.getItem('foxenfield-historie2'))||{}; }catch{}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, senere=(f,ms)=>tid.push(setTimeout(f,ms));
-const SND={rude(){ tone(90,.25,'sine',.3,40); tone(420,.09,'triangle',.06,160); },alarm(){ for(let i=0;i<3;i++) tone(620,.22,'square',.04,880,i*.3); },dryp(){ tone(900,.09,'sine',.16,1700); tone(700,.09,'sine',.1,1400,.32); },stempel(){ tone(120,.2,'sine',.4,40); tone(300,.06,'square',.08,90); },brag(){ tone(150,1.1,'sawtooth',.22,24); tone(70,1.3,'sine',.4,22); tone(900,.5,'square',.05,60); },svup(){ tone(1400,.9,'sawtooth',.06,120); tone(300,.5,'sine',.16,1500,.9); }};
-const bogstav=h=>h==='pip'?tone(760+Math.random()*420,.045,'square',.022):h==='neid'?tone(150+Math.random()*50,.06,'sawtooth',.045):tone(250+Math.random()*60,.05,'triangle',.06);
+const SND={rude(){ tone(90,.25,'sine',.3,40); tone(420,.09,'triangle',.06,160); },alarm(){ for(let i=0;i<3;i++) tone(620,.22,'square',.04,880,i*.3); },dryp(){ tone(900,.09,'sine',.16,1700); tone(700,.09,'sine',.1,1400,.32); },dunk(){ for(const t of [0,.26,1,1.26]) tone(t%1?70:85,.2,'sine',.4,36,t); },vind(){ for(let i=0;i<5;i++) tone(300+i*130,1.3,'sine',.03,900+i*210,i*.05); },stempel(){ tone(120,.2,'sine',.4,40); tone(300,.06,'square',.08,90); },brag(){ tone(150,1.1,'sawtooth',.22,24); tone(70,1.3,'sine',.4,22); tone(900,.5,'square',.05,60); },svup(){ tone(1400,.9,'sawtooth',.06,120); tone(300,.5,'sine',.16,1500,.9); }};
+const bogstav=h=>h==='pip'?tone(760+Math.random()*420,.045,'square',.022):h==='lever'?tone(105+Math.random()*30,.08,'sawtooth',.06):h==='hjerte'?tone(420+Math.random()*60,.07,'sine',.07):h==='parasit'?tone(58+Math.random()*16,.16,'sawtooth',.12,40):h==='neid'?tone(150+Math.random()*50,.06,'sawtooth',.045):tone(250+Math.random()*60,.05,'triangle',.06);
 function hent(k){                    // billederne hentes først, når en side skal bruges
-  const s=SIDER[k]; if(s.el) return s.klar; s.el=document.createElement('div'); s.el.className='side s'+k; s.el.innerHTML=s.html; box.append(s.el);
+  const s=SIDER[k]; if(s.el) return s.klar; s.el=document.createElement('div'); s.el.className=`side s${k} ${s.lag||''}`; s.el.innerHTML=s.html; box.append(s.el);
   const q=[...s.el.querySelectorAll('img')].map(i=>{ i.src=i.dataset.src; return i.decode(); }); return s.klar=Promise.all(q).then(()=>true,()=>false); }
 const knap=()=>pad.on?PADN[0][+pad.ps]:touch?'Tryk':'Klik eller Enter';
 function tips(){ tip.textContent=`${knap()}: videre. Hold: spring over`; }
@@ -52,7 +103,7 @@ function vis(s){
   if(s.kasse){ e.className='kasse vis2'; e.textContent=s.kasse; return; }
   if(s.lyd){ e.className='lyd vis2'; e.style.setProperty('--v',s.v); e.textContent=s.lyd; SND[s.snd](); if(/svup|dryp/.test(s.snd)) sidste.classList.add('gaar'); if(s.snd==='brag'&&!calm){ S.el.classList.add('bang'); senere(()=>S?.el.classList.remove('bang'),700); } return; }
   const k=Math.max(1,(touch?13.5:12)/(nu.clientWidth*.0162)); nu.style.setProperty('--k',k); const w=s.w*(1+(k-1)*.8); e.style.width=w+'%'; e.style.left=Math.max(1,Math.min(99-w,s.p==='h'?s.x-(w-s.w):s.x))+'%';
-  e.className='boble vis2'+(s.hvem==='fox'?'':s.hvem==='pip'?' pipb':' neid'); const p=PIL[s.p]; if(p) e.innerHTML=`<svg viewBox="0 0 24 24" style="left:${p[0]};top:${p[1]}"><path d="${p[2]}"/></svg>`;
+  e.className='boble vis2'+(s.hvem==='fox'?'':s.hvem==='pip'?' pipb':' '+s.hvem); const p=PIL[s.p]; if(p) e.innerHTML=`<svg viewBox="0 0 24 24" style="left:${p[0]};top:${p[1]}"><path d="${p[2]}"/></svg>`;
   const b=document.createElement('b'), i=document.createElement('i'); e.append(b,i); let q=0; sidste.classList.toggle('taler',s.hvem==='pip'); if(s.gaar) senere(()=>sidste.classList.add('gaar'),s.gaar);
   const vb=()=>{ b.textContent=s.t.slice(0,q); i.textContent=s.t.slice(q); }; vb(); let pause=0;
   skriv={id:setInterval(()=>{ if(pause-->0) return; const c=s.t[q++]; if(q%2&&c!==' ') bogstav(s.hvem); if(c==='…') pause=16; else if(c==='.') pause=6; vb(); if(q>=s.t.length) skriv.slut(); },38),slut(){ clearInterval(this.id); q=s.t.length; vb(); skriv=null; sidste.classList.remove('taler'); if(s.efter&&S.trin[n]?.vent) senere(()=>frem(),s.efter); }}; }
@@ -75,9 +126,10 @@ function liv(ms){ requestAnimationFrame(liv); if(!on||!S) return; const t=ms/100
   S.el.querySelectorAll('.rude.vis canvas').forEach(c=>{ const w=c.clientWidth, h=c.clientHeight, g=c.getContext('2d'); if(!w) return; if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } g.clearRect(0,0,w,h); g.globalAlpha=1; MAL[c.dataset.k](g,w,h,t); }); }
 requestAnimationFrame(liv);
 function show(k,f){ if(on) return; on=true; laast=performance.now()+200; ko=[...k]; bagefter=f; for(const q in input) input[q]=0; held.clear(); audioOn(); box.classList.add('on'); document.activeElement?.blur?.(); naeste(); }
-const klaret=()=>done[0]||set[3]; $('hist').addEventListener('click',()=>{ show(klaret()?[1,2,3]:[1,2],null); });
+// Historie i menuen: en liste over siderne. Mens spillet testes, er de åbne alle sammen
+$('hist').addEventListener('click',()=>{ from=$('hist'); const f=b=>()=>page('hist',b); $('sider').replaceChildren(...Object.keys(SIDER).map(k=>{ const b=document.createElement('button'), se=FRIT||set[k]||k<3; b.textContent=`${k}. ${se?SIDER[k].navn:'Ikke set endnu'}`; b.disabled=!se; b.addEventListener('click',()=>show([+k],f(b))); return b; })); page('hist'); });
 setTimeout(()=>{ if(!set[1]){ hent(1); hent(2); } },1500);
-return {get on(){ return on; }, seen:k=>!!set[k], forget(){ set={}; }, show, pad:padf, SIDER, frem,
-  // side 1 og 2 vises før den første bane, side 3 når hun har tændt skrumpemaskinen (se laboratoriet.js). true betyder, at tegneserien overtager
-  before(ready){ if(window.KON?.on||$('lab').style.display==='flex'||$('kon').style.display==='flex'||lv!==0) return false; if(won&&!ready&&!set[3]){ show([3],()=>play()); return true; } if(!won&&!started&&!set[1]){ show([1,2],()=>play()); return true; } return false; }};
+return {get on(){ return on; }, seen:k=>!!set[k], forget(){ set={}; try{ localStorage.removeItem('foxenfield-historie2'); }catch{} }, show, pad:padf, SIDER, frem,
+  // siderne i FOER vises, første gang banen startes. Side 3 kommer, når hun har tændt skrumpemaskinen (se laboratoriet.js). true betyder, at tegneserien overtager
+  before(ready){ if(window.KON?.on||$('lab').style.display==='flex'||$('kon').style.display==='flex') return false; if(lv===0&&won&&!ready&&!set[3]){ show([3],()=>play()); return true; } const q=FOER[lv]; if(won||started||!q||set[q[0]]) return false; show(q,()=>play()); return true; }};
 })();
