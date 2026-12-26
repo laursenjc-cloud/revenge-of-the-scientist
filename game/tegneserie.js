@@ -79,7 +79,7 @@ const SIDER={
   {rude:3},{lyd:'HIIIV!',x:4,y:55,v:'-8deg',snd:'vind'},{hvem:'fox',t:'Han trækker vejret!',x:3,y:87,w:16,p:'op'},
   {rude:4},{kasse:'Lungerne',x:85,y:53},{hvem:'fox',t:'Skimmel overalt.',x:62,y:56,w:13,p:'v'},{hvem:'pip',t:'Det forklarer hans foredrag.',x:64,y:85,w:16,p:'v'}]}};
 /* før bane: sider. Side 6-8 hører til Leveren og Hjertet, som ikke har baner endnu. De kan ses under Historie */
-const FOER={0:[1,2],1:[4],6:[5],2:[9]};
+const FOER={0:[1,2],1:[4],6:[5],9:[6],2:[7,8,9]};
 const box=document.createElement('div'); box.id='ts'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Tegneserie'); box.innerHTML='<div class="tip"></div>'; $('wrap').append(box); const tip=box.firstChild;
 let on=false, ko=[], bagefter=null, S=null, n=0, skriv=null, nede=0, tid=[], laast=0, set={}; try{ set=JSON.parse(localStorage.getItem('foxenfield-historie2'))||{}; }catch{}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, senere=(f,ms)=>tid.push(setTimeout(f,ms));

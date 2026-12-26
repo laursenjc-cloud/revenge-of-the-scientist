@@ -685,10 +685,11 @@ const LEVELS=[
   {name:'Nattevagten',sp:'top',abil:'USYNLIG',cols:1,bx:0,zones:[],d:{hp:1.7,spd:1.15,rate:1.3},boss:{k:'chief',name:'OVERVAGTEN',out:'OVERVAGTEN ER SLUKKET'},intro:'Neidermanns immunforsvar har låst fire af dine prøver inde bag vagter og kameraer. Snig dig ind, og tag dem tilbage.'},
   {name:'Blodbanen',sp:'tube',abil:'TURBO',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.3,rate:1.5},boss:{k:'clot',name:'BLODPROPPEN',out:'BLODPROPPEN ER OPLØST'},intro:'Videre med blodet. Surf på et blodlegeme gennem portåren, hele vejen til leveren.'},
   {name:'Hjernen',sp:'brain',abil:'HOP',cols:1,bx:0,zones:[],d:{hp:2.2,spd:1.3,rate:1.55},boss:{k:'migren',name:'MIGRÆNEN',out:'MIGRÆNEN ER VÆK'},intro:'Du er nået op i Neidermanns stædige hjerne. Husk de ruter, den tænker på, og hop den samme vej på nerveknuderne.'},
-  {name:'Nervebanen',sp:'nerve',abil:'HOP',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.25,rate:1.5},boss:{k:'kort',name:'KORTSLUTNINGEN',out:'STRØMMEN ER TILBAGE'},intro:'Vejen til Neidermanns hjerne går gennem rygmarven. Kør på nervetrådene, og hop fra knude til knude for at lade op.'}];
-const ORDER=[0,4,1,6,2,5,8,7,3], ord=n=>ORDER.indexOf(n);
+  {name:'Nervebanen',sp:'nerve',abil:'HOP',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.25,rate:1.5},boss:{k:'kort',name:'KORTSLUTNINGEN',out:'STRØMMEN ER TILBAGE'},intro:'Vejen til Neidermanns hjerne går gennem rygmarven. Kør på nervetrådene, og hop fra knude til knude for at lade op.'},
+  {name:'Leveren',cols:190,rows:114,bx:-27,by:90,zones:[],build:()=>LIV.build(),d:{hp:1.6,spd:1.15,rate:1.25},boss:{k:'ikte',name:'LEVERIKTEN',out:'LEVERIKTEN HAR SLUPPET',row:100},intro:'Hvert nej, Neidermann har sagt i 30 år, er endt i hans lever. Følg blodet ind til midten, rens giften ud, og lad galden føre dig ud igen.'}];
+const ORDER=[0,4,1,6,9,2,5,8,7,3], ord=n=>ORDER.indexOf(n);
 // Hovedbanerne er dem, der ses fra siden. Resten er korte afbræk med deres egen spilletype
-const MAIN=[0,1,2,3], titleOf=i=>MAIN.includes(i)?'Hovedbane '+(MAIN.indexOf(i)+1):'Afbræk';
+const MAIN=[0,1,9,2,3], titleOf=i=>MAIN.includes(i)?'Hovedbane '+(MAIN.indexOf(i)+1):'Afbræk';
 // Banerne låses op i rækkefølge. En klaret bane kan altid spilles igen. toGo er den første, der mangler
 const FRIT=true;                      // alle baner er åbne, mens spillet testes. Sæt til false for at låse dem op i rækkefølge
 const toGo=()=>ORDER.find(i=>!(done[i]>0)), mayPlay=i=>FRIT||finished||done[i]>0||i===(toGo()??ORDER[0]), nextLv=()=>finished||FRIT&&won?ORDER[(ord(lv)+1)%ORDER.length]:toGo()??ORDER[0];
@@ -838,9 +839,9 @@ let lab={v:3,dish:0,gold:[],parts:[],up:{},skin:true,life:0}, labNote='';
 const readLab=v=>{ if(!v||typeof v!=='object') return; const uniq=q=>Array.isArray(q)?[...new Set(q.filter(q=>typeof q==='string'))]:[]; lab.dish=Math.max(0,Math.floor(+v.dish||0)); lab.gold=uniq(v.gold); lab.parts=uniq(v.parts); lab.skin=v.skin!==false; lab.up={}; for(const u of UPS) if(v.v===3||u.w===undefined) lab.up[u.k]=clamp(Math.floor(+v.up?.[u.k]||0),0,u.p.length); lab.life=clamp(Math.floor(+v.life||0),0,3);
   if(v.v!==3){ let back=0; const pay=v.v===2?[0,1,2,3,4].flatMap(i=>[['d'+i,[20,40,70]],['r'+i,[20,40,70]],['e'+i,[20,35,60]],['s'+i,[40,70]]]):[['tank',[30,60,100]],...[0,1,2,3,4].map(i=>['w'+i,[40,80]])]; for(const [k,p] of pay) for(let i=0;i<(v.up?.[k]|0);i++) back+=p[i]||0; lab.dish+=back; if(back) labNote=`Våbnene er lavet helt om. Du har fået alle ${back} skåle tilbage, som du brugte på de gamle.`; saveLab(); } };      // køb fra de gamle udgaver betales tilbage
 /* hvad der er fundet i hver bane. Guldpipetter og dele står i lab; her er skåle, hemmelige steder og hvor langt man er nået */
-let TOT=[[126,["0,28,44","0,54,64","0,179,83","0,11,12","0,143,29"],["0,82,85","0,148,48","0,71,11","0,34,73","0,53,37"],["0,82,85","life"]],[173,["1,32,20","1,174,31","1,74,18","1,141,59","1,141,76","1,12,109","1,16,52"],["1,8,35","1,98,66"],["1,8,35","chest","life"]],[97,["2,47,4","2,72,10","2,129,7","2,178,17"],[],["chest"]],[135,["3,32,11","3,85,6","3,254,12","3,208,17"],[],["life","chest"]],[129,["4,a","4,b","4,c"],[],["life"]],[129,["5,a","5,b","5,c"],[],["boks"]],[147,["6,a","6,b","6,c"],[],["life","chest"]],[89,["7,a","7,b","7,c"],[],["chest","life"]],[49,["8,a","8,b","8,c"],[],["chest","life"]]];      // skåle, guld, dele, hemmelige steder. Regnes om, når en bane indlæses
+let TOT=[[126,["0,28,44","0,54,64","0,179,83","0,11,12","0,143,29"],["0,82,85","0,148,48","0,71,11","0,34,73","0,53,37"],["0,82,85","life"]],[173,["1,32,20","1,174,31","1,74,18","1,141,59","1,141,76","1,12,109","1,16,52"],["1,8,35","1,98,66"],["1,8,35","chest","life"]],[97,["2,47,4","2,72,10","2,129,7","2,178,17"],[],["chest"]],[135,["3,32,11","3,85,6","3,254,12","3,208,17"],[],["life","chest"]],[129,["4,a","4,b","4,c"],[],["life"]],[129,["5,a","5,b","5,c"],[],["boks"]],[147,["6,a","6,b","6,c"],[],["life","chest"]],[89,["7,a","7,b","7,c"],[],["chest","life"]],[49,["8,a","8,b","8,c"],[],["chest","life"]],[163,["9,56,72","9,70,28","9,158,77","9,58,95"],["9,10,71","9,129,13"],["9,10,71","chest","life"]]];      // skåle, guld, dele, hemmelige steder. Regnes om, når en bane indlæses
 let rec={}; try{ const v=JSON.parse(localStorage.getItem('foxenfield-fund')); if(v&&typeof v==='object'&&!Array.isArray(v)) for(const i in v) if(LEVELS[i]&&Array.isArray(v[i]?.d)&&Array.isArray(v[i]?.h)&&(v[i].b||0)===(LEVELS[i].v||0)) rec[i]={d:v[i].d,h:v[i].h,w:+v[i].w||0,b:v[i].b}; }catch{}
-const itemId=(i,n=lv)=>i.id||[n,Math.round(i.x/T),Math.round(i.y/T)].join(), HID={'0,82,85':'0,82,85','1,8,35':'1,8,35'};
+const itemId=(i,n=lv)=>i.id||[n,Math.round(i.x/T),Math.round(i.y/T)].join(), HID={'0,82,85':'0,82,85','1,8,35':'1,8,35','9,10,71':'9,10,71'};
 const hidden=(i,n=lv)=>i.k==='life'||i.k==='chest'?n===5?'boks':i.k:HID[itemId(i,n)];      // i Nattevagten ligger begge i boksen
 const dropX=(a,i)=>((a.x0+a.x1)/2-(a.drops.length-1)*1.5+i*3)*T+12;
 function tally(){ const all=[...itemSpawns,...arenas.flatMap(a=>a.drops.map((k,i)=>({k,x:dropX(a,i),y:(a.fl-1)*T})))], ids=k=>all.filter(i=>i.k===k).map(i=>itemId(i)); return [itemSpawns.filter(i=>i.k==='dish').length,ids('gold'),ids('part'),[...new Set(all.map(i=>hidden(i)).filter(Boolean))]]; }
@@ -868,7 +869,7 @@ const up=k=>lab.up[k]|0, perk=i=>lab.gold.length>=PERKS[i].at, maxHp=()=>5+up('h
 let revived=false, taught=new Set();
 
 
-function hit(e,n,k,x,y){ damage(e,n,x,y); }
+function hit(e,n,k,x,y){ damage(e,e.soft?n*1.6:n,x,y); }
 function revive(){
   if((!perk(2)||revived)&&lab.life>0){ lab.life--; saveLab(); P.hp=maxHp(); P.inv=3; flash=.3; popup(P.x,P.y-70,'EKSTRA LIV BRUGT','#ffc33a'); puff(P.x,P.y-26,40,C.gold,220,{life:1.5}); [0,5,9,12].forEach((q,k)=>tone(330*2**(q/12),.25,'triangle',.12,330*2**(q/12),k*.1)); return true; }
   if(!perk(2)||revived) return false; revived=true; P.hp=2; P.inv=2.5; flash=.3; popup(P.x,P.y-70,'GENOPLIVET!','#ffc33a'); puff(P.x,P.y-26,40,C.gold,220,{life:1.5}); [0,7,12].forEach((q,k)=>tone(330*2**(q/12),.25,'triangle',.12,330*2**(q/12),k*.1)); return true; }
@@ -939,7 +940,7 @@ function breakWall(c,r,quiet){       // hele det revnede stykke falder på én g
 function boom(x,y,sub){              // kolbens eksplosion
   const R1=(sub?44:72)*(up('w2')>0?1.35:1), n=wdmg(2)*(sub?.4:1); rings.push({x,y,t:.35,r:R1,c:'#7dff8c'}); puff(x,y,sub?14:34,['#7dff8c','#eaffea','#ffe95a','#38a84a'],sub?150:260,{s:5}); noise(sub?.15:.3,sub?.1:.2,900); tone(120,.3,'square',.1,35); shake=Math.max(shake,sub?3:7);
   for(const e of [...enemies]) if(e.hp>0){ const d=Math.max(0,Math.hypot(e.x-x,e.y-e.h/2-y)-Math.max(e.w,e.h/2)); if(d<R1&&(d<20||sees(x,y,e.x,e.y-e.h/2))) damage(e,n*(1-.5*d/R1),e.x,e.y-e.h/2,true); }
-  if(L.sp) return; for(let r=Math.floor((y-R1)/T);r<=(y+R1)/T;r++) for(let c=Math.floor((x-R1)/T);c<=(x+R1)/T;c++) if(Math.hypot(c*T+12-x,r*T+12-y)<R1){ const t=at(c,r); if(t===12) breakWall(c,r); else if(t===5) for(let i=0;i<2&&at(c,r)===5;i++) hitTile(c,r,c*T+12,r*T+12); }
+  if(L.sp) return; for(let r=Math.floor((y-R1)/T);r<=(y+R1)/T;r++) for(let c=Math.floor((x-R1)/T);c<=(x+R1)/T;c++) if(Math.hypot(c*T+12-x,r*T+12-y)<R1){ const t=at(c,r); if(t===12) breakWall(c,r); else if(t===11) L.m?.shot(c,r); else if(t===5) for(let i=0;i<2&&at(c,r)===5;i++) hitTile(c,r,c*T+12,r*T+12); }
   for(const o of spores) if(!o.wave&&Math.hypot(o.x-x,o.y-y)<R1) o.t=0;
   if(!sub&&up('w2')>1) for(const v of [-1,0,1]) shots.push({x,y:y-8,vx:v*130,vy:-230,g:620,t:1.4,k:2,sub:true,d:0});
 }
@@ -971,7 +972,7 @@ function reset(){
   cam={x:clamp(P.x-VW/2,0,Math.max(0,COLS*T-VW)),y:clamp(P.y-VH*.7,0,ROWS*T-VH)}; stat={dish:0,gold:0,kill:0,death:0}; clock=0; won=false; respawnT=0; hint='';
   if(L.sp) SP.init(); else if(L.areas) LAB.reset();
 }
-const ENEMY={blob:{w:13,h:32,hp:3},phage:{w:13,h:40,hp:3},mold:{w:13,h:44,hp:5},boss:{w:50,h:92,hp:110},bact:{w:13,h:32,hp:3},shroom:{w:15,h:44,hp:6},crab:{w:15,h:42,hp:4},guard:{w:15,h:46,hp:9},puf:{w:15,h:30,hp:3},orm:{w:12,h:66,hp:5},spir:{w:16,h:28,hp:4},gaer:{w:17,h:34,hp:4},aede:{w:23,h:48,hp:11},dron:{w:36,h:66,hp:85},split:{w:21,h:42,hp:5},turret:{w:15,h:22,hp:5},virus:{w:13,h:30,hp:3},tardi:{w:27,h:34,hp:10},drone:{w:16,h:24,hp:4},
+const ENEMY={blob:{w:13,h:32,hp:3},phage:{w:13,h:40,hp:3},mold:{w:13,h:44,hp:5},boss:{w:50,h:92,hp:110},bact:{w:13,h:32,hp:3},shroom:{w:15,h:44,hp:6},crab:{w:15,h:42,hp:4},guard:{w:15,h:46,hp:9},puf:{w:15,h:30,hp:3},orm:{w:12,h:66,hp:5},spir:{w:16,h:28,hp:4},gaer:{w:17,h:34,hp:4},aede:{w:23,h:48,hp:11},dron:{w:36,h:66,hp:85},fedt:{w:20,h:42,hp:3},stj:{w:17,h:48,hp:6},gift:{w:14,h:38,hp:2},kupf:{w:22,h:36,hp:6},ikte:{w:52,h:60,hp:150},split:{w:21,h:42,hp:5},turret:{w:15,h:22,hp:5},virus:{w:13,h:30,hp:3},tardi:{w:27,h:34,hp:10},drone:{w:16,h:24,hp:4},
   king:{w:34,h:118,hp:170},beast:{w:58,h:86,hp:140},clone:{w:12,h:48,hp:78},moeba:{w:62,h:120,hp:170},chief:{w:40,h:80,hp:195},clot:{w:60,h:120,hp:300},migren:{w:60,h:104,hp:720},kort:{w:60,h:104,hp:820}};
 function makeEnemy(k,x,y){ const d=ENEMY[k], hp=d.hp>50?Math.round(d.hp*DF.hp):Math.max(1,Math.round(d.hp*D.hp)); return {k,x,y,hx:x,hy:y,vx:0,vy:0,w:d.w,h:d.h,hp,max:hp,dir:-1,t:Math.random()*2,st:k==='crab'?'cling':'idle',flash:0,seed:Math.random()*9}; }
 
@@ -1145,6 +1146,7 @@ function zap(e){                     // elektroden: lynet springer til de to næ
 function hitTile(c,r,x,y){
   splat(x,y);
   if(at(c,r)===12&&!(taught.t12>time)){ taught.t12=time+3; popup(c*T+12,r*T-10,'Revnet. Den skal sprænges','#c8d4e6'); }
+  if(at(c,r)===11) return L.m?.shot(c,r);
   if(at(c,r)!==5) return;
   const i=r*COLS+c, hp=crateHp.get(i)-1; crateHp.set(i,hp);
   if(hp<=0){
@@ -1357,7 +1359,7 @@ function update(dt){
     // syre
     if(at(Math.floor(P.x/T),Math.floor((P.y-6)/T))===3){
       puff(P.x,P.y-4,30,C.green,190,{up:90}); noise(.3,.14,1800); P.hp--; shake=6; flash=.25;
-      if(P.hp<=0&&!revive()) die(); else { Object.assign(P,{x:P.safe.x,y:P.safe.y,vx:0,vy:0,inv:1.4,mover:null}); popup(P.x,P.y-60,'Syre!','#95e858'); }
+      if(P.hp<=0&&!revive()) die(); else { Object.assign(P,{x:P.safe.x,y:P.safe.y,vx:0,vy:0,inv:1.4,mover:null}); popup(P.x,P.y-60,L.acid||'Syre!','#95e858'); }
     }
     for(const c of checks) if(!c.on&&Math.abs(P.x-c.x)<22&&Math.abs(P.y-c.y)<30){ c.on=true; spawn={x:c.x,y:c.y}; P.hp=Math.min(maxHp(),P.hp+1); saveRun(); popup(c.x,c.y-62,'Data gemt','#7dffb0'); tone(520,.12,'square',.07); tone(780,.2,'square',.07,780,.12); }
     for(const l of lasers) if(laserOn(l)===2&&Math.abs(P.x-l.x)<W0+3&&P.y>l.y0&&P.y-P.h<l.y1) hurt(P.x<l.x?-1:1);
@@ -1539,11 +1541,11 @@ function render(){
     R(ctx,'#10162e',s.x-2,s.y-2,w+4,38); R(ctx,'#61708f',s.x,s.y,w,34); R(ctx,'#0c1a30',s.x+2,s.y+2,w-4,30); R(ctx,'#ffffff10',s.x+2,s.y+2+(time*14%28),w-4,2);
     text(a,s.x+w/2,s.y+14,11,'#ffc33a','center'); text(s.b,s.x+w/2,s.y+27,10,'#8fe8ff','center'); light(s.x+w/2,s.y+17,60,'#6fd0ff',.8,.1); }
   // syre
-  const c0=Math.max(0,cx/T|0), c1=Math.min(COLS-1,c0+Math.ceil(VW/T)+1), r0=Math.max(0,cy/T|0), r1=Math.min(ROWS-1,r0+Math.ceil(VH/T)+1);
+  const AC4=L.acidC||['#1f6b1c','#4fbf3c','#dcff9a','#7dff5c'], c0=Math.max(0,cx/T|0), c1=Math.min(COLS-1,c0+Math.ceil(VW/T)+1), r0=Math.max(0,cy/T|0), r1=Math.min(ROWS-1,r0+Math.ceil(VH/T)+1);
   for(let c=c0;c<=c1;c++)for(let r=r0;r<=r1;r++){ const t=tiles[r*COLS+c], X=c*T, Y=r*T;
-    if(t===3){ const surf=at(c,r-1)!==3; R(ctx,'#1f6b1c',X,Y+(surf?5:0),T,T-(surf?5:0)); if(surf){ const W=x=>Y+4+Math.sin(x*.09+time*2.4)*1.8+Math.sin(x*.21-time*1.7), pts=[]; for(let i=0;i<=8;i++) pts.push([X+i*3,W(X+i*3)]);
-        shape(ctx,'#4fbf3c',[...pts,[X+T,Y+13],[X,Y+13]]); ctx.strokeStyle='#dcff9a'; ctx.lineWidth=1.4; ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); if(c%2===0) light(X+T/2,Y+8,72,'#7dff5c',.75,.12); }
-      const k=(time*.5+((c*37+r*11)%10)/10)%1; dot(ctx,'#95e85899',X+3+(c*13)%18,Y+T-k*T*(surf?.6:1),1.1); } }
+    if(t===3){ const surf=at(c,r-1)!==3; R(ctx,AC4[0],X,Y+(surf?5:0),T,T-(surf?5:0)); if(surf){ const W=x=>Y+4+Math.sin(x*.09+time*2.4)*1.8+Math.sin(x*.21-time*1.7), pts=[]; for(let i=0;i<=8;i++) pts.push([X+i*3,W(X+i*3)]);
+        shape(ctx,AC4[1],[...pts,[X+T,Y+13],[X,Y+13]]); ctx.strokeStyle=AC4[2]; ctx.lineWidth=1.4; ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); if(c%2===0) light(X+T/2,Y+8,72,AC4[3],.75,.12); }
+      const k=(time*.5+((c*37+r*11)%10)/10)%1; dot(ctx,AC4[2]+'99',X+3+(c*13)%18,Y+T-k*T*(surf?.6:1),1.1); } }
   if(L.areas) LAB.scene();
   drawHazards();
   ctx.imageSmoothingEnabled=false; slice('front'); ctx.imageSmoothingEnabled=true;
@@ -1565,7 +1567,7 @@ function render(){
   for(const l of lasers) if(vis(l.x,(l.y0+l.y1)/2,120)){ const on=laserOn(l); R(ctx,'#61708f',l.x-7,l.y0,14,7); R(ctx,'#61708f',l.x-7,l.y1-4,14,4);
     if(on===2){ ctx.fillStyle='#ff2f5a'; ctx.fillRect(l.x-3,l.y0+7,6,l.y1-l.y0-11); ctx.fillStyle='#ffe0e8'; ctx.fillRect(l.x-1,l.y0+7,2,l.y1-l.y0-11); for(let i=0;i<4;i++) light(l.x,lerp(l.y0,l.y1,(i+.5)/4),55,'#ff3f6a',1,.4); }
     else if(on===1&&time*20%2<1){ ctx.fillStyle='#ff5f7a88'; ctx.fillRect(l.x-.5,l.y0+7,1,l.y1-l.y0-11); } R(ctx,on?'#ff3f5a':'#3a1420',l.x-2,l.y0+2,4,3); }
-  for(const w of switches) if(vis(w.x,w.y)){ if(w.pulse){ const c=w.on?'#7dffb0':'#4fd8ff'; rr(ctx,'#1a2038',w.x-13,w.y-17,26,34,4); rr(ctx,'#61708f',w.x-11.5,w.y-15.5,23,31,3); rr(ctx,'#0d1830',w.x-8,w.y-11,16,22,2); shape(ctx,c,[[w.x+2,w.y-9],[w.x-6,w.y+2],[w.x-1,w.y+2],[w.x-2,w.y+9],[w.x+6,w.y-3],[w.x+1,w.y-3]]); light(w.x,w.y,58,c,1,w.on?.4:.18+.12*Math.sin(time*4)); if(w.left>0) R(ctx,'#ffe95a',w.x-11,w.y+18,22*w.left/w.tm,2.4); continue; }
+  for(const w of switches) if(!w.hide&&vis(w.x,w.y)){ if(w.pulse){ const c=w.on?'#7dffb0':'#4fd8ff'; rr(ctx,'#1a2038',w.x-13,w.y-17,26,34,4); rr(ctx,'#61708f',w.x-11.5,w.y-15.5,23,31,3); rr(ctx,'#0d1830',w.x-8,w.y-11,16,22,2); shape(ctx,c,[[w.x+2,w.y-9],[w.x-6,w.y+2],[w.x-1,w.y+2],[w.x-2,w.y+9],[w.x+6,w.y-3],[w.x+1,w.y-3]]); light(w.x,w.y,58,c,1,w.on?.4:.18+.12*Math.sin(time*4)); if(w.left>0) R(ctx,'#ffe95a',w.x-11,w.y+18,22*w.left/w.tm,2.4); continue; }
     if(w.left>0) R(ctx,'#ffe95a',w.x-11,w.y+17,22*w.left/w.tm,2.4); dot(ctx,'#262e44',w.x,w.y,14); dot(ctx,'#93a4bf',w.x,w.y,12.4); dot(ctx,'#262e44',w.x,w.y,10.6); dot(ctx,w.on?'#7dffb0':w.col||'#3f9cff',w.x,w.y,8+(w.on?0:Math.sin(time*5)*1.2)); dot(ctx,'#ffffffaa',w.x-2.6,w.y-2.8,2); light(w.x,w.y,60,w.on?'#7dffb0':w.col||'#3f9cff',1,.35); }
   for(const c of checks) if(vis(c.x,c.y)){ draw(I.term[+c.on],c.x,c.y,15,47); light(c.x,c.y-36,46,c.on?'#5fffa0':'#ff4f5f',.8,.22); }
   for(const i of items){ if(!vis(i.x,i.y)) continue; const b=Math.sin(time*3+i.x*.05)*2.5;
@@ -1749,8 +1751,8 @@ let labTab='krop';
 const showWallet=()=>{ const b=document.createElement('b'); b.textContent=lab.dish+' skåle'; $('labb').replaceChildren('Værksted ',b); };
 function picture(im,w=im.lw??im.width,h=im.lh??im.height){ const c=canvas(96,96), g=c.getContext('2d'), k=Math.min(96/w,96/h); g.drawImage(im,(96-w*k)/2,(96-h*k)/2,w*k,h*k); c.setAttribute('aria-hidden','true'); return c; }
 function card(im,title,dots,desc,btn,locked){ const d=document.createElement('div'); d.className='card'+(locked?' locked':''); const put=(t,x)=>{ const q=document.createElement(t); q.textContent=x; d.append(q); return q; }; d.append(picture(im)); put('b',title); if(dots) put('i',dots); put('small',desc); if(btn){ const q=put('button',btn[0]); q.disabled=!btn[1]; q.setAttribute('aria-label',`${title}: ${btn[0]}`); if(btn[1]) q.onclick=btn[1]; } return d; }
-const FOES=[['bact','Bakterie','Deler sig, hvis den får lov at leve for længe. Skyd den først.'],['shroom','Hattesvamp','Lukker hatten, når du er tæt på. Skyd, når den åbner, eller spræng den.'],['crab','Loftsfag','Hænger i loftet og lader sig falde. Skyd den ned, før du går under.'],['guard','Vagtrobot','Skjoldet stopper skud forfra. Ram bagfra, eller brug nervepuls.'],['blob','Slimbakterie','Løber mod dig'],['virus','Virus','Hopper efter dig'],['phage','Fag','Dykker ned mod dig'],['mold','Svamp','Kaster sporer'],['split','Delende celle','Bliver til to'],['tardi','Bjørnedyr','Stormer lige frem'],['puf','Støvbold','Brister i sporer. Skyd på afstand.'],['turret','Kanon','Sigter, før den skyder'],['drone','Drone','Holder afstand og skyder'],['boss','Moderkolonien','Laboratoriet'],['orm','Ormeyngel','Bor under gulvet og hugger op, hvor du står. Flyt dig, når det ryster, og skyd.'],['spir','Spiralbakterie','Sigter og borer sig frem. Sidder fast, når den rammer en væg.'],['gaer','Gærcelle','Hop på den, og bliv kastet højt op. Skyder du den, slipper den gas.'],['aede','Ædecelle','Suger dig ind og æder skud. Giv den en kolbe, eller ram den, mens den tygger.'],['dron','Dronningeormen','Tarmen'],['beast','Urdyret','Biokuplen'],['clone','Parasitten','Rumstationen'],['moeba','Kæmpeamøben','Mikroskopskibet'],['chief','Overvagten','Nattevagten'],['clot','Blodproppen','Blodbanen'],['kort','Kortslutningen','Nervebanen'],['migren','Migrænen','Hjernen']];
-const foePic=k=>window.GUT?.art[k]?GUT.art[k][k==='aede'||k==='dron'?1:0]:k==='king'?E.phage[0]:k==='beast'?E.tardi[0]:k==='turret'?I.turret:k==='clone'?tint(A.idle[0]):window.SP?.art[k]?SP.art[k]:Array.isArray(E[k])?E[k][0]:E[k];
+const FOES=[['bact','Bakterie','Deler sig, hvis den får lov at leve for længe. Skyd den først.'],['shroom','Hattesvamp','Lukker hatten, når du er tæt på. Skyd, når den åbner, eller spræng den.'],['crab','Loftsfag','Hænger i loftet og lader sig falde. Skyd den ned, før du går under.'],['guard','Vagtrobot','Skjoldet stopper skud forfra. Ram bagfra, eller brug nervepuls.'],['blob','Slimbakterie','Løber mod dig'],['virus','Virus','Hopper efter dig'],['phage','Fag','Dykker ned mod dig'],['mold','Svamp','Kaster sporer'],['split','Delende celle','Bliver til to'],['tardi','Bjørnedyr','Stormer lige frem'],['puf','Støvbold','Brister i sporer. Skyd på afstand.'],['turret','Kanon','Sigter, før den skyder'],['drone','Drone','Holder afstand og skyder'],['boss','Moderkolonien','Laboratoriet'],['orm','Ormeyngel','Bor under gulvet og hugger op, hvor du står. Flyt dig, når det ryster, og skyd.'],['spir','Spiralbakterie','Sigter og borer sig frem. Sidder fast, når den rammer en væg.'],['gaer','Gærcelle','Hop på den, og bliv kastet højt op. Skyder du den, slipper den gas.'],['aede','Ædecelle','Suger dig ind og æder skud. Giv den en kolbe, eller ram den, mens den tygger.'],['dron','Dronningeormen','Tarmen'],['fedt','Fedtdråbe','Hopper som en bold og deler sig i to. Hold afstand, når du skyder.'],['stj','Stjernecelle','Kaster en tråd og hiver dig ind. Dash river den over, og et skud får den til at slippe.'],['gift','Giftdråbe','Halvt nedbrudt er den værre. Skyd den to gange, så bliver den harmløs.'],['kupf','Kupffercelle','Sidder fast i væggen og griber ud efter dig. Flyt dig, når den sigter.'],['ikte','Leverikten','Leveren'],['beast','Urdyret','Biokuplen'],['clone','Parasitten','Rumstationen'],['moeba','Kæmpeamøben','Mikroskopskibet'],['chief','Overvagten','Nattevagten'],['clot','Blodproppen','Blodbanen'],['kort','Kortslutningen','Nervebanen'],['migren','Migrænen','Hjernen']];
+const foePic=k=>window.LIV?.art[k]?LIV.art[k][0]:window.GUT?.art[k]?GUT.art[k][k==='aede'||k==='dron'?1:0]:k==='king'?E.phage[0]:k==='beast'?E.tardi[0]:k==='turret'?I.turret:k==='clone'?tint(A.idle[0]):window.SP?.art[k]?SP.art[k]:Array.isArray(E[k])?E[k][0]:E[k];
 function showLab(msg){
   $('ltabs').replaceChildren(...[['krop','Krop og evner'],['våben','Våben'],['guld','Guldpipetter'],['fjender','Fjender']].map(([k,n])=>{ const b=document.createElement('button'); b.textContent=n; b.setAttribute('aria-pressed',labTab===k); b.onclick=()=>{ labTab=k; showLab(); }; return b; }));
   $('lmsg').textContent=msg||(labTab==='guld'?`Du har fundet ${lab.gold.length} guldpipetter. Samme pipette tæller kun én gang.`:labTab==='fjender'?'Hver fjende har sin egen måde at være på.':labTab==='våben'?`Du har ${lab.dish} skåle og ${partsFree()} ${partsFree()===1?'våbendel':'våbendele'}. Dele er gemt i Laboratoriet, og du får én for hver klaret bane.`:`Du har ${lab.dish} petriskåle.`);
@@ -1912,7 +1914,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=24;                      // sættes af windows/udgiv.mjs
+const UDGAVE=25;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
@@ -2005,6 +2007,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 </script>
 <script src="laboratoriet.js"></script>
 <script src="tarmen.js"></script>
+<script src="leveren.js"></script>
 <script src="koncepter.js"></script>
 <script src="baner.js"></script>
 <script src="hjernen.js"></script>
