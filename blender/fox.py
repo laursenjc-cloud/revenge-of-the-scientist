@@ -158,7 +158,7 @@ def build(p, gun=False):
     up = []; tb = g('breath')
     def torso(P):
         Q = P.copy(); Q[..., 1] = np.abs(Q[..., 1]); d = ell(Q, (-.2, 0, .5), (5.4, 6.2, 4.6)); d = smin(d, ell(Q, (-.1, 0, 6.3), (4., 4.6, 4.2)), 2.4)
-        d = smin(d, ell(Q, (0, 0, 11.4+tb*.3), (4.9+tb*.15, 5.7, 5.2)), 2.6); d = smin(d, ell(Q, (3.2+tb*.15, 2.5, 10.9+tb*.3), (2.5, 2.7, 2.5)), 1.7)
+        d = smin(d, ell(Q, (0, 0, 11.4+tb*.3), (4.9+tb*.15, 5.7, 5.2)), 2.6); d = smin(d, ell(Q, (1.6, 0, 5.4), (6., 6.9, 6.6)), 2.4) if g('mand') else smin(d, ell(Q, (3.2+tb*.15, 2.5, 10.9+tb*.3), (2.5, 2.7, 2.5)), 1.7)
         d = smin(d, cap(Q, (-.5, 0, 15.3+tb*.4), (-.6, 5.9, 14.2+tb*.4), 2.5, 2.7), 2.); d = smin(d, cap(P, (-1.2, 0, 15), (-.9, 0, 18.2), 3.7, 3.5), 1.1)
         x, y, z = P[..., 0], P[..., 1], P[..., 2]; v = np.abs(y)-np.clip((z-5.)*.36, 0, 3.3); inn = np.clip(-v/.25, 0, 1)*(x > 1.5); d = d+.55*inn
         d = d+.07*np.sin(z*2.3+np.abs(y)*1.6)*np.exp(-((z-6.)/3.)**2); return smax(d, z-18., .3)
@@ -210,7 +210,7 @@ def build(p, gun=False):
     for o in objs: o.parent = root
     group(up, Tw, root)
     # hoved og hestehale
-    hd = head(g('blink'), g('mouth'), g('smil', 1.), g('vred')); hc = Tw @ Vector((.7, 0, 27.2+tb*.4)); HM = Matrix.Translation(hc) @ Matrix.Rotation(g('hyaw'), 4, 'Z') @ Matrix.Rotation(g('nod'), 4, 'Y'); group(hd, HM, root)
+    hd = head(g('blink'), g('mouth'), g('smil', 1.), g('vred'), bool(g('mand'))); hc = Tw @ Vector((.7, 0, 27.2+tb*.4)); HM = Matrix.Translation(hc) @ Matrix.Rotation(g('hyaw'), 4, 'Z') @ Matrix.Rotation(g('nod'), 4, 'Y'); group(hd, HM, root)
     b = HM @ Vector((-9.6, 0, 3.2)); dr = g('tail', [0, 0]); wav = g('wave'); pts, rs = [], []
     for i in range(9):
         t = i/8; back = 5.6*sin(min(1, t*1.7)*pi/2)+dr[0]*t**1.1+.9*sin(wav+t*4)*t; dn = -17*t**1.25+2.2*sin(t*pi)+dr[1]*t**1.2; pts.append(A([b.x-back, b.y-.4*t, b.z+dn+.7*sin(wav+1+t*4)*t])); rs.append([1.7, 3., 3.7, 3.8, 3.5, 2.9, 2.2, 1.3, .25][i])

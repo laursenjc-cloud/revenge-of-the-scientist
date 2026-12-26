@@ -15,15 +15,20 @@
 #ts .aand,#ts .pip{position:absolute;inset:0}
 #ts canvas{position:absolute;inset:0;width:100%;height:100%}
 /* side 1 */
-#ts .s1 .r1{left:1.2%;top:1.6%;width:97.6%;height:54%;--clip:polygon(0 0,100% 0,100% 90%,0 100%);--fy:-3cqh} #ts .s1 .r1 img{object-position:50% 30%}
-#ts .s1 .r2{left:1.2%;top:54.4%;width:42%;height:44%;--clip:polygon(0 6.8%,100% 2.4%,90% 100%,0 100%);--fx:-3cqw;--fr:-1deg}
-#ts .s1 .r3{left:40.6%;top:52%;width:58.2%;height:46.4%;--clip:polygon(6.9% 6.2%,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg}
-#ts .s1 .pip{left:-4%;right:4%}
+#ts .s1 .r1{left:1.2%;top:1.6%;width:97.6%;height:48%;--clip:polygon(0 0,100% 0,100% 92%,0 100%);--fy:-3cqh} #ts .s1 .r1 img{object-position:50% 40%}
+#ts .s1 .r2{left:1.2%;top:50%;width:27%;height:48.4%;--clip:polygon(0 1.6%,100% 0,91% 100%,0 100%);--fx:-3cqw;--fr:-1deg}
+#ts .s1 .r3{left:26.6%;top:48.6%;width:44.6%;height:49.8%;--clip:polygon(5.4% 2.6%,100% 0,93% 100%,0 100%);--fy:3cqh} #ts .s1 .r3 img{object-position:38% 50%}
+#ts .s1 .r4{left:69%;top:46.8%;width:29.8%;height:51.6%;--clip:polygon(10.4% 3.4%,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg}
 /* side 2 */
-#ts .s2 .r1{left:1.2%;top:1.6%;width:57.5%;height:48%;--clip:polygon(0 0,100% 0,93% 100%,0 100%);--fx:-3cqw}
-#ts .s2 .r2{left:55.7%;top:1.6%;width:43.1%;height:48%;--clip:polygon(9.5% 0,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg} #ts .s2 .r2 img{object-position:50% 100%}
-#ts .s2 .r3{left:1.2%;top:51.2%;width:41%;height:47.2%;--clip:polygon(0 0,91% 0,100% 100%,0 100%);--fx:-3cqw;--fr:-1deg}
-#ts .s2 .r4{left:39.5%;top:51.2%;width:59.3%;height:47.2%;--clip:polygon(0 0,100% 0,100% 100%,6.2% 100%);--fx:3cqw}
+#ts .s2 .r1{left:1.2%;top:1.6%;width:54.5%;height:45.4%;--clip:polygon(0 0,100% 0,93% 100%,0 100%);--fx:-3cqw}
+#ts .s2 .r2{left:52.7%;top:1.6%;width:46.1%;height:45.4%;--clip:polygon(8.3% 0,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg}
+#ts .s2 .r3{left:1.2%;top:48.4%;width:97.6%;height:50%;--clip:polygon(0 0,100% 0,100% 100%,0 100%);--fy:3cqh} #ts .s2 .r3 img{object-position:50% 78%}
+#ts .s2 .pip{left:-4%;right:4%}
+/* side 3 */
+#ts .s3 .r1{left:1.2%;top:1.6%;width:57.5%;height:48%;--clip:polygon(0 0,100% 0,93% 100%,0 100%);--fx:-3cqw}
+#ts .s3 .r2{left:55.7%;top:1.6%;width:43.1%;height:48%;--clip:polygon(9.5% 0,100% 0,100% 100%,0 100%);--fx:3cqw;--fr:1deg} #ts .s3 .r2 .lag img{object-position:70% 50%}
+#ts .s3 .r3{left:1.2%;top:51.2%;width:41%;height:47.2%;--clip:polygon(0 0,91% 0,100% 100%,0 100%);--fx:-3cqw;--fr:-1deg} #ts .s3 .r3 img{object-position:35% 50%}
+#ts .s3 .r4{left:39.5%;top:51.2%;width:59.3%;height:47.2%;--clip:polygon(0 0,100% 0,100% 100%,6.2% 100%);--fx:3cqw}
 /* lys og liv */
 #ts .roed{animation:tsalarm 2.4s ease-in-out infinite}
 @keyframes tsalarm{0%,100%{opacity:.05}45%,60%{opacity:1}}
@@ -34,16 +39,26 @@
 #ts .pip{animation:tspip 2.8s ease-in-out infinite;transform-origin:80% 110%} #ts .taler .pip{animation-duration:.42s}
 @keyframes tspip{0%,100%{transform:rotate(-.7deg)}50%{transform:translateY(-1.2%) rotate(.9deg)}}
 #ts .baggrund{background:radial-gradient(ellipse 34% 60% at 80% 50%,#58d8ff88,#0000),radial-gradient(ellipse 50% 80% at 10% 40%,#a81838cc,#0000),linear-gradient(120deg,#33124e,#16205e)}
-#ts .ond{background:radial-gradient(ellipse 45% 70% at 42% 60%,#2ee6b088,#0000),linear-gradient(200deg,#06202c,#0c5a58)}
 #ts .straaler{inset:-60%;left:-28%;background:repeating-conic-gradient(from 0deg at 62% 50%,#8fe8ff24 0 5deg,#0000 5deg 12deg);animation:tsdrej 60s linear infinite;transform-origin:62% 50%}
-#ts .ond+.straaler{left:-60%;background:repeating-conic-gradient(from 0deg at 50% 52%,#02101899 0 6deg,#0000 6deg 14deg);transform-origin:50% 52%;animation-duration:40s}
+#ts .vrede{background:radial-gradient(ellipse 55% 65% at 50% 55%,#ff7a3cdd,#0000),linear-gradient(160deg,#5c0a24,#a81838)}
+#ts .vrede+.straaler{left:-60%;background:repeating-conic-gradient(from 0deg at 50% 52%,#3a041899 0 6deg,#0000 6deg 14deg);transform-origin:50% 52%;animation-duration:40s}
 @keyframes tsdrej{to{transform:rotate(360deg)}}
-#ts .groen{position:absolute;inset:0;background:radial-gradient(ellipse 40% 90% at 15% 50%,#5dff6a55,#0000);animation:tsflim 3.1s steps(1) infinite}
-@keyframes tsflim{0%,100%{opacity:.9}12%{opacity:.3}14%{opacity:1}52%{opacity:.6}55%{opacity:.15}58%{opacity:.95}}
-#ts .skygge{transition:transform 3.4s linear,opacity 1.2s 2.4s} #ts .gaar .skygge{transform:translateX(3.6%);opacity:0}
-#ts .krymper{position:absolute;inset:0;transform:translate(-31%,2%) scale(1.12);transform-origin:50% 60%}
-#ts .gaar .krymper{animation:tskrymp 2.6s cubic-bezier(.5,0,.5,1) forwards}
-@keyframes tskrymp{0%{transform:translate(-31%,2%) scale(1.12)}30%{transform:translate(-31%,-4%) scale(.7) rotate(200deg)}55%{transform:translate(-36%,1%) scale(.1) rotate(720deg)}65%{transform:translate(-30%,1%) scale(.09) rotate(740deg)}100%{transform:translate(-9%,1%) scale(.17) rotate(735deg)}}
+#ts .ryster{position:absolute;inset:0;animation:tsryst .16s linear infinite} @keyframes tsryst{25%{transform:translate(.25%,-.2%)}75%{transform:translate(-.25%,.15%)}}
+#ts .kantine{background:radial-gradient(ellipse 60% 80% at 75% 20%,#ffe6a8,#0000),linear-gradient(150deg,#d98f4e,#8a4a5c)}
+#ts .bord{background:repeating-linear-gradient(92deg,#5a3524 0 7%,#4d2c1e 7% 7.5%,#623b28 7.5% 15%,#4d2c1e 15% 15.4%)}
+#ts .brev{position:absolute;width:42%;height:58%;background:#fbf8ee;border:.2cqw solid #10122a;padding:.8cqw .9cqw;box-shadow:.3cqw .4cqw 0 #0006;color:#12142a;font-size:calc(1.25cqw*min(var(--k),1.25));line-height:1.1}
+#ts .brev u{display:block;height:.28cqw;margin:.7cqw 0 0;background:#9aa0b4} #ts .brev u:last-of-type{width:60%}
+#ts .brev em{position:absolute;left:50%;bottom:12%;font:400 2.3cqw/1 Bangers,Impact,sans-serif;font-style:normal;border:.25cqw solid;border-radius:.4cqw;padding:.3cqw .6cqw;transform:translateX(-50%) rotate(-9deg);color:#12803e;white-space:nowrap}
+#ts .brev.nej em{color:#d0142e;font-size:3cqw}
+#ts .brev:nth-of-type(2){left:4%;top:15%;transform:rotate(-7deg)} #ts .brev:nth-of-type(3){left:49%;top:14%;transform:rotate(5deg)} #ts .brev:nth-of-type(4){left:22%;top:47%;transform:rotate(-2deg);height:49%;width:50%}
+#ts .brev.ja em{bottom:38%;font-size:2.1cqw}
+#ts .krymper{position:absolute;inset:0;transform:translate(46%,5%);transform-origin:21% 87%} #ts .krymper img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ts .gaar .krymper{animation:tskrymp 2.4s cubic-bezier(.5,0,.5,1) .3s forwards}
+@keyframes tskrymp{30%{transform:translate(46%,-9%) scale(.8,.9)}60%{transform:translate(46%,-5%) scale(.42) rotate(6deg)}100%{transform:translate(46%,6%) scale(.13)}}
+#ts .dyk,#ts .ind-i{position:absolute;inset:0} #ts .dyk img,#ts .ind-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ts .dyk{transform:translate(26%,-34%) scale(.3) rotate(38deg);transition:transform .7s ease-in,opacity .15s .6s} #ts .gaar .dyk{transform:translate(-1%,33%) scale(.12) rotate(60deg);opacity:0}
+#ts .ind-i{transform:translate(-24%,16%) scale(.62) rotate(-6deg);transition:transform 4.5s ease-out} #ts .gaar .ind-i{transform:translate(-1%,4%) scale(.24) rotate(-2deg)}
+#ts .bang{animation:tsbang .6s linear} @keyframes tsbang{0%{filter:brightness(3)}20%{transform:translate(1%,-1%)}40%{transform:translate(-1%,1%)}60%{transform:translate(.6%,.5%)}80%{transform:translate(-.4%,-.3%)}}
 #ts .streg path{fill:none;stroke:#ffe95a;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1} #ts .streg{position:absolute;inset:0;width:100%;height:100%}
 #ts .gaar .streg path{animation:tsstreg .55s ease-out forwards;animation-delay:calc(var(--i)*.22s)}
 @keyframes tsstreg{to{stroke-dashoffset:0}}
@@ -54,7 +69,7 @@
 #ts .boble{background:#fff;border:.22cqw solid #10122a;border-radius:2.6cqw/2.8cqw;padding:.75cqw 1.2cqw .9cqw;text-align:center}
 #ts .boble svg{position:absolute;width:3cqw;height:3cqw;overflow:visible;fill:#fff;stroke:#10122a;stroke-width:.22cqw;stroke-linejoin:round}
 #ts .boble.pipb{background:#d9fbff;border-color:#0a5f86;border-radius:.7cqw} #ts .pipb svg{fill:#d9fbff;stroke:#0a5f86}
-#ts .boble.klon{background:#0c2f34;color:#b8ffe9;border-color:#4fe8bd} #ts .klon svg{fill:#0c2f34;stroke:#4fe8bd}
+#ts .boble.neid{background:#fff0cf;border-color:#7a1f2c} #ts .neid svg{fill:#fff0cf;stroke:#7a1f2c}
 #ts .kasse{background:#ffd84a;border:.22cqw solid #10122a;padding:.45cqw 1.1cqw .55cqw}
 #ts .boble i{font-style:normal;visibility:hidden}
 #ts .lyd{position:absolute;z-index:4;font:400 5cqw/1 Bangers,Impact,sans-serif;color:#ff3b52;-webkit-text-stroke:.5cqw #10122a;paint-order:stroke fill;opacity:0;pointer-events:none}
@@ -62,4 +77,4 @@
 @keyframes tslyd{from{opacity:0;transform:rotate(var(--v)) scale(2)}to{opacity:1;transform:rotate(var(--v))}}
 #ts .tip{position:absolute;right:1.4cqw;bottom:1.2cqw;z-index:9;background:#080a16d8;color:#dfe6ff;border:1px solid #5866b0;border-radius:6px;padding:4px 10px;font-size:clamp(11px,1.9cqh,24px);overflow:hidden;pointer-events:none}
 #ts .tip::before{content:'';position:absolute;inset:0;background:#ff5a9c88;transform-origin:0 0;transform:scaleX(var(--h,0));z-index:-1}
-@media(prefers-reduced-motion:reduce){#ts .roed,#ts .aand,#ts .pip,#ts .straaler,#ts .groen{animation:none}#ts .roed{opacity:.6}}
+@media(prefers-reduced-motion:reduce){#ts .roed,#ts .aand,#ts .pip,#ts .straaler,#ts .ryster{animation:none}#ts .roed{opacity:.6}}

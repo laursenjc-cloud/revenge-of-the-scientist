@@ -25,6 +25,8 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Knoglebroen lægges i sigteretningen, aldrig længere væk end et hop (`boneSpot`).
 - Sværhedsgrader ligger i `MODES`. De gælder fra banens start.
 - Mus og tastatur, controller og touch skal alle virke. Taster (`binds`) og controllerknapper (`padBinds`) kan ændres hver for sig.
+- Historien: Dr. Neidermann (Reviewer 2) afviser Dr. Foxenfields artikel. Hun bygger en skrumpemaskine, og et uheld får kulturerne i Laboratoriet til at vokse. Bagefter lander hun i hans kaffe og nedkæmper hans onde organer ét for ét, til sidst parasitten i hjernen. Slutning: artiklen bliver godkendt. Rumstationen og Nattevagten er endnu ikke bygget om til organer.
+- Næste opdatering: al tekst på engelsk med mulighed for at skifte til dansk. Læg ikke tekst ind i billederne.
 - Historien vises som tegneseriesider (`game/tegneserie.js` + `.css`). Billederne `t<side>-<lag>.webp` laves med `blender/tegneserie.py`. `game/` må ikke have undermapper.
 - `FRIT=true` i index.html holder alle baner åbne, mens brugeren tester. Sæt den til false, før spillet er færdigt. Uden den låses banerne op i rækkefølge (`toGo`, `mayPlay`), og en klaret bane kan altid spilles igen. Hver hovedbane har sit eget gemte punkt (`saves`, `enter`).
 - Hvad der er fundet, ligger i `rec`, `lab.gold` og `lab.parts`. `progress(i)` giver procent og tal til menuen. `TOT` er antallet i hver bane og skal svare til `tally()`, når en bane ændres.
