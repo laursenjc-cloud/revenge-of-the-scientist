@@ -2,7 +2,7 @@
 Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 
 - Ret kun i `game/`. Kør derefter `npm run udgiv` i `windows/`, og commit både `game/` og `dist/`. Et push til `main` er en udgivelse: installerede programmer henter `dist/` ved næste start.
-- `index.html`: motor (egen WebGL2-tegning, `GLCanvas`), sideværts baner, menu, laboratorium, input. `baner.js`: Mikroskopskibet, Nattevagten og Blodbanen (`SP`). `hjernen.js`: Hjernen. `nerven.js`: Nervebanen (deler skud, fjender og tegning med Hjernen). `koncepter.js`: prøvebaner. `hero*.js` og `hero.webp`: figurbilleder fra Blender.
+- `index.html`: motor (egen WebGL2-tegning, `GLCanvas`), sideværts baner, menu, laboratorium, input. `baner.js`: Mikroskopskibet, Nattevagten og Blodbanen (`SP`). `hjernen.js`: Hjernen. `nerven.js`: Nervebanen (deler skud, fjender og tegning med Hjernen). `koncepter.js`: prøvebaner. `hjertet.js`: prøve på Hjertet (højre forkammer), ligger i prøvebanerne, indtil den bliver en hovedbane. `hero*.js` og `hero.webp`: figurbilleder fra Blender.
 - `LEVELS` har faste indeks, fordi fremskridt gemmes efter dem. Rækkefølgen styres af `ORDER`. Nye baner tilføjes sidst i `LEVELS`.
 - Menuen (`#menu`): `data-k` er situationen (`home`, `pause`, `won`, `brief`) og bestemmer, hvilke knapper der vises. `data-p` er siden (`home`, `baner`, `ind`, `hist`, `styr`, `spg`). Brug `kind()`, `page()`, `menuBack()` og `ask()`. Piletaster og controller deler `navigate()`. `menu-fox*.webp` er tegneseriens lag `2f` og `2fb`, spejlvendt.
 - Hæv `SHELL` i både `udgiv.mjs` og `main.js`, hvis spillet kræver et nyere program.

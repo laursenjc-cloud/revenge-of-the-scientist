@@ -1,5 +1,5 @@
 {
- "udgave": 29,
+ "udgave": 30,
  "shell": 1,
  "files": {
   "baner.js": "b4b65d6a71cd54ea4da4195fc6d0e8b0b6f3e4ce331cb9de03c4a0682aa36795",
@@ -9,8 +9,9 @@
   "hero2.js": "6e9de7295317fe6c59c8d4d2fce7ad1821f04148a19abf47db41be912559d48d",
   "hero3.js": "2a7bd1277759f4adf0978feb3d4145f089db3de57b70d89723d658d7ec3a5d88",
   "hjernen.js": "2480390dfcee83889638ceb2e392264900c5e204fdf5415ceff2c2e5d43dae3d",
-  "index.html": "41028ee76cfe2a9b5c3e2a9cd922c41c0f5e1ad7e02810b9f0c8f7f4d48e3b4c",
-  "koncepter.js": "7ae429fa9b12f97562db2b128161e511f2e81d1f532badf95cff97c51315a5e5",
+  "hjertet.js": "f50ef431f83e48c238e88ac6b96014ca1463c03ce0fc88a853b55718caf01faf",
+  "index.html": "31ebc03845c9f122ee72bf6b620722f12208c8a5ee0856ddcf5849be5ee37170",
+  "koncepter.js": "08b85c834c221ec4688e3915179881f4314660170f2c6465fc47dde14c86f5c2",
   "laboratoriet.js": "546215f1a2ecb2f11c76d6311a048627c11bd58e4623fa28065ff95d20675c47",
   "leveren.js": "c7666b63a18143155a2b3b507d5f08401c17c496eabbfc59a2de9ec1a38e7d30",
   "menu-fox.webp": "aecb44958672c237ad07dee62a42518c3f6ce331717f16744c2e0ca544822883",
