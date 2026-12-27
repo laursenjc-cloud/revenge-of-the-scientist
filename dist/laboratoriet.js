@@ -140,7 +140,7 @@ function update(dt){
   const near=L.work.some(([x,y])=>Math.abs(P.x-x*T)<30&&P.y===y*T); M.near=near; if(near&&input.w&&!wUp){ wUp=true; M.back=true; saveRun(); pause('Pause'); labTab='våben'; openLab(false); return; } wUp=!!input.w;
 }
 function sync(){ if(L.m) return L.m.sync(); for(const w of switches){ if(w.opens&&flags.has('dør:'+w.opens)) w.on=true; if(w.grp==='kultur'&&flags.has('dør:d2')||w.grp==='gen'&&flags.has('strøm')||w.grp==='top'&&(flags.has('lås-'+w.id)||flags.has('dør:d7'))||w.id==='ventil'&&flags.has('tømt')||w.id==='term'&&flags.has('arkiv')){ w.on=true; w.left=0; } } if(flags.has('dør:d2')) seq=3; }
-function amb(){ if(L.m) return L.areas[Math.max(0,cur)][6]; const a=AREA[Math.max(0,cur)][6]; return flags.has('strøm')?a:a.map((v,i)=>v*[.58,.6,.68][i]); }
+function amb(){ if(L.m) return L.m.amb?L.m.amb(cur):L.areas[Math.max(0,cur)][6]; const a=AREA[Math.max(0,cur)][6]; return flags.has('strøm')?a:a.map((v,i)=>v*[.58,.6,.68][i]); }
 /* ---------- fjenderne ---------- */
 const dead=e=>{ e.hp=0; if(e.si!==undefined) deadE.add(e.si); };
 function gravity(e,dt){ const oy=e.y; e.vy=Math.min(e.vy+850*dt,460); e.y+=e.vy*dt; const c=Math.floor(e.x/T), r=Math.floor(e.y/T), f=at(c,r); if(e.vy<0&&isSolid(at(c,Math.floor((e.y-e.h)/T)))) e.vy=0; if(e.vy>=0&&(isSolid(f)||(f===2||f===10)&&oy<=r*T+1)){ e.y=r*T; e.vy=0; return true; } if(f===3){ puff(e.x,e.y,20,C.green,150,{up:60}); dead(e); } return false; }

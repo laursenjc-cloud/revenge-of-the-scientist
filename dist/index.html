@@ -68,7 +68,7 @@
   .pad button:focus{outline:3px solid #ffc24a!important;outline-offset:3px}
   #kon{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;gap:.7em;padding:1em;overflow:auto;background:#070a18f2;z-index:3} #kon h2,#kon p{margin:0} #kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5em,1fr));gap:.6em;width:100%;max-width:74em}
   #kon button{font:inherit;cursor:pointer} #kbtn{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center} #kbtn button{font-weight:700;padding:.45em 1.1em;border-radius:7px;border:2px solid #4a5a94;background:#141c3c;color:#e9f1ff} #kbtn button:first-child:not(#kout){background:#ffc24a;color:#241400;border-color:#ffc24a}
-  #kon .kcard{display:grid;grid-template-columns:3.4em 1fr;gap:.1em .8em;align-content:start;text-align:left;border:2px solid #2c3767;border-radius:8px;background:#0f1530;padding:.6em .8em;color:#e9f1ff;white-space:normal;font-weight:400} #kon .kcard:hover,#kon .kcard:focus-visible,#kon .kcard[aria-current=true]{border-color:#ffc24a} .kcard canvas{width:3.4em;height:3.4em;grid-row:1/3;cursor:inherit} .kcard b{align-self:end;color:#ffc33a} .kcard i{font-style:normal;color:#8ff5e0;font-size:.85em} .kcard small,.kcard em{grid-column:1/-1;font-size:.85em;line-height:1.35} .kcard em{font-style:normal;color:#9fb0d8} .touch #kon{gap:.45em;padding:.6em} .touch .kcard small,.touch .kcard em{display:none} .touch #kgrid{grid-template-columns:repeat(5,minmax(0,1fr))} .touch #kon .kcard{min-width:0;font-size:.86em} .touch #kon .kcard{padding:.5em;grid-template-columns:2.6em 1fr;gap:.1em .5em} .touch .kcard canvas{width:2.6em;height:2.6em} .touch #kon h2{font-size:1.2em}
+  #kon .kcard{display:grid;grid-template-columns:3.4em 1fr;gap:.1em .8em;align-content:start;text-align:left;border:2px solid #2c3767;border-radius:8px;background:#0f1530;padding:.6em .8em;color:#e9f1ff;white-space:normal;font-weight:400} #kon .kcard:hover,#kon .kcard:focus-visible,#kon .kcard[aria-current=true]{border-color:#ffc24a} .kcard canvas{width:3.4em;height:3.4em;grid-row:1/3;cursor:inherit} .kcard b{align-self:end;color:#ffc33a} .kcard i{font-style:normal;color:#8ff5e0;font-size:.85em} .kcard small,.kcard em{grid-column:1/-1;font-size:.85em;line-height:1.35} .kcard em{font-style:normal;color:#9fb0d8} .touch #kon{gap:.45em;padding:.6em} .touch .kcard small,.touch .kcard em{display:none} .touch #kgrid{grid-template-columns:repeat(4,minmax(0,1fr))} .touch #kon .kcard{min-width:0;font-size:.86em} .touch #kon .kcard{padding:.5em;grid-template-columns:2.6em 1fr;gap:.1em .5em} .touch .kcard canvas{width:2.6em;height:2.6em} .touch #kon h2{font-size:1.2em}
   .card{display:grid;grid-template-columns:3em 1fr;gap:.15em .8em;align-items:center;text-align:left;border:2px solid #2c3767;border-radius:8px;background:#0f1530;padding:.6em .8em}
   .card canvas{cursor:inherit;width:3em;height:3em;grid-row:1/4;object-fit:contain} .card b{color:#fff} .card small{font-size:.92em;color:#a9b8dd} .card i{font-style:normal;color:#ffc24a;letter-spacing:.15em}
   .card button{grid-column:1/-1;margin-top:.3em} #lab .card button:not(:disabled){background:#37c9b8;border-color:#37c9b8;color:#04211f} #lab .card button:disabled{cursor:default;color:#8b98c4;background:none;border-color:#2c3767}
@@ -625,10 +625,11 @@ const LEVELS=[
   {name:'Blodbanen',sp:'surf',abil:'TURBO',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.3,rate:1.5},boss:{k:'clot',name:'BLODPROPPEN',out:'BLODPROPPEN ER OPLØST'},intro:'Videre med blodet. Surf på bølgerne i portåren, spring over, dyk under, og find vej til leveren.'},
   {name:'Hjernen',sp:'brain',abil:'HOP',cols:1,bx:0,zones:[],d:{hp:2.2,spd:1.3,rate:1.55},boss:{k:'migren',name:'MIGRÆNEN',out:'MIGRÆNEN ER VÆK'},intro:'Du er nået op i Neidermanns stædige hjerne. Husk de ruter, den tænker på, og hop den samme vej på nerveknuderne.'},
   {name:'Nervebanen',sp:'nerve',abil:'HOP',cols:1,bx:0,zones:[],d:{hp:2.1,spd:1.25,rate:1.5},boss:{k:'kort',name:'KORTSLUTNINGEN',out:'STRØMMEN ER TILBAGE'},intro:'Vejen til Neidermanns hjerne går gennem rygmarven. Kør på nervetrådene, og hop fra knude til knude for at lade op.'},
-  {name:'Leveren',cols:190,rows:114,bx:-27,by:90,zones:[],build:()=>LIV.build(),d:{hp:1.6,spd:1.15,rate:1.25},boss:{k:'ikte',name:'LEVERIKTEN',out:'LEVERIKTEN HAR SLUPPET',row:100},intro:'Hvert nej, Neidermann har sagt i 30 år, er endt i hans lever. Følg blodet ind til midten, rens giften ud, og lad galden føre dig ud igen.'}];
-const ORDER=[0,4,1,6,9,2,5,8,7,3], ord=n=>ORDER.indexOf(n);
+  {name:'Leveren',cols:190,rows:114,bx:-27,by:90,zones:[],build:()=>LIV.build(),d:{hp:1.6,spd:1.15,rate:1.25},boss:{k:'ikte',name:'LEVERIKTEN',out:'LEVERIKTEN HAR SLUPPET',row:100},intro:'Hvert nej, Neidermann har sagt i 30 år, er endt i hans lever. Følg blodet ind til midten, rens giften ud, og lad galden føre dig ud igen.'},
+  {name:'Hjertet',cols:190,rows:118,bx:-95,by:94,zones:[],build:()=>HJE.build(),d:{hp:1.75,spd:1.18,rate:1.35},boss:{k:'flim',name:'FLIMMEREN',out:'FLIMMEREN ER STILLE',row:106},intro:'Neidermanns hjerte frøs til is den dag i 1994, da hans egen første artikel blev afvist. Find den sidste gnist, bær den samme vej, som strømmen løber, og få hjertet til at slå igen.'}];
+const ORDER=[0,4,1,6,9,10,2,5,8,7,3], ord=n=>ORDER.indexOf(n);
 // Hovedbanerne er dem, der ses fra siden. Resten er korte afbræk med deres egen spilletype
-const MAIN=[0,1,9,2,3], titleOf=i=>MAIN.includes(i)?'Hovedbane '+(MAIN.indexOf(i)+1):'Afbræk';
+const MAIN=[0,1,9,10,2,3], titleOf=i=>MAIN.includes(i)?'Hovedbane '+(MAIN.indexOf(i)+1):'Afbræk';
 // Banerne låses op i rækkefølge. En klaret bane kan altid spilles igen. toGo er den første, der mangler
 const FRIT=true;                      // alle baner er åbne, mens spillet testes. Sæt til false for at låse dem op i rækkefølge
 const toGo=()=>ORDER.find(i=>!(done[i]>0)), mayPlay=i=>FRIT||finished||done[i]>0||i===(toGo()??ORDER[0]), nextLv=()=>finished||FRIT&&won?ORDER[(ord(lv)+1)%ORDER.length]:toGo()??ORDER[0];
@@ -778,7 +779,7 @@ let lab={v:3,dish:0,gold:[],parts:[],up:{},gear:[],skin:true,life:0}, labNote=''
 const readLab=v=>{ if(!v||typeof v!=='object') return; const uniq=q=>Array.isArray(q)?[...new Set(q.filter(q=>typeof q==='string'))]:[]; lab.dish=Math.max(0,Math.floor(+v.dish||0)); lab.gold=uniq(v.gold); lab.parts=uniq(v.parts); lab.gear=uniq(v.gear); lab.skin=v.skin!==false; lab.up={}; for(const u of UPS) if(v.v===3||u.w===undefined) lab.up[u.k]=clamp(Math.floor(+v.up?.[u.k]||0),0,u.p.length); lab.life=clamp(Math.floor(+v.life||0),0,3);
   if(v.v!==3){ let back=0; const pay=v.v===2?[0,1,2,3,4].flatMap(i=>[['d'+i,[20,40,70]],['r'+i,[20,40,70]],['e'+i,[20,35,60]],['s'+i,[40,70]]]):[['tank',[30,60,100]],...[0,1,2,3,4].map(i=>['w'+i,[40,80]])]; for(const [k,p] of pay) for(let i=0;i<(v.up?.[k]|0);i++) back+=p[i]||0; lab.dish+=back; if(back) labNote=`Våbnene er lavet helt om. Du har fået alle ${back} skåle tilbage, som du brugte på de gamle.`; saveLab(); } };      // køb fra de gamle udgaver betales tilbage
 /* hvad der er fundet i hver bane. Guldpipetter og dele står i lab; her er skåle, hemmelige steder og hvor langt man er nået */
-let TOT=[[126,["0,28,44","0,54,64","0,179,83","0,11,12","0,143,29"],["0,82,85","0,148,48","0,71,11","0,34,73","0,53,37"],["0,82,85","life"]],[173,["1,32,20","1,174,31","1,74,18","1,141,59","1,141,76","1,12,109","1,16,52"],["1,8,35","1,98,66"],["1,8,35","chest","life"]],[97,["2,47,4","2,72,10","2,129,7","2,178,17"],[],["chest"]],[135,["3,32,11","3,85,6","3,254,12","3,208,17"],[],["life","chest"]],[129,["4,a","4,b","4,c"],[],["life"]],[129,["5,a","5,b","5,c"],[],["boks"]],[179,["6,a","6,b","6,c"],[],["life","chest"]],[89,["7,a","7,b","7,c"],[],["chest","life"]],[49,["8,a","8,b","8,c"],[],["chest","life"]],[163,["9,56,72","9,70,28","9,158,77","9,58,95"],["9,10,71","9,129,13"],["9,10,71","chest","life"]]];      // skåle, guld, dele, hemmelige steder. Regnes om, når en bane indlæses
+let TOT=[[126,["0,28,44","0,54,64","0,179,83","0,11,12","0,143,29"],["0,82,85","0,148,48","0,71,11","0,34,73","0,53,37"],["0,82,85","life"]],[173,["1,32,20","1,174,31","1,74,18","1,141,59","1,141,76","1,12,109","1,16,52"],["1,8,35","1,98,66"],["1,8,35","chest","life"]],[97,["2,47,4","2,72,10","2,129,7","2,178,17"],[],["chest"]],[135,["3,32,11","3,85,6","3,254,12","3,208,17"],[],["life","chest"]],[129,["4,a","4,b","4,c"],[],["life"]],[129,["5,a","5,b","5,c"],[],["boks"]],[179,["6,a","6,b","6,c"],[],["life","chest"]],[89,["7,a","7,b","7,c"],[],["chest","life"]],[49,["8,a","8,b","8,c"],[],["chest","life"]],[163,["9,56,72","9,70,28","9,158,77","9,58,95"],["9,10,71","9,129,13"],["9,10,71","chest","life"]],[125,["10,73,6","10,8,32","10,184,96","10,69,63"],["10,9,46","10,117,15"],["chest","life"]]];      // skåle, guld, dele, hemmelige steder. Regnes om, når en bane indlæses
 let rec={}; try{ const v=JSON.parse(localStorage.getItem('foxenfield-fund')); if(v&&typeof v==='object'&&!Array.isArray(v)) for(const i in v) if(LEVELS[i]&&Array.isArray(v[i]?.d)&&Array.isArray(v[i]?.h)&&(v[i].b||0)===(LEVELS[i].v||0)) rec[i]={d:v[i].d,h:v[i].h,w:+v[i].w||0,b:v[i].b}; }catch{}
 const itemId=(i,n=lv)=>i.id||[n,Math.round(i.x/T),Math.round(i.y/T)].join(), HID={'0,82,85':'0,82,85','1,8,35':'1,8,35','9,10,71':'9,10,71'};
 const hidden=(i,n=lv)=>i.k==='life'||i.k==='chest'?n===5?'boks':i.k:HID[itemId(i,n)];      // i Nattevagten ligger begge i boksen
@@ -808,7 +809,7 @@ const up=k=>lab.up[k]|0, perk=i=>lab.gold.length>=PERKS[i].at, maxHp=()=>5+up('h
 let revived=false, taught=new Set();
 
 
-function hit(e,n,k,x,y){ damage(e,e.soft?n*1.6:n,x,y); }
+function hit(e,n,k,x,y){ damage(e,n*(e.soft?1.6:e.tough||1),x,y); }
 function revive(){
   if((!perk(2)||revived)&&lab.life>0){ lab.life--; saveLab(); P.hp=maxHp(); P.inv=3; flash=.3; popup(P.x,P.y-70,'EKSTRA LIV BRUGT','#ffc33a'); puff(P.x,P.y-26,40,C.gold,220,{life:1.5}); [0,5,9,12].forEach((q,k)=>tone(330*2**(q/12),.25,'triangle',.12,330*2**(q/12),k*.1)); return true; }
   if(!perk(2)||revived) return false; revived=true; P.hp=2; P.inv=2.5; flash=.3; popup(P.x,P.y-70,'GENOPLIVET!','#ffc33a'); puff(P.x,P.y-26,40,C.gold,220,{life:1.5}); [0,7,12].forEach((q,k)=>tone(330*2**(q/12),.25,'triangle',.12,330*2**(q/12),k*.1)); return true; }
@@ -853,7 +854,7 @@ function doBro(){                    // tryk viser, hvor broen lander, og slip l
 }
 const pulsR=()=>118*(up('puls')>0?1.3:1), pulsT=()=>up('puls')>1?1.5:3;
 function doPuls(){
-  pulsReq=0; if(!gear.puls||P.pulsC>0||respawnT>0) return; const R1=pulsR(), x=P.x, y=P.y-(L.sp?0:24); P.pulsC=pulsT(); rings.push({x,y,t:.35,r:R1,c:'#4fd8ff'}); tone(160,.3,'sawtooth',.1,1500); noise(.12,.08,3000); shake=Math.max(shake,3); puff(x,y,24,['#4fd8ff','#e8fdff'],R1*2,{g:0});
+  pulsReq=0; if(L.m?.puls) return L.m.puls(); if(!gear.puls||P.pulsC>0||respawnT>0) return; const R1=pulsR(), x=P.x, y=P.y-(L.sp?0:24); P.pulsC=pulsT(); rings.push({x,y,t:.35,r:R1,c:'#4fd8ff'}); tone(160,.3,'sawtooth',.1,1500); noise(.12,.08,3000); shake=Math.max(shake,3); puff(x,y,24,['#4fd8ff','#e8fdff'],R1*2,{g:0});
   for(const e of enemies) if(e.hp>0&&Math.hypot(e.x-x,e.y-e.h/2-y)<R1+e.w){ if(e!==boss) e.stun=Math.max(e.stun||0,2.4); arcs.push({a:[x,y],b:[e.x,e.y-e.h/2],t:.2}); e.flash=.1; }
   for(const o of spores) if(!o.wave&&!L.sp&&Math.hypot(o.x-x,o.y-y)<R1){ o.t=0; puff(o.x,o.y,5,['#4fd8ff','#fff'],80); }
   if(L.sp) return SP.puls(R1); for(const w of switches) if(w.pulse&&!w.on&&Math.hypot(w.x-x,w.y-y)<R1+14){ arcs.push({a:[x,y],b:[w.x,w.y],t:.3}); trigger(w); }
@@ -913,7 +914,7 @@ function reset(){
   cam={x:clamp(P.x-VW/2,0,Math.max(0,COLS*T-VW)),y:clamp(P.y-VH*.7,0,ROWS*T-VH)}; stat={dish:0,gold:0,kill:0,death:0}; clock=0; won=false; respawnT=0; hint='';
   if(L.sp) SP.init(); else if(L.areas) LAB.reset();
 }
-const ENEMY={blob:{w:13,h:32,hp:3},phage:{w:13,h:40,hp:3},mold:{w:13,h:44,hp:5},boss:{w:50,h:92,hp:110},bact:{w:13,h:32,hp:3},shroom:{w:15,h:44,hp:6},crab:{w:15,h:42,hp:4},guard:{w:15,h:46,hp:9},puf:{w:15,h:30,hp:3},orm:{w:12,h:66,hp:5},spir:{w:16,h:28,hp:4},gaer:{w:17,h:34,hp:4},aede:{w:23,h:48,hp:11},dron:{w:36,h:66,hp:85},fedt:{w:20,h:42,hp:3},stj:{w:17,h:48,hp:6},gift:{w:14,h:38,hp:2},kupf:{w:22,h:36,hp:6},ikte:{w:52,h:60,hp:150},split:{w:21,h:42,hp:5},turret:{w:15,h:22,hp:5},virus:{w:13,h:30,hp:3},tardi:{w:27,h:34,hp:10},drone:{w:16,h:24,hp:4},
+const ENEMY={blob:{w:13,h:32,hp:3},phage:{w:13,h:40,hp:3},mold:{w:13,h:44,hp:5},boss:{w:50,h:92,hp:110},bact:{w:13,h:32,hp:3},shroom:{w:15,h:44,hp:6},crab:{w:15,h:42,hp:4},guard:{w:15,h:46,hp:9},puf:{w:15,h:30,hp:3},orm:{w:12,h:66,hp:5},spir:{w:16,h:28,hp:4},gaer:{w:17,h:34,hp:4},aede:{w:23,h:48,hp:11},dron:{w:36,h:66,hp:85},fedt:{w:20,h:42,hp:3},stj:{w:17,h:48,hp:6},gift:{w:14,h:38,hp:2},kupf:{w:22,h:36,hp:6},ikte:{w:52,h:60,hp:150},fros:{w:16,h:44,hp:4},bind:{w:18,h:48,hp:7},ekst:{w:17,h:34,hp:4},plad:{w:11,h:22,hp:1},flim:{w:34,h:76,hp:150},split:{w:21,h:42,hp:5},turret:{w:15,h:22,hp:5},virus:{w:13,h:30,hp:3},tardi:{w:27,h:34,hp:10},drone:{w:16,h:24,hp:4},
   king:{w:34,h:118,hp:170},beast:{w:58,h:86,hp:140},clone:{w:12,h:48,hp:78},moeba:{w:62,h:120,hp:170},chief:{w:40,h:80,hp:195},clot:{w:60,h:120,hp:150},migren:{w:60,h:104,hp:720},kort:{w:60,h:104,hp:820}};
 function makeEnemy(k,x,y){ const d=ENEMY[k], hp=d.hp>50?Math.round(d.hp*DF.hp):Math.max(1,Math.round(d.hp*D.hp)); return {k,x,y,hx:x,hy:y,vx:0,vy:0,w:d.w,h:d.h,hp,max:hp,dir:-1,t:Math.random()*2,st:k==='crab'?'cling':'idle',flash:0,seed:Math.random()*9}; }
 
@@ -950,7 +951,7 @@ function music(dt){
 }
 
 /* ================= SPILLERENS FYSIK ================= */
-const moverPos=(m,t)=>{ if(m.lift) return [m.x,t<time-1e-6?m.py:m.y]; const k=.5-.5*Math.cos(t/m.per*Math.PI*2); return [m.x+m.dx*k,m.y+m.dy*k]; };
+const moverPos=(m,t)=>{ if(m.lift||m.mus) return [m.x,t<time-1e-6?m.py:m.y]; const k=.5-.5*Math.cos(t/m.per*Math.PI*2); return [m.x+m.dx*k,m.y+m.dy*k]; };
 function stepPlayer(p,inp,dt,t){
   p.coy-=dt; p.buf-=dt; p.drop-=dt; p.land-=dt; if(inp.jp) p.buf=.11;
   if(p.mover){ const [ax,ay]=moverPos(p.mover,t-dt),[bx,by]=moverPos(p.mover,t); p.x+=bx-ax; p.y=by; }
@@ -1277,8 +1278,8 @@ function update(dt){
   else {
     const jp=input.u&&!prevU; prevU=input.u; updLift(dt); updSwitches(dt); if(L.areas) LAB.update(dt); if(banner&&(banner.t-=dt)<=0) banner=null;
     tick(dt);
-    P.drain=drains.some(q=>P.x>q.x0&&P.x<q.x1&&P.y-20>q.y0&&P.y-20<q.y1);
-    if(P.drain){ P.ammo=Math.max(0,P.ammo-260*dt); if(!taught.has('drain')&&(input.f||P.hov)){ taught.add('drain'); popup(P.x,P.y-70,'Drænfelt: ingen flyvning her','#d8a8ff'); } }
+    P.drain=drains.some(q=>P.x>q.x0&&P.x<q.x1&&P.y-20>q.y0&&P.y-20<q.y1)||!!L.m?.cold?.();
+    if(P.drain){ P.ammo=Math.max(0,P.ammo-260*dt); if(!taught.has('drain')&&(input.f||P.hov)){ taught.add('drain'); popup(P.x,P.y-70,L.m?.cold?.()?L.m.coldText:'Drænfelt: ingen flyvning her','#d8a8ff'); } }
     if(dashReq>0&&P.dashC<=0&&P.hurtT<=0){ dashReq=0; P.dashT=.17; P.dashC=dashTime(); P.dashD=(input.r-input.l)||P.face; P.mover=null; P.lad=false; P.ladC=.2; P.cut=false; tone(300,.16,'sawtooth',.06,900); noise(.12,.06,2600); }
     if(P.dashT>0&&(ghosts.length===0||ghosts[ghosts.length-1].t<.23)) ghosts.push({im:heroFrame(),x:P.x,y:P.y,f:P.face,t:.25});
     P.inv-=dt; P.cool-=dt; P.recoil-=dt; P.hurtT-=dt; P.ev=null;
@@ -1307,7 +1308,7 @@ function update(dt){
     for(const l of lasers) if(laserOn(l)===2&&Math.abs(P.x-l.x)<W0+3&&P.y>l.y0&&P.y-P.h<l.y1) hurt(P.x<l.x?-1:1);
     for(const a of arenas) if(a.st==='wait'&&P.x>(a.x0+2.5)*T&&P.x<(a.x1-1)*T&&P.y>(a.r0-1)*T&&P.y<(a.r1+2)*T){ a.st='on'; a.wave=-1; for(const c of [a.x0,a.x1]) fill(c,a.r0,c,a.r1,6); popup(P.x,P.y-70,'KARANTÆNE!','#ff8a98'); tone(500,.5,'square',.08,250); shake=5; }
     const inB=Math.abs(P.y-(14+BY)*T)<8*T; if(bossState==='wait'&&inB&&P.x>(175.5+BX)*T&&P.x<(197+BX)*T) startBoss();
-    if(lv&&bossState==='dead'&&inB&&P.x>(202+BX)*T&&P.x<(204+BX)*T&&P.ground&&!won) win();
+    if(lv&&bossState==='dead'&&(L.m?.goal?L.m.goal():inB&&P.x>(202+BX)*T&&P.x<(204+BX)*T&&P.ground)&&!won) win();
   }
   padAnim-=dt;
   for(const a of arenas) if(a.st==='on'&&!enemies.some(e=>e.arena===a&&e.hp>0)){
@@ -1544,6 +1545,7 @@ function render(){
   }
   drawShots();
   for(const s of spores){ if(s.gas){ const q=Math.min(1,s.t); ctx.globalAlpha=.5*q; for(let i=0;i<4;i++) dot(ctx,i%2?'#d8f08a':'#a8c848',s.x+Math.cos(time*2+i*1.6)*7,s.y+Math.sin(time*2.4+i*1.6)*6,9); ctx.globalAlpha=1; light(s.x,s.y,40,'#c8f04a',.8,.14); } else if(s.wave){ const h=13+Math.sin(time*30)*3; R(ctx,'#a5349c',s.x-7,s.y+9-h,14,h); R(ctx,'#ffa6df',s.x-4,s.y+9-h*1.35,8,h*1.3); light(s.x,s.y,40,'#ff5fc8',1,.35); } else if(s.rock){ ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.x+time*5); rr(ctx,'#3a2e22',-9,-8,18,16,4); rr(ctx,'#8a7458',-7.6,-6.8,14,12,3); ctx.restore(); } else if(s.home){ for(let i=0;i<8;i++){ const q=i*.785+time*6; R(ctx,'#7dff8c',s.x+Math.cos(q)*6.4-.7,s.y+Math.sin(q)*6.4-.7,1.4,1.4); } dot(ctx,'#1d5c2a',s.x,s.y,5.6); dot(ctx,'#7dff8c',s.x,s.y,4.4); light(s.x,s.y,40,'#7dff8c',1,.4); } else if(s.bolt){ ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(Math.atan2(s.vy,s.vx)); rr(ctx,'#ff3f5a',-11,-2.4,18,4.8,2.4); rr(ctx,'#ffe0e4',-6,-1,12,2,1); ctx.restore(); light(s.x,s.y,38,'#ff3f5a',1,.4); } else { ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(Math.floor(time*8)*.78); put(ctx,I.spore,-8,-8); ctx.restore(); light(s.x,s.y,30,'#95e858',.9,.25); } }
+  if(L.m?.gems) L.m.gems();
   drawParts();
   // lys: gang scenen med et lysbillede og læg skær ovenpå
   const z=zoneAt(clamp(Math.floor((cam.x+VW/2)/T),0,COLS-1)); const ta=L.areas?LAB.amb():z.amb; amb=amb.map((v,i)=>lerp(v,ta[i],.04));
@@ -1575,11 +1577,11 @@ function drawWheel(){
   const p=w.pick, y=w.y+122; text(CELLS[p].n,w.x,y,17,CELLS[p].c[1],'center',700); text(P.dry[p]?'lader op':p?`${CELLS[p].t}, ${Math.round(P.en[p])} % energi`:CELLS[p].t,w.x,y+15,11,'#e9f1ff','center');
   ctx.strokeStyle='#ffffff66'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(w.x,w.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); dot(ctx,'#fff',mouse.x,mouse.y,3); dot(ctx,'#ff3f7f',mouse.x,mouse.y,1.5);
 }
-const ABIL=()=>[['dash',true,1-Math.max(0,P.dashC)/dashTime(),I.adr],['bro',gear.bro&&(!L.sp||!!SP.bro?.(true)),L.sp?1:Math.min(1,P.broE/16),I.bro],['puls',gear.puls,1-Math.max(0,P.pulsC)/pulsT(),I.puls]];
+const ABIL=()=>[['dash',true,1-Math.max(0,P.dashC)/dashTime(),I.adr],['bro',gear.bro&&(!L.sp||!!SP.bro?.(true)),L.sp?1:Math.min(1,P.broE/16),I.bro],['puls',gear.puls,1-Math.max(0,P.pulsC)/pulsT(),L.m?.puls?I.gnist:I.puls]];
 function hud(){
   for(let i=0;i<maxHp();i++) put(ctx,i<P.hp?I.heart:I.heart0,10+i*20,8);
   if(gear.jet){ R(ctx,'#0a0c1c',10,30,104,11); R(ctx,'#252b45',12,32,100,7); const low=P.ammo<20&&time*8%2<1; R(ctx,P.drain?'#a04bff':low?'#fff':'#28a8d8',12,32,P.ammo,7); R(ctx,P.drain?'#d8a8ff':low?'#fff':'#8fe8ff',12,32,P.ammo,3); }
-  if(gear.jet) text(P.drain?'DRÆNFELT':L.abil==='HOP'?'SVÆV':L.abil||'FLYV',118,40,10,P.drain?'#d8a8ff':'#8fe8ff'); if(lab.life){ const x=18+maxHp()*20; put(ctx,I.life,x,7,19,19); text('×'+lab.life,x+22,21,12,'#ffc33a'); } let bx=14;
+  if(gear.jet) text(P.drain?L.m?.cold?.()?'FROSSET':'DRÆNFELT':L.abil==='HOP'?'SVÆV':L.abil||'FLYV',118,40,10,P.drain?'#d8a8ff':'#8fe8ff'); if(lab.life){ const x=18+maxHp()*20; put(ctx,I.life,x,7,19,19); text('×'+lab.life,x+22,21,12,'#ffc33a'); } let bx=14;
   for(const [on,im,t,m] of [[P.multi,I.multi],[P.shield,I.shield],[P.adr>0,I.adr,P.adr,12],[P.atp>0,I.atp,P.atp,9]]) if(on){ put(ctx,im,bx,48,im.lw*.8,im.lh*.8); if(t){ R(ctx,'#0a0c1c',bx-1,73,20,4); R(ctx,'#ffd86a',bx,74,18*t/m,2); } bx+=27; }
   if(touch&&!pad.on){ if(playing) touchHud(); } else {
   for(let j=0;j<SLOT.length;j++){ const i=SLOT[j], x=12+j*45, y=VH-44, on=i===sel, m=up('w'+i); rr(ctx,on?CELLS[i].c[1]:'#3a4468',x-1.5,y-1.5,44,35,5); rr(ctx,'#0d1228ee',x,y,41,32,4); ctx.globalAlpha=cells[i]?1:.13; put(ctx,I.gun[i],x+4,y+3,33,22.6); ctx.globalAlpha=1; energyBar(i,x+3,y+28,35); if(!pad.on) text(label('c'+j).slice(0,4),x+2,y+10,10,on?'#fff':'#9fb0d8'); if(!cells[i]) text('?',x+20,y+21,14,'#6a78a8','center'); else for(let q=0;q<m;q++) R(ctx,'#ffd86a',x+36-q*4,y+3,3,3); }
@@ -1589,7 +1591,7 @@ function hud(){
   if(selT>0){ ctx.globalAlpha=Math.min(1,selT*2); text(CELLS[sel].n,touch?VW/2:12,touch?64:VH-52,13,CELLS[sel].c[1],touch?'center':'left',700); ctx.globalAlpha=1; }
   put(ctx,I.dish[1],VW-78,9); text(String(stat.dish),VW-54,21,15,'#ffd86a');
   for(let i=0;i<GOLDTOTAL;i++){ ctx.globalAlpha=i<stat.gold?1:.22; ctx.drawImage(I.gold,VW-88+i*16,28,11,23); } ctx.globalAlpha=1;
-  if(L.areas) LAB.hud();
+  if(L.areas) LAB.hud(); L.m?.hud?.();
   if(banner){ const k=Math.min(1,banner.t*2,(banner.t0??=banner.t,banner.t0-banner.t)*4+.05), y=VH*.27; ctx.globalAlpha=k*.8; grad(ctx,0,y-30,VW,56,'#05060ccc','#05060ccc'); ctx.globalAlpha=k; R(ctx,banner.c,VW/2-90*k,y-30,180*k,2); R(ctx,banner.c,VW/2-90*k,y+25,180*k,2); text(banner.h,VW/2,y-4,22,banner.c,'center',700); text(banner.s,VW/2,y+15,12,'#e9f1ff','center'); ctx.globalAlpha=1; }
   if(boss){ const x=Math.round(VW/2)-150, y=touch?84:VH-26, hp=296*Math.max(0,boss.hp/boss.max); R(ctx,'#0a0c1c',x,y,300,12); R(ctx,'#3f0f4f',x+2,y+2,296,8); R(ctx,'#dc5fc0',x+2,y+2,hp,8); R(ctx,'#ffa6df',x+2,y+2,hp,3); if(!touch||selT<=0) text(L.boss.name,VW/2,y-5,12,'#ffa6df','center',700); }
 }
@@ -1693,8 +1695,8 @@ let labTab='krop';
 const showWallet=()=>{ const b=document.createElement('b'); b.textContent=lab.dish+' skåle'; $('labb').replaceChildren('Værksted ',b); };
 function picture(im,w=im.lw??im.width,h=im.lh??im.height){ const c=canvas(96,96), g=c.getContext('2d'), k=Math.min(96/w,96/h); g.drawImage(im,(96-w*k)/2,(96-h*k)/2,w*k,h*k); c.setAttribute('aria-hidden','true'); return c; }
 function card(im,title,dots,desc,btn,locked){ const d=document.createElement('div'); d.className='card'+(locked?' locked':''); const put=(t,x)=>{ const q=document.createElement(t); q.textContent=x; d.append(q); return q; }; d.append(picture(im)); put('b',title); if(dots) put('i',dots); put('small',desc); if(btn){ const q=put('button',btn[0]); q.disabled=!btn[1]; q.setAttribute('aria-label',`${title}: ${btn[0]}`); if(btn[1]) q.onclick=btn[1]; } return d; }
-const FOES=[['bact','Bakterie','Deler sig, hvis den får lov at leve for længe. Skyd den først.'],['shroom','Hattesvamp','Lukker hatten, når du er tæt på. Skyd, når den åbner, eller spræng den.'],['crab','Loftsfag','Hænger i loftet og lader sig falde. Skyd den ned, før du går under.'],['guard','Vagtrobot','Skjoldet stopper skud forfra. Ram bagfra, eller brug nervepuls.'],['blob','Slimbakterie','Løber mod dig'],['virus','Virus','Hopper efter dig'],['phage','Fag','Dykker ned mod dig'],['mold','Svamp','Kaster sporer'],['split','Delende celle','Bliver til to'],['tardi','Bjørnedyr','Stormer lige frem'],['puf','Støvbold','Brister i sporer. Skyd på afstand.'],['turret','Kanon','Sigter, før den skyder'],['drone','Drone','Holder afstand og skyder'],['boss','Moderkolonien','Laboratoriet'],['orm','Ormeyngel','Bor under gulvet og hugger op, hvor du står. Flyt dig, når det ryster, og skyd.'],['spir','Spiralbakterie','Sigter og borer sig frem. Sidder fast, når den rammer en væg.'],['gaer','Gærcelle','Hop på den, og bliv kastet højt op. Skyder du den, slipper den gas.'],['aede','Ædecelle','Suger dig ind og æder skud. Giv den en kolbe, eller ram den, mens den tygger.'],['dron','Dronningeormen','Tarmen'],['fedt','Fedtdråbe','Hopper som en bold og deler sig i to. Hold afstand, når du skyder.'],['stj','Stjernecelle','Kaster en tråd og hiver dig ind. Dash river den over, og et skud får den til at slippe.'],['gift','Giftdråbe','Halvt nedbrudt er den værre. Skyd den to gange, så bliver den harmløs.'],['kupf','Kupffercelle','Sidder fast i væggen og griber ud efter dig. Flyt dig, når den sigter.'],['ikte','Leverikten','Leveren'],['beast','Urdyret','Biokuplen'],['clone','Parasitten','Rumstationen'],['moeba','Kæmpeamøben','Mikroskopskibet'],['chief','Overvagten','Nattevagten'],['clot','Blodproppen','Blodbanen'],['kort','Kortslutningen','Nervebanen'],['migren','Migrænen','Hjernen']];
-const foePic=k=>window.LIV?.art[k]?LIV.art[k][0]:window.GUT?.art[k]?GUT.art[k][k==='aede'||k==='dron'?1:0]:k==='king'?E.phage[0]:k==='beast'?E.tardi[0]:k==='turret'?I.turret:k==='clone'?tint(A.idle[0]):window.SP?.art[k]?SP.art[k]:Array.isArray(E[k])?E[k][0]:E[k];
+const FOES=[['bact','Bakterie','Deler sig, hvis den får lov at leve for længe. Skyd den først.'],['shroom','Hattesvamp','Lukker hatten, når du er tæt på. Skyd, når den åbner, eller spræng den.'],['crab','Loftsfag','Hænger i loftet og lader sig falde. Skyd den ned, før du går under.'],['guard','Vagtrobot','Skjoldet stopper skud forfra. Ram bagfra, eller brug nervepuls.'],['blob','Slimbakterie','Løber mod dig'],['virus','Virus','Hopper efter dig'],['phage','Fag','Dykker ned mod dig'],['mold','Svamp','Kaster sporer'],['split','Delende celle','Bliver til to'],['tardi','Bjørnedyr','Stormer lige frem'],['puf','Støvbold','Brister i sporer. Skyd på afstand.'],['turret','Kanon','Sigter, før den skyder'],['drone','Drone','Holder afstand og skyder'],['boss','Moderkolonien','Laboratoriet'],['orm','Ormeyngel','Bor under gulvet og hugger op, hvor du står. Flyt dig, når det ryster, og skyd.'],['spir','Spiralbakterie','Sigter og borer sig frem. Sidder fast, når den rammer en væg.'],['gaer','Gærcelle','Hop på den, og bliv kastet højt op. Skyder du den, slipper den gas.'],['aede','Ædecelle','Suger dig ind og æder skud. Giv den en kolbe, eller ram den, mens den tygger.'],['dron','Dronningeormen','Tarmen'],['fedt','Fedtdråbe','Hopper som en bold og deler sig i to. Hold afstand, når du skyder.'],['stj','Stjernecelle','Kaster en tråd og hiver dig ind. Dash river den over, og et skud får den til at slippe.'],['gift','Giftdråbe','Halvt nedbrudt er den værre. Skyd den to gange, så bliver den harmløs.'],['kupf','Kupffercelle','Sidder fast i væggen og griber ud efter dig. Flyt dig, når den sigter.'],['ikte','Leverikten','Leveren'],['fros','Frostcelle','Står stille i gnistens lys og jager dig i mørket. Skyd den, mens den er lammet.'],['bind','Bindevævscelle','Spinder et net, som gnisten ikke kan komme igennem. Skyd cellen først, så nettet.'],['ekst','Ekstraslag','Sender falske slag ind i musklerne på det forkerte tidspunkt.'],['plad','Blodplade','Klistrer sig til en gnist, der er ladt alene. Tre kvæler den.'],['flim','Flimmeren','Hjertet'],['beast','Urdyret','Biokuplen'],['clone','Parasitten','Rumstationen'],['moeba','Kæmpeamøben','Mikroskopskibet'],['chief','Overvagten','Nattevagten'],['clot','Blodproppen','Blodbanen'],['kort','Kortslutningen','Nervebanen'],['migren','Migrænen','Hjernen']];
+const foePic=k=>window.HJE?.art[k]?HJE.art[k][0]:window.LIV?.art[k]?LIV.art[k][0]:window.GUT?.art[k]?GUT.art[k][k==='aede'||k==='dron'?1:0]:k==='king'?E.phage[0]:k==='beast'?E.tardi[0]:k==='turret'?I.turret:k==='clone'?tint(A.idle[0]):window.SP?.art[k]?SP.art[k]:Array.isArray(E[k])?E[k][0]:E[k];
 function showLab(msg){
   $('ltabs').replaceChildren(...[['krop','Krop og evner'],['våben','Våben'],['guld','Guldpipetter'],['fjender','Fjender']].map(([k,n])=>{ const b=document.createElement('button'); b.textContent=n; b.setAttribute('aria-pressed',labTab===k); b.onclick=()=>{ labTab=k; showLab(); }; return b; }));
   $('lmsg').textContent=msg||(labTab==='guld'?`Du har fundet ${lab.gold.length} guldpipetter. Samme pipette tæller kun én gang.`:labTab==='fjender'?'Hver fjende har sin egen måde at være på.':labTab==='våben'?`Du har ${lab.dish} skåle og ${partsFree()} ${partsFree()===1?'våbendel':'våbendele'}. Dele er gemt i Laboratoriet, og du får én for hver klaret bane.`:`Du har ${lab.dish} petriskåle.`);
@@ -1856,7 +1858,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=30;                      // sættes af windows/udgiv.mjs
+const UDGAVE=31;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
@@ -1950,8 +1952,8 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 <script src="laboratoriet.js"></script>
 <script src="tarmen.js"></script>
 <script src="leveren.js"></script>
-<script src="koncepter.js"></script>
 <script src="hjertet.js"></script>
+<script src="koncepter.js"></script>
 <script src="baner.js"></script>
 <script src="hjernen.js"></script>
 <script src="nerven.js"></script>
