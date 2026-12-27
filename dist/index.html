@@ -892,8 +892,8 @@ let saves={}, lastRun; try{ const v=JSON.parse(localStorage.getItem(RUN)); if(v?
 const putRuns=()=>{ try{ localStorage.setItem(RUN,JSON.stringify({v:2,last:lastRun,s:saves})); }catch{} };
 function saveRun(){ way(); saveLab(); const q=packRun(); if(q){ saves[lv]=JSON.parse(JSON.stringify(q)); lastRun=lv; putRuns(); } }
 function clearRun(n=lv){ delete saves[n]; if(lastRun===n) lastRun=undefined; putRuns(); }
-let entered=false;                   // lige gået ind i en bane: så må tegneserien komme, også ved et gemt punkt
-function enter(n,fresh){ entered=true;             // gå ind i en bane, fra det gemte punkt eller forfra
+let entered=false, indgang=0;                   // lige gået ind i en bane: så må tegneserien komme, også ved et gemt punkt
+function enter(n,fresh){ entered=true; indgang++;             // gå ind i en bane, fra det gemte punkt eller forfra
   if(fresh) clearRun(n); loadLevel(n); started=false; if(saves[n]) try{ started=openRun(saves[n]); }catch{ clearRun(n); loadLevel(n); } }
 function openRun(q){                 // læg et gemt spil oven på den nybyggede bane
   if(!q||q.v!==1||q.lv!==lv||(q.b||0)!==(L.v||0)||L.sp||!Array.isArray(q.flags)||!(q.spawn?.x>0)) return false; const m=MODES.find(m=>m.k===q.m); if(m){ DF=m; D=hard(); reset(); }
@@ -1856,7 +1856,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=28;                      // sættes af windows/udgiv.mjs
+const UDGAVE=29;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
