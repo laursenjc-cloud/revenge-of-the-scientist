@@ -33,3 +33,4 @@ Browser-spil i ren HTML/JS uden byggetrin. Svar brugeren på dansk.
 - Hvad der er fundet, ligger i `rec`, `lab.gold` og `lab.parts`. `progress(i)` giver procent og tal til menuen. `TOT` er antallet i hver bane og skal svare til `tally()`, når en bane ændres.
 - Der må ikke være synlige rullebjælker. Menuen skal kunne være på 1280 x 720.
 - `game/hjernen.js` er banen Hjernen (`SP.modes.brain`). Højdeformlen findes både i JavaScript (`terr`) og i grafikkortets program (`T`); ret dem sammen. Figuren bagfra (`hero3.js`) laves med `blender/bagfra.py`.
+- Fundne evner (`gear`: knoglebro, nervepuls, jetpipette) gemmes i `lab.gear` og beholdes, når bane 1 spilles igen (`owned`). Kun `newGame` fjerner dem.

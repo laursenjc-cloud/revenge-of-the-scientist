@@ -774,8 +774,8 @@ function backdrop(z,i){
 const W0=8, H0=46, HD=30, GRAV=950;
 /* ================= LABORATORIET =================
    Petriskåle er penge. Guldpipetter tælles én gang pr. sted og låser evner op. Alt gemmes på enheden. */
-let lab={v:3,dish:0,gold:[],parts:[],up:{},skin:true,life:0}, labNote='';
-const readLab=v=>{ if(!v||typeof v!=='object') return; const uniq=q=>Array.isArray(q)?[...new Set(q.filter(q=>typeof q==='string'))]:[]; lab.dish=Math.max(0,Math.floor(+v.dish||0)); lab.gold=uniq(v.gold); lab.parts=uniq(v.parts); lab.skin=v.skin!==false; lab.up={}; for(const u of UPS) if(v.v===3||u.w===undefined) lab.up[u.k]=clamp(Math.floor(+v.up?.[u.k]||0),0,u.p.length); lab.life=clamp(Math.floor(+v.life||0),0,3);
+let lab={v:3,dish:0,gold:[],parts:[],up:{},gear:[],skin:true,life:0}, labNote='';
+const readLab=v=>{ if(!v||typeof v!=='object') return; const uniq=q=>Array.isArray(q)?[...new Set(q.filter(q=>typeof q==='string'))]:[]; lab.dish=Math.max(0,Math.floor(+v.dish||0)); lab.gold=uniq(v.gold); lab.parts=uniq(v.parts); lab.gear=uniq(v.gear); lab.skin=v.skin!==false; lab.up={}; for(const u of UPS) if(v.v===3||u.w===undefined) lab.up[u.k]=clamp(Math.floor(+v.up?.[u.k]||0),0,u.p.length); lab.life=clamp(Math.floor(+v.life||0),0,3);
   if(v.v!==3){ let back=0; const pay=v.v===2?[0,1,2,3,4].flatMap(i=>[['d'+i,[20,40,70]],['r'+i,[20,40,70]],['e'+i,[20,35,60]],['s'+i,[40,70]]]):[['tank',[30,60,100]],...[0,1,2,3,4].map(i=>['w'+i,[40,80]])]; for(const [k,p] of pay) for(let i=0;i<(v.up?.[k]|0);i++) back+=p[i]||0; lab.dish+=back; if(back) labNote=`Våbnene er lavet helt om. Du har fået alle ${back} skåle tilbage, som du brugte på de gamle.`; saveLab(); } };      // køb fra de gamle udgaver betales tilbage
 /* hvad der er fundet i hver bane. Guldpipetter og dele står i lab; her er skåle, hemmelige steder og hvor langt man er nået */
 let TOT=[[126,["0,28,44","0,54,64","0,179,83","0,11,12","0,143,29"],["0,82,85","0,148,48","0,71,11","0,34,73","0,53,37"],["0,82,85","life"]],[173,["1,32,20","1,174,31","1,74,18","1,141,59","1,141,76","1,12,109","1,16,52"],["1,8,35","1,98,66"],["1,8,35","chest","life"]],[97,["2,47,4","2,72,10","2,129,7","2,178,17"],[],["chest"]],[135,["3,32,11","3,85,6","3,254,12","3,208,17"],[],["life","chest"]],[129,["4,a","4,b","4,c"],[],["life"]],[129,["5,a","5,b","5,c"],[],["boks"]],[179,["6,a","6,b","6,c"],[],["life","chest"]],[89,["7,a","7,b","7,c"],[],["chest","life"]],[49,["8,a","8,b","8,c"],[],["chest","life"]],[163,["9,56,72","9,70,28","9,158,77","9,58,95"],["9,10,71","9,129,13"],["9,10,71","chest","life"]]];      // skåle, guld, dele, hemmelige steder. Regnes om, når en bane indlæses
@@ -827,6 +827,7 @@ const SLOT=[0,3,2,1], wdmg=k=>CELLS[k].dmg*(k===0&&up('w0')>2?1.25:(k===1||k===2
 const fan=k=>{ const m=P.multi; if(k===3){ const n=(up('w3')>0?8:6)+(m?3:0); return Array.from({length:n},(_,i)=>(i/(n-1)*2-1)*(m?.34:.25)+rnd(-.03,.03)); } const b=k===0&&up('w0')>1?[-.035,.035]:[0]; return m?[-.17,...b,.17]:b; };      // retningerne for ét skud
 const pierce=k=>k===0&&up('w0')>2?2:0;
 let gear={bro:false,puls:false,jet:false};      // evner: knoglebro, nervepuls og jetpipette
+const owned=k=>lab.gear.includes(k)||finished||done.some(d=>d>0);      // fundne evner beholdes, også når bane 1 spilles igen
 const allCells=on=>[true,on&&(lv!==1&&lv!==4||done[1]>0||finished),on,on];
 let cells=[true,false,false,false], rings=[], sel=0, arcs=[], ghosts=[], crumb=new Map(), dashReq=0, selT=0;
 function choose(i){ if(!cells[i]||i===sel) return; if(P?.dry[i]){ popup(P.x,P.y-64,`${CELLS[i].n} lader op`,CELLS[i].c[1]); tone(90,.1,'square',.05); return; } sel=i; selT=1.4; tone(500+i*120,.07,'square',.05,700+i*120); }
@@ -895,7 +896,7 @@ function enter(n,fresh){             // gå ind i en bane, fra det gemte punkt e
   if(fresh) clearRun(n); loadLevel(n); started=false; if(saves[n]) try{ started=openRun(saves[n]); }catch{ clearRun(n); loadLevel(n); } }
 function openRun(q){                 // læg et gemt spil oven på den nybyggede bane
   if(!q||q.v!==1||q.lv!==lv||(q.b||0)!==(L.v||0)||L.sp||!Array.isArray(q.flags)||!(q.spawn?.x>0)) return false; const m=MODES.find(m=>m.k===q.m); if(m){ DF=m; D=hard(); reset(); }
-  spawn=q.spawn; stat=q.stat; clock=q.clock; cells=CELLS.map((_,i)=>i===0||!!q.cells?.[i]); for(const k in gear) gear[k]=!!q.gear?.[k]; sel=cells[q.sel]?q.sel:0; revived=!!q.revived;
+  spawn=q.spawn; stat=q.stat; clock=q.clock; cells=CELLS.map((_,i)=>i===0||!!q.cells?.[i]); for(const k in gear) gear[k]=!!q.gear?.[k]||owned(k); sel=cells[q.sel]?q.sel:0; revived=!!q.revived;
   for(const f of q.flags){ if(f.startsWith('dør:')) openDoor(f.slice(4),true); else if(f.startsWith('væg:')){ const i=+f.slice(4); breakWall(i%COLS,i/COLS|0,true); } else if(/^kontakt\d/.test(f)){ const w=switches[+f.slice(7)]; if(w?.gate){ flags.add(f); w.on=true; fill(w.gate[0],w.gate[1],w.gate[0],w.gate[2],0); } } else if(f.startsWith('arena')){ flags.add(f); const a=arenas[+f.slice(5)]; if(a) endArena(a,'done'); } else setFlag(f,true); }
   checks.forEach((c,i)=>c.on=!!q.on?.[i]); gotI=new Set(q.got); deadE=new Set(q.dead); items=items.filter(i=>!gotI.has(i.si)); enemies=enemies.filter(e=>!deadE.has(e.si)); if(L.areas){ LAB.seen=new Set(q.seen); LAB.sync(); }
   P=newP(spawn.x,spawn.y); cam.x=clamp(P.x-VW/2,0,Math.max(0,COLS*T-VW)); cam.y=clamp(P.y-VH*.7,0,ROWS*T-VH); return true;
@@ -903,7 +904,7 @@ function openRun(q){                 // læg et gemt spil oven på den nybyggede
 function endArena(a,st){ a.st=st; a.wave=0; for(const c of [a.x0,a.x1]) fill(c,a.r0,c,a.r1,0); }
 function putCrates(){ crateHp.clear(); for(const [c,r] of crateSpots){ setT(c,r,5); crateHp.set(r*COLS+c,2); } }
 function reset(){
-  tiles.set(baseTiles); putCrates(); dropBones(); for(const a of arenas) endArena(a,'wait'); for(const f of floods){ f.on=false; f.pos=f.from; } crumb.clear(); arcs=[]; ghosts=[]; cells=allCells(lv>0); for(const k in gear) gear[k]=lv>0; flags=new Set(); gotI=new Set(); deadE=new Set(); banner=null; rings=[]; sel=0; for(const w of switches){ w.on=false; w.left=0; } for(const m of movers) if(m.lift){ m.at=m.home; m.y=m.py=m.stops[m.at]*T; m.on=false; }
+  tiles.set(baseTiles); putCrates(); dropBones(); for(const a of arenas) endArena(a,'wait'); for(const f of floods){ f.on=false; f.pos=f.from; } crumb.clear(); arcs=[]; ghosts=[]; cells=allCells(lv>0); for(const k in gear) gear[k]=lv>0||owned(k); flags=new Set(); gotI=new Set(); deadE=new Set(); banner=null; rings=[]; sel=0; for(const w of switches){ w.on=false; w.left=0; } for(const m of movers) if(m.lift){ m.at=m.home; m.y=m.py=m.stops[m.at]*T; m.on=false; }
   spawn=L.start?{x:L.start[0]*T,y:L.start[1]*T}:{x:4*T,y:22*T}; P=newP(spawn.x,spawn.y); revived=false; taught.clear();
   enemies=spawns.map((s,i)=>Object.assign(makeEnemy(s.k,s.x,s.y),{si:i})); items=itemSpawns.map((i,n)=>({...i,si:n,got:false}));
   parts=[]; shots=[];spores=[];texts=[];decals=[]; boss=null; bossState='wait';
@@ -1283,6 +1284,7 @@ function update(dt){
     // hold hop inde: hun hopper først og flyver fra toppen. Et nyt tryk i luften er dobbelthop, hvis det er låst op, ellers flyver hun med det samme
     const dbl=perk(0)&&!P.dj&&!P.drain; if(!input.u||P.ground||touch||P.lad||!gear.jet) P.hov=false; else if((P.vy>-40||jp)&&P.coy<=0&&!(jp&&dbl)) P.hov=true;
     if(P.ground) P.dj=false; const dj=jp&&!P.ground&&!P.lad&&!(input.w&&at(Math.floor(P.x/T),Math.floor((P.y-20)/T))===10)&&P.coy<=0&&!P.dj&&!P.drain&&P.hurtT<=0&&perk(0);
+    if(jp&&!dj&&!P.ground&&!P.lad&&P.coy<=0&&!P.drain&&!P.dj&&!gear.jet&&!taught.has('luft')){ taught.add('luft'); popup(P.x,P.y-78,'Flyvning: find jetpipetten i Karantænen, 1. sal','#ff8ab4'); if(!perk(0)) popup(P.x,P.y-60,`Dobbelthop: ${lab.gold.length} af 3 guldpipetter`,'#ffc33a'); }
     if(dj){ P.dj=true; P.vy=-345; P.cut=true; puff(P.x,P.y,14,['#ffc33a','#fff0a0','#fff'],110,{up:-20,g:60}); tone(330,.15,'square',.06,760); }
     stepPlayer(P,{...input,jp:jp&&!dj},dt,time);
     if(mouse.on){ const d=mouse.x+cam.x-P.x; if(Math.abs(d)>5) P.face=d<0?-1:1; }
@@ -1853,7 +1855,7 @@ function readPad(){                  // giver knapper og pinde i standardrækkef
 }
 let padSeen=false;
 /* ---------- udgave ---------- */
-const UDGAVE=26;                      // sættes af windows/udgiv.mjs
+const UDGAVE=27;                      // sættes af windows/udgiv.mjs
 const udgave=+new URLSearchParams(location.search).get('u')||UDGAVE;
 function showVersion(t='',ny=false){ for(const e of document.querySelectorAll('.udg')){ e.firstChild.textContent='Udgave '+udgave; e.lastChild.textContent=t&&' · '+t; e.lastChild.className=ny?'ny':''; } }
 showVersion();
