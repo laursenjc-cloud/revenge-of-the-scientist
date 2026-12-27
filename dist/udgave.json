@@ -1,5 +1,5 @@
 {
- "udgave": 27,
+ "udgave": 28,
  "shell": 1,
  "files": {
   "baner.js": "b4b65d6a71cd54ea4da4195fc6d0e8b0b6f3e4ce331cb9de03c4a0682aa36795",
@@ -9,7 +9,7 @@
   "hero2.js": "6e9de7295317fe6c59c8d4d2fce7ad1821f04148a19abf47db41be912559d48d",
   "hero3.js": "2a7bd1277759f4adf0978feb3d4145f089db3de57b70d89723d658d7ec3a5d88",
   "hjernen.js": "2480390dfcee83889638ceb2e392264900c5e204fdf5415ceff2c2e5d43dae3d",
-  "index.html": "b45e2eb1c402f31a68f490f6aa172e876d39d0260efe56f31b4476d637f07739",
+  "index.html": "4318afa6812bacd6fbf61d37066d080e41c41a19f82578e3f466f268500e0dff",
   "koncepter.js": "7ae429fa9b12f97562db2b128161e511f2e81d1f532badf95cff97c51315a5e5",
   "laboratoriet.js": "546215f1a2ecb2f11c76d6311a048627c11bd58e4623fa28065ff95d20675c47",
   "leveren.js": "c7666b63a18143155a2b3b507d5f08401c17c496eabbfc59a2de9ec1a38e7d30",
@@ -58,6 +58,6 @@
   "tarmen.js": "b300cfb9b444843c2f429cacfb05ea6d9d3e6231700ee4ffeb649b4dbbffad0f",
   "tegneserie-skrift.css": "36b028e6968b634b3ef6d764b1184197d8e152affe5ad60e63109c04a324d689",
   "tegneserie.css": "66eadf5f1b088f45ef1a1dd1cd21ca8d936b8dfe870d7007ec3f48c9399c5156",
-  "tegneserie.js": "3a64ce5a92d1b5dbe8b577686042798eb318fbf7281fa94043e8372531664629"
+  "tegneserie.js": "52a0e2c0e1994b6207d4b4e941d98360a088e7c13f0dad710cb0805fe7de886d"
  }
 }

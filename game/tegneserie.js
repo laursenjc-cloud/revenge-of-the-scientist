@@ -78,7 +78,7 @@ const SIDER={
   {rude:2},{kasse:'I foredragssalen',x:62,y:3.6},{hvem:'neid',t:'Kære kolleger … HHHHH',x:80,y:11,w:15,p:'v'},
   {rude:3},{lyd:'HIIIV!',x:4,y:55,v:'-8deg',snd:'vind'},{hvem:'fox',t:'Han trækker vejret!',x:3,y:87,w:16,p:'op'},
   {rude:4},{kasse:'Lungerne',x:85,y:53},{hvem:'fox',t:'Skimmel overalt.',x:62,y:56,w:13,p:'v'},{hvem:'pip',t:'Det forklarer hans foredrag.',x:64,y:85,w:16,p:'v'}]}};
-/* før bane: sider. Side 6-8 hører til Leveren og Hjertet, som ikke har baner endnu. De kan ses under Historie */
+/* før bane: sider. Side 7 og 8 hører til Hjertet, som ikke har en bane endnu, så de vises sammen med side 9 */
 const FOER={0:[1,2],1:[4],6:[5],9:[6],2:[7,8,9]};
 const box=document.createElement('div'); box.id='ts'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Tegneserie'); box.innerHTML='<div class="tip"></div>'; $('wrap').append(box); const tip=box.firstChild;
 let on=false, ko=[], bagefter=null, S=null, n=0, skriv=null, nede=0, tid=[], laast=0, set={}; try{ set=JSON.parse(localStorage.getItem('foxenfield-historie2'))||{}; }catch{}
@@ -131,5 +131,5 @@ $('hist').addEventListener('click',()=>{ from=$('hist'); const f=b=>()=>page('hi
 setTimeout(()=>{ if(!set[1]){ hent(1); hent(2); } },1500);
 return {get on(){ return on; }, seen:k=>!!set[k], forget(){ set={}; try{ localStorage.removeItem('foxenfield-historie2'); }catch{} }, show, pad:padf, SIDER, frem,
   // siderne i FOER vises, første gang banen startes. Side 3 kommer, når hun har tændt skrumpemaskinen (se laboratoriet.js). true betyder, at tegneserien overtager
-  before(ready){ if(window.KON?.on||$('lab').style.display==='flex'||$('kon').style.display==='flex') return false; if(lv===0&&won&&!ready&&!set[3]){ show([3],()=>play()); return true; } const q=FOER[lv]; if(won||started||!q||set[q[0]]) return false; show(q,()=>play()); return true; }};
+  before(ready){ if(window.KON?.on||$('lab').style.display==='flex'||$('kon').style.display==='flex') return false; if(lv===0&&won&&!ready&&!set[3]){ show([3],()=>play()); return true; } const q=FOER[lv]; if(won||started&&!entered||!q||set[q[0]]) return false; show(q,()=>play()); return true; }};
 })();
